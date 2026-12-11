@@ -1,12 +1,11 @@
-# Expedia Price-Discrimination Scraper - Group 2
+# Digital Markets & Price Discrimination Analysis
 
-Digital Markets and Price Discrimination project  
+Digital Economics Project  
 Expedia.com | Milan | 25 January to 1 February 2027 | 2 adults, 1 room
 
 This project captures the same Milan hotel search from six VPN country
 storefronts, parses the captured pages and API responses, and builds the final
-hotel-by-country dataset. The automated capture opens the browser, but hotel
-loading can be expanded manually with the page's **Show more** button.
+hotel-by-country dataset. 
 
 ## Pipeline
 
