@@ -13,9 +13,10 @@ set more off
 capture log close
 
 *------------------------------------------------------------------------------
-* 0. Paths - EDIT THIS ONE LINE
+* 0. Paths
 *------------------------------------------------------------------------------
-global PROJ "~/Downloads/expedia_scraper_group2/expedia_scraper"
+* Run this do-file with the project root as Stata's working directory.
+global PROJ "."
 
 global DATA "$PROJ/data/final"
 global OUT  "$PROJ/output"

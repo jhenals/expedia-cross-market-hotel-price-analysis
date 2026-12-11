@@ -233,7 +233,8 @@ python -m expedia_scraper.fx --manual HUF=400 RON=5.05 BGN=1.95583
 
 ## 4. Run the analysis
 
-In Stata:
+In Stata, set the working directory to the project root (the folder containing
+`analysis/` and `data/`), then run:
 
 ```stata
 do analysis/phase3_analysis.do
