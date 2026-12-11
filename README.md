@@ -16,7 +16,7 @@ Patchright capture
   -> parse.py
   -> data/interim/parsed_<platform>_<country>_<timestamp>.json
   -> build_hotel_list.py --run <capture-folder>
-  -> data/interim/hotels.csv
+  -> data/final/hotels.csv
   -> fx.py
   -> data/interim/fx_snapshot.json
   -> build_dataset.py
@@ -145,29 +145,34 @@ Each successful capture is stored under `data/raw/` together with:
 - API response JSON files
 - `metadata.json`
 
-> **Note:** Automatic loading can stall or stop early, leaving fewer hotel
-> results than are available. If the run is not blocked and the results page
-> renders, watch the terminal output for messages such as `loaded 150 property
-> cards`. That confirms the reported card count, but if you want to collect all
-> available results, continue in the headed browser and click **Show more**
-> until the button is no longer rendered. This is a workaround for incomplete
-> automatic loading and does not change the search, dates, guests or room
-> count.
+> **Note - ensuring enough hotel results:** Automatic loading may stop before
+> all available hotels have appeared. While the headed browser is open, watch
+> the terminal messages such as `loaded 150 property cards`; this reports the
+> number loaded so far, not that Expedia has no more results. To collect as
+> many available hotels as possible, manually click **Show more**, wait for
+> the next batch to appear, and repeat until the button is no longer shown.
+> This does not change the search, dates, guests or room count.
 >
-> If a capture ends with `loaded 0 property cards`, remove that unsuccessful
-> capture folder from `data/raw/` and rerun capture for the same country. For
-> example, retry Italy with
-> `python -m expedia_scraper.capture --country IT --headed` (replace `IT` with
-> the country being recaptured). 
+> After the capture finishes, check the final card count in the terminal. If
+> fewer than 150 property cards loaded (including zero), treat that capture as
+> incomplete: delete only its folder from `data/raw/` and rerun capture for the
+> same country. During the retry, repeat the manual **Show more** steps. For
+> example, to retry Italy, connect to the Italy VPN and run this command (same
+> on Windows and Linux):
 >
-> Once all six countries have successful captures, continue to Step 3 and parse
-> them together.
+> ```text
+> python -m expedia_scraper.capture --country IT --headed
+> ```
+>
+> Replace `IT` with the country being recaptured. Once all six countries have
+> successful captures, continue to Step 3 and parse them together.
 
 ## 3. Process captures and validate the dataset
 
 After all six countries have successful captures, run the commands below in
-order. Replace `<capture-folder>` with the name of the raw capture folder to
-use for selecting the hotel sample.
+order. The hotel-list command requires the name of one existing capture folder
+under `data/raw/`. Replace `<capture-folder>` with that folder's actual name;
+do not type the angle brackets literally.
 
 Windows PowerShell:
 
@@ -193,10 +198,16 @@ python -m expedia_scraper.validate
 
 1. `python -m expedia_scraper.parse --all` parses all captured runs under
    `data/raw/` and writes the parsed results to `data/interim/`.
-2. `python -m expedia_scraper.build_hotel_list --run ...` selects the hotel
-   sample from the specified capture folder and writes `data/interim/hotels.csv`.
-   Replace the placeholder with a real folder name, for example
-   `expedia_IT_20261210T194900+0000`.
+2. `python -m expedia_scraper.build_hotel_list --run ...` reads the specified
+   raw capture and freezes the hotel sample in `data/final/hotels.csv`. For
+   example, if the capture folder is `expedia_IT_20261210T192441+0000`, use:
+
+   ```text
+   python -m expedia_scraper.build_hotel_list --run "data\raw\expedia_IT_20261210T192441+0000"
+   ```
+
+   Use forward slashes in the path on Linux. If `data/final/hotels.csv`
+   already exists and you intend to rebuild it, add `--force` to this command.
 3. `python -m expedia_scraper.fx` fetches and saves the exchange-rate snapshot
    at `data/interim/fx_snapshot.json`.
 4. `python -m expedia_scraper.build_dataset` combines the hotel sample,
@@ -208,6 +219,7 @@ The deliverable outputs are:
 
 | File | Description |
 |---|---|
+| `data/final/hotels.csv` | Frozen hotel sample used to build the dataset |
 | `data/final/dataset_expedia.csv` | 14-column deliverable dataset |
 | `data/final/dataset_expedia.xlsx` | Excel version of the deliverable |
 | `data/final/dataset_expedia_audit.csv` | Deliverable plus diagnostic columns |
