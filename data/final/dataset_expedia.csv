@@ -1,0 +1,901 @@
+hotel_id,hotel_name,country_id,richer_country,price,stars,rating,n_reviews,distance_center,distance_station,breakfast,free_cancel,platform,extraction_time
+1,Enterprise Hotel,1,1,1008.0,4.0,9.0,1008,3.664,3.676,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+1,Enterprise Hotel,2,1,906.0,4.0,9.0,1008,3.664,3.676,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+1,Enterprise Hotel,3,1,906.0,4.0,9.0,1008,3.664,3.676,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+1,Enterprise Hotel,4,0,808.84,4.0,9.0,1008,3.664,3.676,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+1,Enterprise Hotel,5,0,793.18,4.0,9.0,1008,3.664,3.676,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+1,Enterprise Hotel,6,0,808.84,4.0,9.0,1008,3.664,3.676,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+2,Hotel Cyrano,1,1,577.0,4.0,9.0,692,21.367,19.994,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+2,Hotel Cyrano,2,1,516.0,4.0,9.0,692,21.367,19.994,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+2,Hotel Cyrano,3,1,516.0,4.0,9.0,692,21.367,19.994,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+2,Hotel Cyrano,4,0,517.73,4.0,9.0,692,21.367,19.994,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+2,Hotel Cyrano,5,0,517.73,4.0,9.0,692,21.367,19.994,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+2,Hotel Cyrano,6,0,517.73,4.0,9.0,692,21.367,19.994,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+3,Hotel Cavour,1,1,1643.0,4.0,9.0,1018,0.958,1.76,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+3,Hotel Cavour,2,1,1643.0,4.0,9.0,1018,0.958,1.76,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+3,Hotel Cavour,3,1,1643.0,4.0,9.0,1018,0.958,1.76,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+3,Hotel Cavour,4,0,1648.09,4.0,9.0,1018,0.958,1.76,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+3,Hotel Cavour,5,0,1648.09,4.0,9.0,1018,0.958,1.76,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+3,Hotel Cavour,6,0,1648.09,4.0,9.0,1018,0.958,1.76,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+4,Magna Pars- L'Hotel à Parfum Small Luxury Hotels of the World,1,1,2680.0,5.0,9.4,685,2.341,4.81,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+4,Magna Pars- L'Hotel à Parfum Small Luxury Hotels of the World,2,1,2424.0,5.0,9.4,685,2.341,4.81,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+4,Magna Pars- L'Hotel à Parfum Small Luxury Hotels of the World,3,1,2680.0,5.0,9.4,685,2.341,4.81,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+4,Magna Pars- L'Hotel à Parfum Small Luxury Hotels of the World,4,0,2568.4,5.0,9.4,685,2.341,4.81,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+4,Magna Pars- L'Hotel à Parfum Small Luxury Hotels of the World,5,0,2452.33,5.0,9.4,685,2.341,4.81,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+4,Magna Pars- L'Hotel à Parfum Small Luxury Hotels of the World,6,0,2568.4,5.0,9.4,685,2.341,4.81,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+5,Hotel Crivi's,1,1,1088.0,4.0,8.2,438,1.292,3.809,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+5,Hotel Crivi's,2,1,1028.0,4.0,8.2,438,1.292,3.809,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+5,Hotel Crivi's,3,1,1088.0,4.0,8.2,438,1.292,3.809,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+5,Hotel Crivi's,4,0,1091.66,4.0,8.2,438,1.292,3.809,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+5,Hotel Crivi's,5,0,971.9,4.0,8.2,438,1.292,3.809,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+5,Hotel Crivi's,6,0,1091.66,4.0,8.2,438,1.292,3.809,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+6,Hotel Tocq,1,1,1674.0,4.0,8.8,1019,2.103,1.486,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+6,Hotel Tocq,2,1,1520.0,4.0,8.8,1019,2.103,1.486,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+6,Hotel Tocq,3,1,1520.0,4.0,8.8,1019,2.103,1.486,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+6,Hotel Tocq,4,0,1441.73,4.0,8.8,1019,2.103,1.486,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+6,Hotel Tocq,5,0,1470.29,4.0,8.8,1019,2.103,1.486,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+6,Hotel Tocq,6,0,1441.73,4.0,8.8,1019,2.103,1.486,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+7,B&B Hotel Milano Cenisio Garibaldi,1,1,908.0,3.0,8.2,876,2.804,2.426,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+7,B&B Hotel Milano Cenisio Garibaldi,2,1,827.0,3.0,8.2,876,2.804,2.426,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+7,B&B Hotel Milano Cenisio Garibaldi,3,1,908.0,3.0,8.2,876,2.804,2.426,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+7,B&B Hotel Milano Cenisio Garibaldi,4,0,789.5,3.0,8.2,876,2.804,2.426,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+7,B&B Hotel Milano Cenisio Garibaldi,5,0,751.73,3.0,8.2,876,2.804,2.426,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+7,B&B Hotel Milano Cenisio Garibaldi,6,0,789.5,3.0,8.2,876,2.804,2.426,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+8,Hotel HMR Rho Milano,1,1,475.0,3.0,8.8,10,13.911,13.445,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+8,Hotel HMR Rho Milano,2,1,388.0,3.0,8.8,10,13.911,13.445,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+8,Hotel HMR Rho Milano,3,1,388.0,3.0,8.8,10,13.911,13.445,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+8,Hotel HMR Rho Milano,4,0,389.68,3.0,8.8,10,13.911,13.445,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+8,Hotel HMR Rho Milano,5,0,389.68,3.0,8.8,10,13.911,13.445,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+8,Hotel HMR Rho Milano,6,0,389.68,3.0,8.8,10,13.911,13.445,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+9,UNA Hotels Galles Milano,1,1,1274.0,4.0,8.8,1128,2.377,0.888,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+9,UNA Hotels Galles Milano,2,1,1274.0,4.0,8.8,1128,2.377,0.888,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+9,UNA Hotels Galles Milano,3,1,1274.0,4.0,8.8,1128,2.377,0.888,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+9,UNA Hotels Galles Milano,4,0,1228.01,4.0,8.8,1128,2.377,0.888,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+9,UNA Hotels Galles Milano,5,0,1215.11,4.0,8.8,1128,2.377,0.888,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+9,UNA Hotels Galles Milano,6,0,1228.01,4.0,8.8,1128,2.377,0.888,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+10,Amedia Milano - Trademark Collection by Wyndham,1,1,685.0,4.0,8.6,470,5.924,7.902,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+10,Amedia Milano - Trademark Collection by Wyndham,2,1,681.0,4.0,8.6,470,5.924,7.902,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+10,Amedia Milano - Trademark Collection by Wyndham,3,1,685.0,4.0,8.6,470,5.924,7.902,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+10,Amedia Milano - Trademark Collection by Wyndham,4,0,670.66,4.0,8.6,470,5.924,7.902,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+10,Amedia Milano - Trademark Collection by Wyndham,5,0,610.78,4.0,8.6,470,5.924,7.902,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+10,Amedia Milano - Trademark Collection by Wyndham,6,0,670.66,4.0,8.6,470,5.924,7.902,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+11,Uptown Palace,1,1,1327.0,4.0,8.8,1011,0.744,3.394,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+11,Uptown Palace,2,1,1297.0,4.0,8.8,1011,0.744,3.394,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+11,Uptown Palace,3,1,1327.0,4.0,8.8,1011,0.744,3.394,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+11,Uptown Palace,4,0,1176.42,4.0,8.8,1011,0.744,3.394,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+11,Uptown Palace,5,0,1207.74,4.0,8.8,1011,0.744,3.394,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+11,Uptown Palace,6,0,1176.42,4.0,8.8,1011,0.744,3.394,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+12,Milan Suite Hotel,1,1,949.0,4.0,9.2,1005,5.552,5.067,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+12,Milan Suite Hotel,2,1,949.0,4.0,9.2,1005,5.552,5.067,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+12,Milan Suite Hotel,3,1,949.0,4.0,9.2,1005,5.552,5.067,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+12,Milan Suite Hotel,4,0,878.86,4.0,9.2,1005,5.552,5.067,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+12,Milan Suite Hotel,5,0,821.74,4.0,9.2,1005,5.552,5.067,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+12,Milan Suite Hotel,6,0,878.86,4.0,9.2,1005,5.552,5.067,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+13,Rosa Grand Milano - Starhotels Collezione,1,1,2416.0,4.0,9.0,1018,0.171,2.675,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+13,Rosa Grand Milano - Starhotels Collezione,2,1,2360.0,4.0,9.0,1018,0.171,2.675,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+13,Rosa Grand Milano - Starhotels Collezione,3,1,2416.0,4.0,9.0,1018,0.171,2.675,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+13,Rosa Grand Milano - Starhotels Collezione,4,0,2423.77,4.0,9.0,1018,0.171,2.675,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+13,Rosa Grand Milano - Starhotels Collezione,5,0,2367.57,4.0,9.0,1018,0.171,2.675,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+13,Rosa Grand Milano - Starhotels Collezione,6,0,2423.77,4.0,9.0,1018,0.171,2.675,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+14,Hotel Da Vinci,1,1,627.0,4.0,7.8,1045,7.84,5.795,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+14,Hotel Da Vinci,2,1,617.0,4.0,7.8,1045,7.84,5.795,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+14,Hotel Da Vinci,3,1,617.0,4.0,7.8,1045,7.84,5.795,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+14,Hotel Da Vinci,4,0,580.38,4.0,7.8,1045,7.84,5.795,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+14,Hotel Da Vinci,5,0,589.59,4.0,7.8,1045,7.84,5.795,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+14,Hotel Da Vinci,6,0,580.38,4.0,7.8,1045,7.84,5.795,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+15,Sina De la Ville,1,1,2013.0,4.0,8.6,1000,0.198,2.501,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+15,Sina De la Ville,2,1,1821.0,4.0,8.6,1000,0.198,2.501,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+15,Sina De la Ville,3,1,1821.0,4.0,8.6,1000,0.198,2.501,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+15,Sina De la Ville,4,0,1826.81,4.0,8.6,1000,0.198,2.501,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+15,Sina De la Ville,5,0,1826.81,4.0,8.6,1000,0.198,2.501,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+15,Sina De la Ville,6,0,1826.81,4.0,8.6,1000,0.198,2.501,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+16,Expo Hotel Milan,1,1,866.0,3.0,8.6,204,21.666,21.272,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+16,Expo Hotel Milan,2,1,866.0,3.0,8.6,204,21.666,21.272,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+16,Expo Hotel Milan,3,1,866.0,3.0,8.6,204,21.666,21.272,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+16,Expo Hotel Milan,4,0,817.13,3.0,8.6,204,21.666,21.272,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+16,Expo Hotel Milan,5,0,868.72,3.0,8.6,204,21.666,21.272,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+16,Expo Hotel Milan,6,0,817.13,3.0,8.6,204,21.666,21.272,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+17,AXYHOTELS InnStyle Milano,1,1,1346.0,4.0,9.8,892,1.787,1.065,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+17,AXYHOTELS InnStyle Milano,2,1,1283.0,4.0,9.8,892,1.787,1.065,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+17,AXYHOTELS InnStyle Milano,3,1,1283.0,4.0,9.8,892,1.787,1.065,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+17,AXYHOTELS InnStyle Milano,4,0,1287.89,4.0,9.8,892,1.787,1.065,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+17,AXYHOTELS InnStyle Milano,5,0,1287.89,4.0,9.8,892,1.787,1.065,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+17,AXYHOTELS InnStyle Milano,6,0,1287.89,4.0,9.8,892,1.787,1.065,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+18,Starhotels Grand Milan,1,1,714.0,4.0,9.0,1001,21.745,20.423,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+18,Starhotels Grand Milan,2,1,714.0,4.0,9.0,1001,21.745,20.423,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+18,Starhotels Grand Milan,3,1,714.0,4.0,9.0,1001,21.745,20.423,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+18,Starhotels Grand Milan,4,0,693.69,4.0,9.0,1001,21.745,20.423,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+18,Starhotels Grand Milan,5,0,667.89,4.0,9.0,1001,21.745,20.423,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+18,Starhotels Grand Milan,6,0,693.69,4.0,9.0,1001,21.745,20.423,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+19,Hotel Brunelleschi,1,1,1958.0,4.0,8.8,1430,0.347,3.033,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+19,Hotel Brunelleschi,2,1,1756.0,4.0,8.8,1430,0.347,3.033,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+19,Hotel Brunelleschi,3,1,1756.0,4.0,8.8,1430,0.347,3.033,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+19,Hotel Brunelleschi,4,0,1731.92,4.0,8.8,1430,0.347,3.033,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+19,Hotel Brunelleschi,5,0,1731.92,4.0,8.8,1430,0.347,3.033,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+19,Hotel Brunelleschi,6,0,1731.92,4.0,8.8,1430,0.347,3.033,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+20,B&B Hotel Milano - Sesto,1,1,655.0,3.0,8.4,857,7.571,4.878,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+20,B&B Hotel Milano - Sesto,2,1,655.0,3.0,8.4,857,7.571,4.878,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+20,B&B Hotel Milano - Sesto,3,1,655.0,3.0,8.4,857,7.571,4.878,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+20,B&B Hotel Milano - Sesto,4,0,572.09,3.0,8.4,857,7.571,4.878,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+20,B&B Hotel Milano - Sesto,5,0,572.09,3.0,8.4,857,7.571,4.878,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+20,B&B Hotel Milano - Sesto,6,0,572.09,3.0,8.4,857,7.571,4.878,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+21,Starhotels Anderson,1,1,1177.0,4.0,9.0,1029,2.612,0.237,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+21,Starhotels Anderson,2,1,1150.0,4.0,9.0,1029,2.612,0.237,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+21,Starhotels Anderson,3,1,1177.0,4.0,9.0,1029,2.612,0.237,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+21,Starhotels Anderson,4,0,1181.02,4.0,9.0,1029,2.612,0.237,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+21,Starhotels Anderson,5,0,1154.31,4.0,9.0,1029,2.612,0.237,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+21,Starhotels Anderson,6,0,1181.02,4.0,9.0,1029,2.612,0.237,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+22,UNA Hotels Expo Fiera Milano,1,1,666.0,4.0,8.8,1011,9.139,9.249,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+22,UNA Hotels Expo Fiera Milano,2,1,666.0,4.0,8.8,1011,9.139,9.249,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+22,UNA Hotels Expo Fiera Milano,3,1,666.0,4.0,8.8,1011,9.139,9.249,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+22,UNA Hotels Expo Fiera Milano,4,0,590.51,4.0,8.8,1011,9.139,9.249,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+22,UNA Hotels Expo Fiera Milano,5,0,572.09,4.0,8.8,1011,9.139,9.249,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+22,UNA Hotels Expo Fiera Milano,6,0,590.51,4.0,8.8,1011,9.139,9.249,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+23,Milano Verticale | UNA Esperienze | Preferred Hotels and Resorts,1,1,1595.0,4.0,9.2,1023,1.958,1.362,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+23,Milano Verticale | UNA Esperienze | Preferred Hotels and Resorts,2,1,1595.0,4.0,9.2,1023,1.958,1.362,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+23,Milano Verticale | UNA Esperienze | Preferred Hotels and Resorts,3,1,1595.0,4.0,9.2,1023,1.958,1.362,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+23,Milano Verticale | UNA Esperienze | Preferred Hotels and Resorts,4,0,1484.11,4.0,9.2,1023,1.958,1.362,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+23,Milano Verticale | UNA Esperienze | Preferred Hotels and Resorts,5,0,1512.67,4.0,9.2,1023,1.958,1.362,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+23,Milano Verticale | UNA Esperienze | Preferred Hotels and Resorts,6,0,1484.11,4.0,9.2,1023,1.958,1.362,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+24,Hotel Morfeo,1,1,706.0,4.0,9.0,544,4.633,4.483,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+24,Hotel Morfeo,2,1,706.0,4.0,9.0,544,4.633,4.483,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+24,Hotel Morfeo,3,1,706.0,4.0,9.0,544,4.633,4.483,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+24,Hotel Morfeo,4,0,707.51,4.0,9.0,544,4.633,4.483,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+24,Hotel Morfeo,5,0,707.51,4.0,9.0,544,4.633,4.483,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+24,Hotel Morfeo,6,0,707.51,4.0,9.0,544,4.633,4.483,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+25,IH Hotels Milano Centrale,1,1,1374.0,4.0,8.8,1096,2.322,0.378,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+25,IH Hotels Milano Centrale,2,1,1254.0,4.0,8.8,1096,2.322,0.378,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+25,IH Hotels Milano Centrale,3,1,1254.0,4.0,8.8,1096,2.322,0.378,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+25,IH Hotels Milano Centrale,4,0,1282.36,4.0,8.8,1096,2.322,0.378,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+25,IH Hotels Milano Centrale,5,0,1282.36,4.0,8.8,1096,2.322,0.378,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+25,IH Hotels Milano Centrale,6,0,1282.36,4.0,8.8,1096,2.322,0.378,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+26,Park Hyatt Milano,1,1,8730.0,5.0,9.6,308,0.273,2.67,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+26,Park Hyatt Milano,2,1,8730.0,5.0,9.6,308,0.273,2.67,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+26,Park Hyatt Milano,3,1,8730.0,5.0,9.6,308,0.273,2.67,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+26,Park Hyatt Milano,4,0,8759.1,5.0,9.6,308,0.273,2.67,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+26,Park Hyatt Milano,5,0,8759.1,5.0,9.6,308,0.273,2.67,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+26,Park Hyatt Milano,6,0,8759.1,5.0,9.6,308,0.273,2.67,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+27,Breda Suites Hotel Milano,1,1,674.0,4.0,8.4,135,7.132,4.468,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+27,Breda Suites Hotel Milano,2,1,674.0,4.0,8.4,135,7.132,4.468,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+27,Breda Suites Hotel Milano,3,1,674.0,4.0,8.4,135,7.132,4.468,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+27,Breda Suites Hotel Milano,4,0,633.81,4.0,8.4,135,7.132,4.468,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+27,Breda Suites Hotel Milano,5,0,638.42,4.0,8.4,135,7.132,4.468,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+27,Breda Suites Hotel Milano,6,0,633.81,4.0,8.4,135,7.132,4.468,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+28,21 House of Stories Navigli,1,1,1617.0,4.0,9.2,642,1.803,4.458,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+28,21 House of Stories Navigli,2,1,1453.0,4.0,9.2,642,1.803,4.458,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+28,21 House of Stories Navigli,3,1,1453.0,4.0,9.2,642,1.803,4.458,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+28,21 House of Stories Navigli,4,0,1458.31,4.0,9.2,642,1.803,4.458,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+28,21 House of Stories Navigli,5,0,1458.31,4.0,9.2,642,1.803,4.458,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+28,21 House of Stories Navigli,6,0,1458.31,4.0,9.2,642,1.803,4.458,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+29,Hotel Windsor Milano,1,1,1266.0,4.0,8.6,1008,1.716,1.096,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+29,Hotel Windsor Milano,2,1,1136.0,4.0,8.6,1008,1.716,1.096,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+29,Hotel Windsor Milano,3,1,1136.0,4.0,8.6,1008,1.716,1.096,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+29,Hotel Windsor Milano,4,0,1139.57,4.0,8.6,1008,1.716,1.096,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+29,Hotel Windsor Milano,5,0,1139.57,4.0,8.6,1008,1.716,1.096,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+29,Hotel Windsor Milano,6,0,1139.57,4.0,8.6,1008,1.716,1.096,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+30,Starhotels Ritz,1,1,1711.0,4.0,8.8,1007,2.049,1.042,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+30,Starhotels Ritz,2,1,1693.0,4.0,8.8,1007,2.049,1.042,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+30,Starhotels Ritz,3,1,1711.0,4.0,8.8,1007,2.049,1.042,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+30,Starhotels Ritz,4,0,1717.18,4.0,8.8,1007,2.049,1.042,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+30,Starhotels Ritz,5,0,1698.76,4.0,8.8,1007,2.049,1.042,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+30,Starhotels Ritz,6,0,1717.18,4.0,8.8,1007,2.049,1.042,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+31,Grand Visconti Palace,1,1,1150.0,4.0,8.8,1011,2.217,4.412,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+31,Grand Visconti Palace,2,1,1109.0,4.0,8.8,1011,2.217,4.412,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+31,Grand Visconti Palace,3,1,1150.0,4.0,8.8,1011,2.217,4.412,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+31,Grand Visconti Palace,4,0,1080.61,4.0,8.8,1011,2.217,4.412,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+31,Grand Visconti Palace,5,0,1111.93,4.0,8.8,1011,2.217,4.412,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+31,Grand Visconti Palace,6,0,1080.61,4.0,8.8,1011,2.217,4.412,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+32,NYX Hotel Milan by Leonardo Hotels,1,1,1178.0,4.0,9.0,1005,2.644,0.22,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+32,NYX Hotel Milan by Leonardo Hotels,2,1,1178.0,4.0,9.0,1005,2.644,0.22,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+32,NYX Hotel Milan by Leonardo Hotels,3,1,1178.0,4.0,9.0,1005,2.644,0.22,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+32,NYX Hotel Milan by Leonardo Hotels,4,0,1181.94,4.0,9.0,1005,2.644,0.22,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+32,NYX Hotel Milan by Leonardo Hotels,5,0,1181.94,4.0,9.0,1005,2.644,0.22,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+32,NYX Hotel Milan by Leonardo Hotels,6,0,1181.94,4.0,9.0,1005,2.644,0.22,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+33,Domina Milano Fiera,1,1,647.0,4.0,8.8,700,9.433,8.215,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+33,Domina Milano Fiera,2,1,647.0,4.0,8.8,700,9.433,8.215,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+33,Domina Milano Fiera,3,1,647.0,4.0,8.8,700,9.433,8.215,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+33,Domina Milano Fiera,4,0,608.01,4.0,8.8,700,9.433,8.215,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+33,Domina Milano Fiera,5,0,614.46,4.0,8.8,700,9.433,8.215,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+33,Domina Milano Fiera,6,0,608.01,4.0,8.8,700,9.433,8.215,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+34,Cosmo Hotel Palace,1,1,631.0,4.0,8.6,1005,9.579,6.93,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+34,Cosmo Hotel Palace,2,1,630.0,4.0,8.6,1005,9.579,6.93,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+34,Cosmo Hotel Palace,3,1,630.0,4.0,8.6,1005,9.579,6.93,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+34,Cosmo Hotel Palace,4,0,632.89,4.0,8.6,1005,9.579,6.93,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+34,Cosmo Hotel Palace,5,0,632.89,4.0,8.6,1005,9.579,6.93,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+34,Cosmo Hotel Palace,6,0,632.89,4.0,8.6,1005,9.579,6.93,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+35,Starhotels Business Palace,1,1,870.0,4.0,8.2,1007,4.284,5.867,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+35,Starhotels Business Palace,2,1,811.0,4.0,8.2,1007,4.284,5.867,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+35,Starhotels Business Palace,3,1,870.0,4.0,8.2,1007,4.284,5.867,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+35,Starhotels Business Palace,4,0,872.41,4.0,8.2,1007,4.284,5.867,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+35,Starhotels Business Palace,5,0,814.37,4.0,8.2,1007,4.284,5.867,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+35,Starhotels Business Palace,6,0,872.41,4.0,8.2,1007,4.284,5.867,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+36,Melia Milano,1,1,1628.0,5.0,8.8,1012,3.98,4.702,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+36,Melia Milano,2,1,1602.0,5.0,8.8,1012,3.98,4.702,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+36,Melia Milano,3,1,1602.0,5.0,8.8,1012,3.98,4.702,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+36,Melia Milano,4,0,1606.63,5.0,8.8,1012,3.98,4.702,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+36,Melia Milano,5,0,1606.63,5.0,8.8,1012,3.98,4.702,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+36,Melia Milano,6,0,1606.63,5.0,8.8,1012,3.98,4.702,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+37,Residence Inn By Marriott Milano Linate,1,1,980.0,3.0,9.6,96,4.425,3.917,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+37,Residence Inn By Marriott Milano Linate,2,1,980.0,3.0,9.6,96,4.425,3.917,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+37,Residence Inn By Marriott Milano Linate,3,1,980.0,3.0,9.6,96,4.425,3.917,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+37,Residence Inn By Marriott Milano Linate,4,0,982.96,3.0,9.6,96,4.425,3.917,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+37,Residence Inn By Marriott Milano Linate,5,0,982.96,3.0,9.6,96,4.425,3.917,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+37,Residence Inn By Marriott Milano Linate,6,0,982.96,3.0,9.6,96,4.425,3.917,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+38,Hotel Dei Cavalieri Milano Duomo,1,1,2096.0,4.0,9.0,1472,0.438,3.122,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+38,Hotel Dei Cavalieri Milano Duomo,2,1,2096.0,4.0,9.0,1472,0.438,3.122,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+38,Hotel Dei Cavalieri Milano Duomo,3,1,2096.0,4.0,9.0,1472,0.438,3.122,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+38,Hotel Dei Cavalieri Milano Duomo,4,0,1984.34,4.0,9.0,1472,0.438,3.122,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+38,Hotel Dei Cavalieri Milano Duomo,5,0,2023.95,4.0,9.0,1472,0.438,3.122,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+38,Hotel Dei Cavalieri Milano Duomo,6,0,1984.34,4.0,9.0,1472,0.438,3.122,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+39,"Casa Brera, a Luxury Collection Hotel, Milan",1,1,4647.0,5.0,9.2,60,0.546,2.477,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+39,"Casa Brera, a Luxury Collection Hotel, Milan",2,1,4647.0,5.0,9.2,60,0.546,2.477,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+39,"Casa Brera, a Luxury Collection Hotel, Milan",3,1,4647.0,5.0,9.2,60,0.546,2.477,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+39,"Casa Brera, a Luxury Collection Hotel, Milan",4,0,4662.37,5.0,9.2,60,0.546,2.477,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+39,"Casa Brera, a Luxury Collection Hotel, Milan",5,0,4662.37,5.0,9.2,60,0.546,2.477,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+39,"Casa Brera, a Luxury Collection Hotel, Milan",6,0,4662.37,5.0,9.2,60,0.546,2.477,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+40,c-hotels Rubens,1,1,1112.0,5.0,8.8,911,3.82,5.271,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+40,c-hotels Rubens,2,1,1099.0,5.0,8.8,911,3.82,5.271,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+40,c-hotels Rubens,3,1,1099.0,5.0,8.8,911,3.82,5.271,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+40,c-hotels Rubens,4,0,1102.72,5.0,8.8,911,3.82,5.271,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+40,c-hotels Rubens,5,0,1102.72,5.0,8.8,911,3.82,5.271,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+40,c-hotels Rubens,6,0,1102.72,5.0,8.8,911,3.82,5.271,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+41,Acca Sporting Hotel,1,1,618.0,4.0,8.6,433,7.766,10.131,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+41,Acca Sporting Hotel,2,1,618.0,4.0,8.6,433,7.766,10.131,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+41,Acca Sporting Hotel,3,1,618.0,4.0,8.6,433,7.766,10.131,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+41,Acca Sporting Hotel,4,0,619.99,4.0,8.6,433,7.766,10.131,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+41,Acca Sporting Hotel,5,0,619.99,4.0,8.6,433,7.766,10.131,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+41,Acca Sporting Hotel,6,0,619.99,4.0,8.6,433,7.766,10.131,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+42,NH Collection Milano City Life,1,1,1165.0,4.0,9.2,551,3.661,4.089,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+42,NH Collection Milano City Life,2,1,1165.0,4.0,9.2,551,3.661,4.089,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+42,NH Collection Milano City Life,3,1,1165.0,4.0,9.2,551,3.661,4.089,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+42,NH Collection Milano City Life,4,0,1169.05,4.0,9.2,551,3.661,4.089,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+42,NH Collection Milano City Life,5,0,1169.05,4.0,9.2,551,3.661,4.089,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+42,NH Collection Milano City Life,6,0,1169.05,4.0,9.2,551,3.661,4.089,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+43,Hotel Lume,1,1,757.0,3.0,8.4,11,3.878,1.513,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+43,Hotel Lume,2,1,684.0,3.0,8.4,11,3.878,1.513,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+43,Hotel Lume,3,1,757.0,3.0,8.4,11,3.878,1.513,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+43,Hotel Lume,4,0,687.24,3.0,8.4,11,3.878,1.513,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+43,Hotel Lume,5,0,686.32,3.0,8.4,11,3.878,1.513,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+43,Hotel Lume,6,0,687.24,3.0,8.4,11,3.878,1.513,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+44,NEO Hotel,1,1,938.0,4.0,8.8,1012,7.971,5.488,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+44,NEO Hotel,2,1,769.0,4.0,8.8,1012,7.971,5.488,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+44,NEO Hotel,3,1,769.0,4.0,8.8,1012,7.971,5.488,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+44,NEO Hotel,4,0,739.75,4.0,8.8,1012,7.971,5.488,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+44,NEO Hotel,5,0,724.09,4.0,8.8,1012,7.971,5.488,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+44,NEO Hotel,6,0,739.75,4.0,8.8,1012,7.971,5.488,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+45,Hotel Manin,1,1,1523.0,4.0,9.0,1000,1.134,1.569,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+45,Hotel Manin,2,1,1523.0,4.0,9.0,1000,1.134,1.569,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+45,Hotel Manin,3,1,1523.0,4.0,9.0,1000,1.134,1.569,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+45,Hotel Manin,4,0,1527.41,4.0,9.0,1000,1.134,1.569,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+45,Hotel Manin,5,0,1527.41,4.0,9.0,1000,1.134,1.569,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+45,Hotel Manin,6,0,1527.41,4.0,9.0,1000,1.134,1.569,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+46,Spice Hotel Milano,1,1,990.0,3.0,8.2,1372,2.375,0.345,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+46,Spice Hotel Milano,2,1,972.0,3.0,8.2,1372,2.375,0.345,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+46,Spice Hotel Milano,3,1,972.0,3.0,8.2,1372,2.375,0.345,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+46,Spice Hotel Milano,4,0,921.23,3.0,8.2,1372,2.375,0.345,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+46,Spice Hotel Milano,5,0,939.66,3.0,8.2,1372,2.375,0.345,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+46,Spice Hotel Milano,6,0,921.23,3.0,8.2,1372,2.375,0.345,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+47,Palazzo Loreto Hotel Milano,1,1,885.0,4.0,9.2,189,3.234,0.949,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+47,Palazzo Loreto Hotel Milano,2,1,885.0,4.0,9.2,189,3.234,0.949,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+47,Palazzo Loreto Hotel Milano,3,1,885.0,4.0,9.2,189,3.234,0.949,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+47,Palazzo Loreto Hotel Milano,4,0,819.9,4.0,9.2,189,3.234,0.949,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+47,Palazzo Loreto Hotel Milano,5,0,835.56,4.0,9.2,189,3.234,0.949,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+47,Palazzo Loreto Hotel Milano,6,0,819.9,4.0,9.2,189,3.234,0.949,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+48,The Unique Hotel,1,1,2465.0,4.0,9.4,622,0.968,2.401,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+48,The Unique Hotel,2,1,2421.0,4.0,9.4,622,0.968,2.401,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+48,The Unique Hotel,3,1,2465.0,4.0,9.4,622,0.968,2.401,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+48,The Unique Hotel,4,0,2371.26,4.0,9.4,622,0.968,2.401,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+48,The Unique Hotel,5,0,2141.87,4.0,9.4,622,0.968,2.401,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+48,The Unique Hotel,6,0,2371.26,4.0,9.4,622,0.968,2.401,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+49,Hotel Link Rho - JCUBE HOTELLERIE,1,1,624.0,2.0,8.6,4,13.964,13.834,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+49,Hotel Link Rho - JCUBE HOTELLERIE,2,1,544.0,2.0,8.6,4,13.964,13.834,0,0,Expedia.com,2026-12-10T19:30:27+00:00
+49,Hotel Link Rho - JCUBE HOTELLERIE,3,1,624.0,2.0,8.6,4,13.964,13.834,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+49,Hotel Link Rho - JCUBE HOTELLERIE,4,0,626.44,2.0,8.6,4,13.964,13.834,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+49,Hotel Link Rho - JCUBE HOTELLERIE,5,0,545.37,2.0,8.6,4,13.964,13.834,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+49,Hotel Link Rho - JCUBE HOTELLERIE,6,0,626.44,2.0,8.6,4,13.964,13.834,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+50,Hotel Glam Milano,1,1,1147.0,4.0,8.4,1416,2.352,0.342,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+50,Hotel Glam Milano,2,1,1141.0,4.0,8.4,1416,2.352,0.342,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+50,Hotel Glam Milano,3,1,1141.0,4.0,8.4,1416,2.352,0.342,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+50,Hotel Glam Milano,4,0,1070.47,4.0,8.4,1416,2.352,0.342,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+50,Hotel Glam Milano,5,0,1080.61,4.0,8.4,1416,2.352,0.342,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+50,Hotel Glam Milano,6,0,1070.47,4.0,8.4,1416,2.352,0.342,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+51,"Duo Milan Porta Nuova, A Tribute Portfolio Hotel",1,1,1326.0,4.0,9.0,710,2.361,0.544,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+51,"Duo Milan Porta Nuova, A Tribute Portfolio Hotel",2,1,1326.0,4.0,9.0,710,2.361,0.544,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+51,"Duo Milan Porta Nuova, A Tribute Portfolio Hotel",3,1,1326.0,4.0,9.0,710,2.361,0.544,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+51,"Duo Milan Porta Nuova, A Tribute Portfolio Hotel",4,0,1331.18,4.0,9.0,710,2.361,0.544,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+51,"Duo Milan Porta Nuova, A Tribute Portfolio Hotel",5,0,1331.18,4.0,9.0,710,2.361,0.544,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+51,"Duo Milan Porta Nuova, A Tribute Portfolio Hotel",6,0,1331.18,4.0,9.0,710,2.361,0.544,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+52,Hotel Sanpi Milano,1,1,1117.0,4.0,8.8,1001,1.738,1.007,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+52,Hotel Sanpi Milano,2,1,1009.0,4.0,8.8,1001,1.738,1.007,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+52,Hotel Sanpi Milano,3,1,1009.0,4.0,8.8,1001,1.738,1.007,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+52,Hotel Sanpi Milano,4,0,1060.34,4.0,8.8,1001,1.738,1.007,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+52,Hotel Sanpi Milano,5,0,1060.34,4.0,8.8,1001,1.738,1.007,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+52,Hotel Sanpi Milano,6,0,1060.34,4.0,8.8,1001,1.738,1.007,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+53,Lancaster Hotel,1,1,1081.0,3.0,9.4,936,2.388,3.222,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+53,Lancaster Hotel,2,1,1081.0,3.0,9.4,936,2.388,3.222,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+53,Lancaster Hotel,3,1,1081.0,3.0,9.4,936,2.388,3.222,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+53,Lancaster Hotel,4,0,1084.29,3.0,9.4,936,2.388,3.222,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+53,Lancaster Hotel,5,0,1084.29,3.0,9.4,936,2.388,3.222,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+53,Lancaster Hotel,6,0,1084.29,3.0,9.4,936,2.388,3.222,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+54,Hotel Milu Milano,1,1,1651.0,4.0,9.8,182,1.603,1.334,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+54,Hotel Milu Milano,2,1,1512.0,4.0,9.8,182,1.603,1.334,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+54,Hotel Milu Milano,3,1,1512.0,4.0,9.8,182,1.603,1.334,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+54,Hotel Milu Milano,4,0,1516.35,4.0,9.8,182,1.603,1.334,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+54,Hotel Milu Milano,5,0,1516.35,4.0,9.8,182,1.603,1.334,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+54,Hotel Milu Milano,6,0,1516.35,4.0,9.8,182,1.603,1.334,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+55,Belstay Milano Assago,1,1,684.0,4.0,8.4,468,8.97,11.578,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+55,Belstay Milano Assago,2,1,684.0,4.0,8.4,468,8.97,11.578,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+55,Belstay Milano Assago,3,1,684.0,4.0,8.4,468,8.97,11.578,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+55,Belstay Milano Assago,4,0,686.32,4.0,8.4,468,8.97,11.578,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+55,Belstay Milano Assago,5,0,658.68,4.0,8.4,468,8.97,11.578,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+55,Belstay Milano Assago,6,0,686.32,4.0,8.4,468,8.97,11.578,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+56,Hotel Flora,1,1,1152.0,3.0,8.6,1016,2.268,0.426,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+56,Hotel Flora,2,1,1152.0,3.0,8.6,1016,2.268,0.426,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+56,Hotel Flora,3,1,1152.0,3.0,8.6,1016,2.268,0.426,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+56,Hotel Flora,4,0,1081.53,3.0,8.6,1016,2.268,0.426,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+56,Hotel Flora,5,0,1102.72,3.0,8.6,1016,2.268,0.426,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+56,Hotel Flora,6,0,1081.53,3.0,8.6,1016,2.268,0.426,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+57,DORIA GRAND HOTEL ROOFTOP,1,1,1165.0,4.0,8.6,1020,2.813,0.556,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+57,DORIA GRAND HOTEL ROOFTOP,2,1,1129.0,4.0,8.6,1020,2.813,0.556,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+57,DORIA GRAND HOTEL ROOFTOP,3,1,1129.0,4.0,8.6,1020,2.813,0.556,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+57,DORIA GRAND HOTEL ROOFTOP,4,0,1132.2,4.0,8.6,1020,2.813,0.556,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+57,DORIA GRAND HOTEL ROOFTOP,5,0,1132.2,4.0,8.6,1020,2.813,0.556,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+57,DORIA GRAND HOTEL ROOFTOP,6,0,1132.2,4.0,8.6,1020,2.813,0.556,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+58,Sheraton Milan San Siro,1,1,1302.0,4.0,9.2,497,7.094,7.969,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+58,Sheraton Milan San Siro,2,1,1302.0,4.0,9.2,497,7.094,7.969,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+58,Sheraton Milan San Siro,3,1,1302.0,4.0,9.2,497,7.094,7.969,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+58,Sheraton Milan San Siro,4,0,1306.31,4.0,9.2,497,7.094,7.969,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+58,Sheraton Milan San Siro,5,0,1306.31,4.0,9.2,497,7.094,7.969,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+58,Sheraton Milan San Siro,6,0,1306.31,4.0,9.2,497,7.094,7.969,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+59,The Square Milano Duomo - Preferred Hotels & Resorts,1,1,2252.0,4.0,9.2,1022,0.436,3.122,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+59,The Square Milano Duomo - Preferred Hotels & Resorts,2,1,2274.0,4.0,9.2,1022,0.436,3.122,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+59,The Square Milano Duomo - Preferred Hotels & Resorts,3,1,2274.0,4.0,9.2,1022,0.436,3.122,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+59,The Square Milano Duomo - Preferred Hotels & Resorts,4,0,2211.88,4.0,9.2,1022,0.436,3.122,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+59,The Square Milano Duomo - Preferred Hotels & Resorts,5,0,2258.87,4.0,9.2,1022,0.436,3.122,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+59,The Square Milano Duomo - Preferred Hotels & Resorts,6,0,2211.88,4.0,9.2,1022,0.436,3.122,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+60,The Corner Duomo Hotel,1,1,1967.0,4.0,9.2,1007,0.295,2.417,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+60,The Corner Duomo Hotel,2,1,1967.0,4.0,9.2,1007,0.295,2.417,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+60,The Corner Duomo Hotel,3,1,1967.0,4.0,9.2,1007,0.295,2.417,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+60,The Corner Duomo Hotel,4,0,1912.48,4.0,9.2,1007,0.295,2.417,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+60,The Corner Duomo Hotel,5,0,1973.28,4.0,9.2,1007,0.295,2.417,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+60,The Corner Duomo Hotel,6,0,1912.48,4.0,9.2,1007,0.295,2.417,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+61,Hotel HÕMA 22 Marzo,1,1,774.0,2.0,9.2,406,1.558,2.719,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+61,Hotel HÕMA 22 Marzo,2,1,774.0,2.0,9.2,406,1.558,2.719,0,0,Expedia.com,2026-12-10T19:30:27+00:00
+61,Hotel HÕMA 22 Marzo,3,1,774.0,2.0,9.2,406,1.558,2.719,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+61,Hotel HÕMA 22 Marzo,4,0,776.6,2.0,9.2,406,1.558,2.719,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+61,Hotel HÕMA 22 Marzo,5,0,776.6,2.0,9.2,406,1.558,2.719,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+61,Hotel HÕMA 22 Marzo,6,0,776.6,2.0,9.2,406,1.558,2.719,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+62,Just Hotel Milano,1,1,1090.0,4.0,8.4,1013,2.31,0.384,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+62,Just Hotel Milano,2,1,1079.0,4.0,8.4,1013,2.31,0.384,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+62,Just Hotel Milano,3,1,1079.0,4.0,8.4,1013,2.31,0.384,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+62,Just Hotel Milano,4,0,1007.83,4.0,8.4,1013,2.31,0.384,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+62,Just Hotel Milano,5,0,1026.26,4.0,8.4,1013,2.31,0.384,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+62,Just Hotel Milano,6,0,1007.83,4.0,8.4,1013,2.31,0.384,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+63,AN Hotel Milano San Donato,1,1,736.0,3.0,8.6,104,6.68,7.614,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+63,AN Hotel Milano San Donato,2,1,744.0,3.0,8.6,104,6.68,7.614,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+63,AN Hotel Milano San Donato,3,1,667.0,3.0,8.6,104,6.68,7.614,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+63,AN Hotel Milano San Donato,4,0,746.2,3.0,8.6,104,6.68,7.614,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+63,AN Hotel Milano San Donato,5,0,746.2,3.0,8.6,104,6.68,7.614,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+63,AN Hotel Milano San Donato,6,0,746.2,3.0,8.6,104,6.68,7.614,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+64,NH Collection Milano Porta Nuova,1,1,1300.0,4.0,8.8,1000,1.899,1.183,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+64,NH Collection Milano Porta Nuova,2,1,1300.0,4.0,8.8,1000,1.899,1.183,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+64,NH Collection Milano Porta Nuova,3,1,1300.0,4.0,8.8,1000,1.899,1.183,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+64,NH Collection Milano Porta Nuova,4,0,1304.47,4.0,8.8,1000,1.899,1.183,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+64,NH Collection Milano Porta Nuova,5,0,1304.47,4.0,8.8,1000,1.899,1.183,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+64,NH Collection Milano Porta Nuova,6,0,1304.47,4.0,8.8,1000,1.899,1.183,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+65,Antica Locanda dei Mercanti,1,1,2617.0,4.0,9.2,331,0.66,2.666,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+65,Antica Locanda dei Mercanti,2,1,2618.0,4.0,9.2,331,0.66,2.666,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+65,Antica Locanda dei Mercanti,3,1,2618.0,4.0,9.2,331,0.66,2.666,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+65,Antica Locanda dei Mercanti,4,0,2502.07,4.0,9.2,331,0.66,2.666,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+65,Antica Locanda dei Mercanti,5,0,2551.82,4.0,9.2,331,0.66,2.666,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+65,Antica Locanda dei Mercanti,6,0,2502.07,4.0,9.2,331,0.66,2.666,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+66,WorldHotel Casati 18,1,1,1556.0,4.0,8.8,924,1.862,0.897,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+66,WorldHotel Casati 18,2,1,1440.0,4.0,8.8,924,1.862,0.897,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+66,WorldHotel Casati 18,3,1,1556.0,4.0,8.8,924,1.862,0.897,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+66,WorldHotel Casati 18,4,0,1561.49,4.0,8.8,924,1.862,0.897,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+66,WorldHotel Casati 18,5,0,1445.42,4.0,8.8,924,1.862,0.897,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+66,WorldHotel Casati 18,6,0,1561.49,4.0,8.8,924,1.862,0.897,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+67,Joy 124 Hotel Milano,1,1,820.0,4.0,8.4,524,3.422,0.747,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+67,Joy 124 Hotel Milano,2,1,820.0,4.0,8.4,524,3.422,0.747,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+67,Joy 124 Hotel Milano,3,1,820.0,4.0,8.4,524,3.422,0.747,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+67,Joy 124 Hotel Milano,4,0,768.31,4.0,8.4,524,3.422,0.747,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+67,Joy 124 Hotel Milano,5,0,774.76,4.0,8.4,524,3.422,0.747,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+67,Joy 124 Hotel Milano,6,0,768.31,4.0,8.4,524,3.422,0.747,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+68,Quark Hotel Milano,1,1,923.0,4.0,8.8,811,3.315,5.925,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+68,Quark Hotel Milano,2,1,907.0,4.0,8.8,811,3.315,5.925,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+68,Quark Hotel Milano,3,1,907.0,4.0,8.8,811,3.315,5.925,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+68,Quark Hotel Milano,4,0,884.39,4.0,8.8,811,3.315,5.925,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+68,Quark Hotel Milano,5,0,909.26,4.0,8.8,811,3.315,5.925,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+68,Quark Hotel Milano,6,0,884.39,4.0,8.8,811,3.315,5.925,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+69,Klima Hotel Milano Fiere,1,1,833.0,4.0,8.2,1004,8.159,7.573,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+69,Klima Hotel Milano Fiere,2,1,833.0,4.0,8.2,1004,8.159,7.573,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+69,Klima Hotel Milano Fiere,3,1,833.0,4.0,8.2,1004,8.159,7.573,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+69,Klima Hotel Milano Fiere,4,0,819.9,4.0,8.2,1004,8.159,7.573,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+69,Klima Hotel Milano Fiere,5,0,827.27,4.0,8.2,1004,8.159,7.573,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+69,Klima Hotel Milano Fiere,6,0,819.9,4.0,8.2,1004,8.159,7.573,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+70,voco Milan - Fiere by IHG,1,1,1007.0,4.0,8.4,1002,7.437,6.831,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+70,voco Milan - Fiere by IHG,2,1,1007.0,4.0,8.4,1002,7.437,6.831,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+70,voco Milan - Fiere by IHG,3,1,1007.0,4.0,8.4,1002,7.437,6.831,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+70,voco Milan - Fiere by IHG,4,0,1010.59,4.0,8.4,1002,7.437,6.831,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+70,voco Milan - Fiere by IHG,5,0,1010.59,4.0,8.4,1002,7.437,6.831,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+70,voco Milan - Fiere by IHG,6,0,1010.59,4.0,8.4,1002,7.437,6.831,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+71,NH Collection Milano Touring,1,1,1475.0,4.0,8.8,1001,1.463,1.255,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+71,NH Collection Milano Touring,2,1,1475.0,4.0,8.8,1001,1.463,1.255,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+71,NH Collection Milano Touring,3,1,1475.0,4.0,8.8,1001,1.463,1.255,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+71,NH Collection Milano Touring,4,0,1479.5,4.0,8.8,1001,1.463,1.255,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+71,NH Collection Milano Touring,5,0,1479.5,4.0,8.8,1001,1.463,1.255,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+71,NH Collection Milano Touring,6,0,1479.5,4.0,8.8,1001,1.463,1.255,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+72,Belstay Milano Linate,1,1,616.0,4.0,8.4,500,7.825,7.751,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+72,Belstay Milano Linate,2,1,634.0,4.0,8.4,500,7.825,7.751,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+72,Belstay Milano Linate,3,1,604.0,4.0,8.4,500,7.825,7.751,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+72,Belstay Milano Linate,4,0,635.65,4.0,8.4,500,7.825,7.751,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+72,Belstay Milano Linate,5,0,635.65,4.0,8.4,500,7.825,7.751,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+72,Belstay Milano Linate,6,0,635.65,4.0,8.4,500,7.825,7.751,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+73,Litta Palace Milano Urban Resort,1,1,1060.0,4.0,9.0,771,16.8,16.137,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+73,Litta Palace Milano Urban Resort,2,1,958.0,4.0,9.0,771,16.8,16.137,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+73,Litta Palace Milano Urban Resort,3,1,958.0,4.0,9.0,771,16.8,16.137,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+73,Litta Palace Milano Urban Resort,4,0,829.11,4.0,9.0,771,16.8,16.137,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+73,Litta Palace Milano Urban Resort,5,0,829.11,4.0,9.0,771,16.8,16.137,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+73,Litta Palace Milano Urban Resort,6,0,829.11,4.0,9.0,771,16.8,16.137,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+74,Casual Eclettico Milano Hotel by Casual Hoteles,1,1,1049.0,3.0,8.0,193,2.298,0.947,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+74,Casual Eclettico Milano Hotel by Casual Hoteles,2,1,954.0,3.0,8.0,193,2.298,0.947,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+74,Casual Eclettico Milano Hotel by Casual Hoteles,3,1,1049.0,3.0,8.0,193,2.298,0.947,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+74,Casual Eclettico Milano Hotel by Casual Hoteles,4,0,1052.05,3.0,8.0,193,2.298,0.947,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+74,Casual Eclettico Milano Hotel by Casual Hoteles,5,0,957.16,3.0,8.0,193,2.298,0.947,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+74,Casual Eclettico Milano Hotel by Casual Hoteles,6,0,1052.05,3.0,8.0,193,2.298,0.947,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+75,Cosmo Hotel Torri,1,1,712.0,4.0,8.8,538,20.199,17.679,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+75,Cosmo Hotel Torri,2,1,712.0,4.0,8.8,538,20.199,17.679,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+75,Cosmo Hotel Torri,3,1,712.0,4.0,8.8,538,20.199,17.679,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+75,Cosmo Hotel Torri,4,0,713.96,4.0,8.8,538,20.199,17.679,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+75,Cosmo Hotel Torri,5,0,713.96,4.0,8.8,538,20.199,17.679,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+75,Cosmo Hotel Torri,6,0,713.96,4.0,8.8,538,20.199,17.679,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+76,Hotel Alga,1,1,824.0,3.0,8.4,351,5.721,8.402,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+76,Hotel Alga,2,1,733.0,3.0,8.4,351,5.721,8.402,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+76,Hotel Alga,3,1,733.0,3.0,8.4,351,5.721,8.402,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+76,Hotel Alga,4,0,735.15,3.0,8.4,351,5.721,8.402,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+76,Hotel Alga,5,0,735.15,3.0,8.4,351,5.721,8.402,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+76,Hotel Alga,6,0,735.15,3.0,8.4,351,5.721,8.402,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+77,c-hotels Mirage,1,1,736.0,4.0,8.8,749,5.169,4.977,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+77,c-hotels Mirage,2,1,726.0,4.0,8.8,749,5.169,4.977,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+77,c-hotels Mirage,3,1,736.0,4.0,8.8,749,5.169,4.977,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+77,c-hotels Mirage,4,0,737.91,4.0,8.8,749,5.169,4.977,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+77,c-hotels Mirage,5,0,728.7,4.0,8.8,749,5.169,4.977,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+77,c-hotels Mirage,6,0,737.91,4.0,8.8,749,5.169,4.977,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+78,INNSiDE by Meliá Milano Torre Galfa,1,1,1332.0,4.0,9.4,753,2.516,0.458,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+78,INNSiDE by Meliá Milano Torre Galfa,2,1,1332.0,4.0,9.4,753,2.516,0.458,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+78,INNSiDE by Meliá Milano Torre Galfa,3,1,1332.0,4.0,9.4,753,2.516,0.458,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+78,INNSiDE by Meliá Milano Torre Galfa,4,0,1335.79,4.0,9.4,753,2.516,0.458,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+78,INNSiDE by Meliá Milano Torre Galfa,5,0,1335.79,4.0,9.4,753,2.516,0.458,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+78,INNSiDE by Meliá Milano Torre Galfa,6,0,1335.79,4.0,9.4,753,2.516,0.458,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+79,Château Monfort,1,1,2351.0,5.0,9.6,1012,1.291,2.067,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+79,Château Monfort,2,1,2351.0,5.0,9.6,1012,1.291,2.067,0,0,Expedia.com,2026-12-10T19:30:27+00:00
+79,Château Monfort,3,1,2351.0,5.0,9.6,1012,1.291,2.067,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+79,Château Monfort,4,0,2205.44,5.0,9.6,1012,1.291,2.067,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+79,Château Monfort,5,0,2248.73,5.0,9.6,1012,1.291,2.067,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+79,Château Monfort,6,0,2205.44,5.0,9.6,1012,1.291,2.067,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+80,Locanda San Paolo,1,1,664.0,3.5,8.8,198,14.918,12.231,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+80,Locanda San Paolo,2,1,607.0,3.5,8.8,198,14.918,12.231,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+80,Locanda San Paolo,3,1,607.0,3.5,8.8,198,14.918,12.231,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+80,Locanda San Paolo,4,0,608.94,3.5,8.8,198,14.918,12.231,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+80,Locanda San Paolo,5,0,608.94,3.5,8.8,198,14.918,12.231,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+80,Locanda San Paolo,6,0,608.94,3.5,8.8,198,14.918,12.231,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+81,Hotel Degli Arcimboldi,1,1,764.0,4.0,8.2,1007,7.073,4.412,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+81,Hotel Degli Arcimboldi,2,1,748.0,4.0,8.2,1007,7.073,4.412,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+81,Hotel Degli Arcimboldi,3,1,748.0,4.0,8.2,1007,7.073,4.412,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+81,Hotel Degli Arcimboldi,4,0,703.82,4.0,8.2,1007,7.073,4.412,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+81,Hotel Degli Arcimboldi,5,0,716.72,4.0,8.2,1007,7.073,4.412,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+81,Hotel Degli Arcimboldi,6,0,703.82,4.0,8.2,1007,7.073,4.412,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+82,Hyatt Centric Milan Centrale,1,1,1429.0,4.0,9.0,1003,2.287,0.544,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+82,Hyatt Centric Milan Centrale,2,1,1429.0,4.0,9.0,1003,2.287,0.544,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+82,Hyatt Centric Milan Centrale,3,1,1429.0,4.0,9.0,1003,2.287,0.544,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+82,Hyatt Centric Milan Centrale,4,0,1433.44,4.0,9.0,1003,2.287,0.544,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+82,Hyatt Centric Milan Centrale,5,0,1433.44,4.0,9.0,1003,2.287,0.544,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+82,Hyatt Centric Milan Centrale,6,0,1433.44,4.0,9.0,1003,2.287,0.544,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+83,Garibaldi Palace,1,1,1357.0,3.0,8.6,222,1.469,1.98,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+83,Garibaldi Palace,2,1,1357.0,3.0,8.6,222,1.469,1.98,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+83,Garibaldi Palace,3,1,1357.0,3.0,8.6,222,1.469,1.98,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+83,Garibaldi Palace,4,0,1361.58,3.0,8.6,222,1.469,1.98,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+83,Garibaldi Palace,5,0,1361.58,3.0,8.6,222,1.469,1.98,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+83,Garibaldi Palace,6,0,1361.58,3.0,8.6,222,1.469,1.98,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+84,San Gregorio Rooms Milano Centrale,1,1,684.0,2.0,8.8,73,2.02,0.675,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+84,San Gregorio Rooms Milano Centrale,2,1,629.0,2.0,8.8,73,2.02,0.675,0,0,Expedia.com,2026-12-10T19:30:27+00:00
+84,San Gregorio Rooms Milano Centrale,3,1,629.0,2.0,8.8,73,2.02,0.675,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+84,San Gregorio Rooms Milano Centrale,4,0,603.41,2.0,8.8,73,2.02,0.675,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+84,San Gregorio Rooms Milano Centrale,5,0,603.41,2.0,8.8,73,2.02,0.675,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+84,San Gregorio Rooms Milano Centrale,6,0,603.41,2.0,8.8,73,2.02,0.675,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+85,Smart Hotel Milano,1,1,1090.0,4.0,8.4,967,2.308,0.386,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+85,Smart Hotel Milano,2,1,1071.0,4.0,8.4,967,2.308,0.386,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+85,Smart Hotel Milano,3,1,1071.0,4.0,8.4,967,2.308,0.386,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+85,Smart Hotel Milano,4,0,1007.83,4.0,8.4,967,2.308,0.386,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+85,Smart Hotel Milano,5,0,1026.26,4.0,8.4,967,2.308,0.386,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+85,Smart Hotel Milano,6,0,1007.83,4.0,8.4,967,2.308,0.386,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+86,Holiday Inn Milan Nord Zara by IHG,1,1,713.0,4.0,8.8,788,10.589,7.895,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+86,Holiday Inn Milan Nord Zara by IHG,2,1,713.0,4.0,8.8,788,10.589,7.895,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+86,Holiday Inn Milan Nord Zara by IHG,3,1,713.0,4.0,8.8,788,10.589,7.895,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+86,Holiday Inn Milan Nord Zara by IHG,4,0,715.8,4.0,8.8,788,10.589,7.895,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+86,Holiday Inn Milan Nord Zara by IHG,5,0,715.8,4.0,8.8,788,10.589,7.895,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+86,Holiday Inn Milan Nord Zara by IHG,6,0,715.8,4.0,8.8,788,10.589,7.895,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+87,Spark by Hilton Milan Linate Airport,1,1,679.0,3.0,7.8,31,6.939,6.289,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+87,Spark by Hilton Milan Linate Airport,2,1,679.0,3.0,7.8,31,6.939,6.289,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+87,Spark by Hilton Milan Linate Airport,3,1,679.0,3.0,7.8,31,6.939,6.289,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+87,Spark by Hilton Milan Linate Airport,4,0,681.71,3.0,7.8,31,6.939,6.289,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+87,Spark by Hilton Milan Linate Airport,5,0,681.71,3.0,7.8,31,6.939,6.289,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+87,Spark by Hilton Milan Linate Airport,6,0,681.71,3.0,7.8,31,6.939,6.289,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+88,J24 Hotel Milano,1,1,866.0,4.0,8.2,1004,3.794,2.216,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+88,J24 Hotel Milano,2,1,852.0,4.0,8.2,1004,3.794,2.216,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+88,J24 Hotel Milano,3,1,852.0,4.0,8.2,1004,3.794,2.216,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+88,J24 Hotel Milano,4,0,796.87,4.0,8.2,1004,3.794,2.216,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+88,J24 Hotel Milano,5,0,818.06,4.0,8.2,1004,3.794,2.216,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+88,J24 Hotel Milano,6,0,796.87,4.0,8.2,1004,3.794,2.216,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+89,Casa Baglioni Milan - The Leading Hotels of the World,1,1,5538.0,5.0,9.8,129,0.953,1.817,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+89,Casa Baglioni Milan - The Leading Hotels of the World,2,1,5538.0,5.0,9.8,129,0.953,1.817,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+89,Casa Baglioni Milan - The Leading Hotels of the World,3,1,5538.0,5.0,9.8,129,0.953,1.817,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+89,Casa Baglioni Milan - The Leading Hotels of the World,4,0,5556.89,5.0,9.8,129,0.953,1.817,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+89,Casa Baglioni Milan - The Leading Hotels of the World,5,0,5556.89,5.0,9.8,129,0.953,1.817,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+89,Casa Baglioni Milan - The Leading Hotels of the World,6,0,5556.89,5.0,9.8,129,0.953,1.817,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+90,AC Hotel Milano by Marriott,1,1,1392.0,4.0,8.8,917,2.434,1.689,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+90,AC Hotel Milano by Marriott,2,1,1392.0,4.0,8.8,917,2.434,1.689,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+90,AC Hotel Milano by Marriott,3,1,1392.0,4.0,8.8,917,2.434,1.689,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+90,AC Hotel Milano by Marriott,4,0,1396.59,4.0,8.8,917,2.434,1.689,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+90,AC Hotel Milano by Marriott,5,0,1396.59,4.0,8.8,917,2.434,1.689,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+90,AC Hotel Milano by Marriott,6,0,1396.59,4.0,8.8,917,2.434,1.689,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+91,Starhotels Tourist,1,1,1040.0,4.0,8.8,977,7.14,4.496,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+91,Starhotels Tourist,2,1,1023.0,4.0,8.8,977,7.14,4.496,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+91,Starhotels Tourist,3,1,1040.0,4.0,8.8,977,7.14,4.496,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+91,Starhotels Tourist,4,0,1043.76,4.0,8.8,977,7.14,4.496,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+91,Starhotels Tourist,5,0,1026.26,4.0,8.8,977,7.14,4.496,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+91,Starhotels Tourist,6,0,1043.76,4.0,8.8,977,7.14,4.496,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+92,Easy Milano Rooms & Apartments,1,1,779.0,2.0,8.0,64,1.903,4.591,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+92,Easy Milano Rooms & Apartments,2,1,708.0,2.0,8.0,64,1.903,4.591,0,1,Expedia.com,2026-12-10T19:30:27+00:00
+92,Easy Milano Rooms & Apartments,3,1,708.0,2.0,8.0,64,1.903,4.591,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+92,Easy Milano Rooms & Apartments,4,0,687.24,2.0,8.0,64,1.903,4.591,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+92,Easy Milano Rooms & Apartments,5,0,687.24,2.0,8.0,64,1.903,4.591,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+92,Easy Milano Rooms & Apartments,6,0,687.24,2.0,8.0,64,1.903,4.591,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+93,Duomo Smart Suites,1,1,1181.0,4.5,8.6,609,0.683,3.376,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+93,Duomo Smart Suites,2,1,1110.0,4.5,8.6,609,0.683,3.376,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+93,Duomo Smart Suites,3,1,1110.0,4.5,8.6,609,0.683,3.376,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+93,Duomo Smart Suites,4,0,1040.07,4.5,8.6,609,0.683,3.376,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+93,Duomo Smart Suites,5,0,1040.07,4.5,8.6,609,0.683,3.376,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+93,Duomo Smart Suites,6,0,1040.07,4.5,8.6,609,0.683,3.376,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+94,Kira Suites Hotel Milano,1,1,796.0,4.0,8.8,74,3.785,2.198,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+94,Kira Suites Hotel Milano,2,1,796.0,4.0,8.8,74,3.785,2.198,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+94,Kira Suites Hotel Milano,3,1,796.0,4.0,8.8,74,3.785,2.198,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+94,Kira Suites Hotel Milano,4,0,797.79,4.0,8.8,74,3.785,2.198,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+94,Kira Suites Hotel Milano,5,0,797.79,4.0,8.8,74,3.785,2.198,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+94,Kira Suites Hotel Milano,6,0,797.79,4.0,8.8,74,3.785,2.198,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+95,Bianca Maria Palace Hotel,1,1,1441.0,4.0,8.8,1000,1.157,2.581,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+95,Bianca Maria Palace Hotel,2,1,1441.0,4.0,8.8,1000,1.157,2.581,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+95,Bianca Maria Palace Hotel,3,1,1441.0,4.0,8.8,1000,1.157,2.581,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+95,Bianca Maria Palace Hotel,4,0,1328.42,4.0,8.8,1000,1.157,2.581,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+95,Bianca Maria Palace Hotel,5,0,1354.21,4.0,8.8,1000,1.157,2.581,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+95,Bianca Maria Palace Hotel,6,0,1328.42,4.0,8.8,1000,1.157,2.581,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+96,Hotel Regina,1,1,1629.0,4.0,8.8,1002,1.084,3.594,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+96,Hotel Regina,2,1,1629.0,4.0,8.8,1002,1.084,3.594,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+96,Hotel Regina,3,1,1629.0,4.0,8.8,1002,1.084,3.594,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+96,Hotel Regina,4,0,1634.27,4.0,8.8,1002,1.084,3.594,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+96,Hotel Regina,5,0,1634.27,4.0,8.8,1002,1.084,3.594,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+96,Hotel Regina,6,0,1634.27,4.0,8.8,1002,1.084,3.594,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+97,Genius Hotel Downtown,1,1,1684.0,3.0,8.4,643,0.808,2.788,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+97,Genius Hotel Downtown,2,1,1619.0,3.0,8.4,643,0.808,2.788,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+97,Genius Hotel Downtown,3,1,1684.0,3.0,8.4,643,0.808,2.788,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+97,Genius Hotel Downtown,4,0,1689.54,3.0,8.4,643,0.808,2.788,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+97,Genius Hotel Downtown,5,0,1625.06,3.0,8.4,643,0.808,2.788,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+97,Genius Hotel Downtown,6,0,1689.54,3.0,8.4,643,0.808,2.788,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+98,Albergo Amalfi Milano,1,1,709.0,2.0,8.4,183,2.966,4.712,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+98,Albergo Amalfi Milano,2,1,637.0,2.0,8.4,183,2.966,4.712,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+98,Albergo Amalfi Milano,3,1,637.0,2.0,8.4,183,2.966,4.712,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+98,Albergo Amalfi Milano,4,0,586.83,2.0,8.4,183,2.966,4.712,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+98,Albergo Amalfi Milano,5,0,580.38,2.0,8.4,183,2.966,4.712,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+98,Albergo Amalfi Milano,6,0,586.83,2.0,8.4,183,2.966,4.712,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+99,Hotel Mozart,1,1,1123.0,4.0,8.8,234,2.907,2.989,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+99,Hotel Mozart,2,1,1029.0,4.0,8.8,234,2.907,2.989,0,0,Expedia.com,2026-12-10T19:30:27+00:00
+99,Hotel Mozart,3,1,1123.0,4.0,8.8,234,2.907,2.989,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+99,Hotel Mozart,4,0,1044.68,4.0,8.8,234,2.907,2.989,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+99,Hotel Mozart,5,0,1032.7,4.0,8.8,234,2.907,2.989,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+99,Hotel Mozart,6,0,1044.68,4.0,8.8,234,2.907,2.989,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+100,iH Hotels Milano Ambasciatori,1,1,1734.0,4.0,7.8,1020,0.266,2.581,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+100,iH Hotels Milano Ambasciatori,2,1,1734.0,4.0,7.8,1020,0.266,2.581,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+100,iH Hotels Milano Ambasciatori,3,1,1734.0,4.0,7.8,1020,0.266,2.581,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+100,iH Hotels Milano Ambasciatori,4,0,1740.21,4.0,7.8,1020,0.266,2.581,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+100,iH Hotels Milano Ambasciatori,5,0,1740.21,4.0,7.8,1020,0.266,2.581,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+100,iH Hotels Milano Ambasciatori,6,0,1740.21,4.0,7.8,1020,0.266,2.581,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+101,Best Western Plus The Hub Hotel,1,1,895.0,4.0,8.0,1006,7.895,7.308,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+101,Best Western Plus The Hub Hotel,2,1,874.0,4.0,8.0,1006,7.895,7.308,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+101,Best Western Plus The Hub Hotel,3,1,895.0,4.0,8.0,1006,7.895,7.308,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+101,Best Western Plus The Hub Hotel,4,0,898.2,4.0,8.0,1006,7.895,7.308,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+101,Best Western Plus The Hub Hotel,5,0,817.13,4.0,8.0,1006,7.895,7.308,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+101,Best Western Plus The Hub Hotel,6,0,898.2,4.0,8.0,1006,7.895,7.308,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+102,Sechi Hotel Milano,1,1,670.0,2.0,10.0,1,3.327,5.991,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+102,Sechi Hotel Milano,2,1,670.0,2.0,10.0,1,3.327,5.991,0,0,Expedia.com,2026-12-10T19:30:27+00:00
+102,Sechi Hotel Milano,3,1,670.0,2.0,10.0,1,3.327,5.991,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+102,Sechi Hotel Milano,4,0,623.68,2.0,10.0,1,3.327,5.991,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+102,Sechi Hotel Milano,5,0,634.73,2.0,10.0,1,3.327,5.991,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+102,Sechi Hotel Milano,6,0,623.68,2.0,10.0,1,3.327,5.991,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+103,For You Hotel,1,1,1081.0,4.0,8.6,355,12.832,10.935,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+103,For You Hotel,2,1,1013.0,4.0,8.6,355,12.832,10.935,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+103,For You Hotel,3,1,1013.0,4.0,8.6,355,12.832,10.935,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+103,For You Hotel,4,0,965.45,4.0,8.6,355,12.832,10.935,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+103,For You Hotel,5,0,965.45,4.0,8.6,355,12.832,10.935,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+103,For You Hotel,6,0,965.45,4.0,8.6,355,12.832,10.935,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+104,Palazzo Cornalia Hotel Milano,1,1,1064.0,3.0,8.0,16,2.077,0.766,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+104,Palazzo Cornalia Hotel Milano,2,1,1064.0,3.0,8.0,16,2.077,0.766,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+104,Palazzo Cornalia Hotel Milano,3,1,1064.0,3.0,8.0,16,2.077,0.766,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+104,Palazzo Cornalia Hotel Milano,4,0,946.11,3.0,8.0,16,2.077,0.766,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+104,Palazzo Cornalia Hotel Milano,5,0,1067.71,3.0,8.0,16,2.077,0.766,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+104,Palazzo Cornalia Hotel Milano,6,0,946.11,3.0,8.0,16,2.077,0.766,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+105,Hotel Cristoforo Colombo – Preferred Hotels & Resorts,1,1,1753.0,4.0,8.8,1002,1.698,1.206,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+105,Hotel Cristoforo Colombo – Preferred Hotels & Resorts,2,1,1677.0,4.0,8.8,1002,1.698,1.206,0,0,Expedia.com,2026-12-10T19:30:27+00:00
+105,Hotel Cristoforo Colombo – Preferred Hotels & Resorts,3,1,1753.0,4.0,8.8,1002,1.698,1.206,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+105,Hotel Cristoforo Colombo – Preferred Hotels & Resorts,4,0,1565.18,4.0,8.8,1002,1.698,1.206,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+105,Hotel Cristoforo Colombo – Preferred Hotels & Resorts,5,0,1482.27,4.0,8.8,1002,1.698,1.206,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+105,Hotel Cristoforo Colombo – Preferred Hotels & Resorts,6,0,1565.18,4.0,8.8,1002,1.698,1.206,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+106,UNA Hotels Scandinavia Milano,1,1,1019.0,4.0,8.6,1001,3.209,3.171,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+106,UNA Hotels Scandinavia Milano,2,1,1019.0,4.0,8.6,1001,3.209,3.171,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+106,UNA Hotels Scandinavia Milano,3,1,1019.0,4.0,8.6,1001,3.209,3.171,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+106,UNA Hotels Scandinavia Milano,4,0,908.34,4.0,8.6,1001,3.209,3.171,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+106,UNA Hotels Scandinavia Milano,5,0,889.91,4.0,8.6,1001,3.209,3.171,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+106,UNA Hotels Scandinavia Milano,6,0,908.34,4.0,8.6,1001,3.209,3.171,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+107,"Palazzo Touring Club Milan, A Radisson Collection Hotel",1,1,3182.0,5.0,9.4,308,0.667,3.355,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+107,"Palazzo Touring Club Milan, A Radisson Collection Hotel",2,1,3182.0,5.0,9.4,308,0.667,3.355,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+107,"Palazzo Touring Club Milan, A Radisson Collection Hotel",3,1,3182.0,5.0,9.4,308,0.667,3.355,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+107,"Palazzo Touring Club Milan, A Radisson Collection Hotel",4,0,3193.0,5.0,9.4,308,0.667,3.355,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+107,"Palazzo Touring Club Milan, A Radisson Collection Hotel",5,0,3193.0,5.0,9.4,308,0.667,3.355,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+107,"Palazzo Touring Club Milan, A Radisson Collection Hotel",6,0,3193.0,5.0,9.4,308,0.667,3.355,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+108,NH Milano Fiera,1,1,824.0,4.0,8.4,1010,10.831,10.613,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+108,NH Milano Fiera,2,1,824.0,4.0,8.4,1010,10.831,10.613,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+108,NH Milano Fiera,3,1,824.0,4.0,8.4,1010,10.831,10.613,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+108,NH Milano Fiera,4,0,826.35,4.0,8.4,1010,10.831,10.613,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+108,NH Milano Fiera,5,0,826.35,4.0,8.4,1010,10.831,10.613,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+108,NH Milano Fiera,6,0,826.35,4.0,8.4,1010,10.831,10.613,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+109,Sina The Gray,1,1,2955.0,5.0,8.4,199,0.169,2.56,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+109,Sina The Gray,2,1,2955.0,5.0,8.4,199,0.169,2.56,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+109,Sina The Gray,3,1,2955.0,5.0,8.4,199,0.169,2.56,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+109,Sina The Gray,4,0,2965.45,5.0,8.4,199,0.169,2.56,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+109,Sina The Gray,5,0,2965.45,5.0,8.4,199,0.169,2.56,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+109,Sina The Gray,6,0,2965.45,5.0,8.4,199,0.169,2.56,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+110,Milan Retreats Duomo Suites,1,1,1048.0,2.0,9.4,166,0.522,2.415,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+110,Milan Retreats Duomo Suites,2,1,978.0,2.0,9.4,166,0.522,2.415,0,0,Expedia.com,2026-12-10T19:30:27+00:00
+110,Milan Retreats Duomo Suites,3,1,978.0,2.0,9.4,166,0.522,2.415,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+110,Milan Retreats Duomo Suites,4,0,925.84,2.0,9.4,166,0.522,2.415,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+110,Milan Retreats Duomo Suites,5,0,982.04,2.0,9.4,166,0.522,2.415,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+110,Milan Retreats Duomo Suites,6,0,925.84,2.0,9.4,166,0.522,2.415,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+111,Hotel Capitol,1,1,1340.0,4.0,8.6,609,2.598,4.248,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+111,Hotel Capitol,2,1,1335.0,4.0,8.6,609,2.598,4.248,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+111,Hotel Capitol,3,1,1335.0,4.0,8.6,609,2.598,4.248,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+111,Hotel Capitol,4,0,1248.27,4.0,8.6,609,2.598,4.248,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+111,Hotel Capitol,5,0,1272.22,4.0,8.6,609,2.598,4.248,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+111,Hotel Capitol,6,0,1248.27,4.0,8.6,609,2.598,4.248,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+112,"Radisson Blu Hotel, Milan",1,1,1195.0,4.0,8.8,1000,5.478,4.927,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+112,"Radisson Blu Hotel, Milan",2,1,1195.0,4.0,8.8,1000,5.478,4.927,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+112,"Radisson Blu Hotel, Milan",3,1,1195.0,4.0,8.8,1000,5.478,4.927,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+112,"Radisson Blu Hotel, Milan",4,0,1198.53,4.0,8.8,1000,5.478,4.927,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+112,"Radisson Blu Hotel, Milan",5,0,1198.53,4.0,8.8,1000,5.478,4.927,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+112,"Radisson Blu Hotel, Milan",6,0,1198.53,4.0,8.8,1000,5.478,4.927,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+113,Avani Palazzo Moscova Milan Hotel,1,1,1300.0,4.0,8.4,404,1.852,1.33,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+113,Avani Palazzo Moscova Milan Hotel,2,1,1300.0,4.0,8.4,404,1.852,1.33,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+113,Avani Palazzo Moscova Milan Hotel,3,1,1300.0,4.0,8.4,404,1.852,1.33,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+113,Avani Palazzo Moscova Milan Hotel,4,0,1304.47,4.0,8.4,404,1.852,1.33,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+113,Avani Palazzo Moscova Milan Hotel,5,0,1304.47,4.0,8.4,404,1.852,1.33,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+113,Avani Palazzo Moscova Milan Hotel,6,0,1304.47,4.0,8.4,404,1.852,1.33,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+114,"Puccini Hotel Milan, Tapestry Collection by Hilton",1,1,1205.0,4.0,9.6,9,2.192,0.899,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+114,"Puccini Hotel Milan, Tapestry Collection by Hilton",2,1,1205.0,4.0,9.6,9,2.192,0.899,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+114,"Puccini Hotel Milan, Tapestry Collection by Hilton",3,1,1205.0,4.0,9.6,9,2.192,0.899,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+114,"Puccini Hotel Milan, Tapestry Collection by Hilton",4,0,1208.66,4.0,9.6,9,2.192,0.899,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+114,"Puccini Hotel Milan, Tapestry Collection by Hilton",5,0,1208.66,4.0,9.6,9,2.192,0.899,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+114,"Puccini Hotel Milan, Tapestry Collection by Hilton",6,0,1208.66,4.0,9.6,9,2.192,0.899,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+115,ibis Styles Milano Centro,1,1,764.0,3.0,8.0,1009,2.16,0.875,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+115,ibis Styles Milano Centro,2,1,764.0,3.0,8.0,1009,2.16,0.875,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+115,ibis Styles Milano Centro,3,1,764.0,3.0,8.0,1009,2.16,0.875,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+115,ibis Styles Milano Centro,4,0,766.47,3.0,8.0,1009,2.16,0.875,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+115,ibis Styles Milano Centro,5,0,766.47,3.0,8.0,1009,2.16,0.875,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+115,ibis Styles Milano Centro,6,0,766.47,3.0,8.0,1009,2.16,0.875,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+116,NH Milano Congress Centre,1,1,895.0,4.0,8.8,932,7.778,10.468,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+116,NH Milano Congress Centre,2,1,895.0,4.0,8.8,932,7.778,10.468,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+116,NH Milano Congress Centre,3,1,895.0,4.0,8.8,932,7.778,10.468,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+116,NH Milano Congress Centre,4,0,898.2,4.0,8.8,932,7.778,10.468,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+116,NH Milano Congress Centre,5,0,898.2,4.0,8.8,932,7.778,10.468,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+116,NH Milano Congress Centre,6,0,898.2,4.0,8.8,932,7.778,10.468,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+117,Nhow Milano,1,1,1254.0,4.0,8.8,1000,2.83,5.232,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+117,Nhow Milano,2,1,1198.0,4.0,8.8,1000,2.83,5.232,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+117,Nhow Milano,3,1,1254.0,4.0,8.8,1000,2.83,5.232,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+117,Nhow Milano,4,0,1258.41,4.0,8.8,1000,2.83,5.232,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+117,Nhow Milano,5,0,1202.21,4.0,8.8,1000,2.83,5.232,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+117,Nhow Milano,6,0,1258.41,4.0,8.8,1000,2.83,5.232,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+118,Hotel Roxy,1,1,1199.0,3.0,8.2,310,1.502,1.652,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+118,Hotel Roxy,2,1,1199.0,3.0,8.2,310,1.502,1.652,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+118,Hotel Roxy,3,1,1199.0,3.0,8.2,310,1.502,1.652,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+118,Hotel Roxy,4,0,1202.21,3.0,8.2,310,1.502,1.652,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+118,Hotel Roxy,5,0,1202.21,3.0,8.2,310,1.502,1.652,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+118,Hotel Roxy,6,0,1202.21,3.0,8.2,310,1.502,1.652,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+119,QC room Milano Porta Romana,1,1,1434.0,4.0,9.2,299,1.462,4.084,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+119,QC room Milano Porta Romana,2,1,1434.0,4.0,9.2,299,1.462,4.084,0,1,Expedia.com,2026-12-10T19:30:27+00:00
+119,QC room Milano Porta Romana,3,1,1434.0,4.0,9.2,299,1.462,4.084,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+119,QC room Milano Porta Romana,4,0,1440.81,4.0,9.2,299,1.462,4.084,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+119,QC room Milano Porta Romana,5,0,1440.81,4.0,9.2,299,1.462,4.084,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+119,QC room Milano Porta Romana,6,0,1440.81,4.0,9.2,299,1.462,4.084,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+120,Italiana Hotels Milan Rho Fair,1,1,822.0,4.0,8.2,1003,13.692,13.615,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+120,Italiana Hotels Milan Rho Fair,2,1,809.0,4.0,8.2,1003,13.692,13.615,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+120,Italiana Hotels Milan Rho Fair,3,1,809.0,4.0,8.2,1003,13.692,13.615,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+120,Italiana Hotels Milan Rho Fair,4,0,727.78,4.0,8.2,1003,13.692,13.615,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+120,Italiana Hotels Milan Rho Fair,5,0,750.81,4.0,8.2,1003,13.692,13.615,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+120,Italiana Hotels Milan Rho Fair,6,0,727.78,4.0,8.2,1003,13.692,13.615,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+121,iH Hotels Milano Watt 13,1,1,1007.0,4.0,8.0,1000,3.787,6.239,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+121,iH Hotels Milano Watt 13,2,1,1007.0,4.0,8.0,1000,3.787,6.239,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+121,iH Hotels Milano Watt 13,3,1,1007.0,4.0,8.0,1000,3.787,6.239,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+121,iH Hotels Milano Watt 13,4,0,1009.67,4.0,8.0,1000,3.787,6.239,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+121,iH Hotels Milano Watt 13,5,0,1009.67,4.0,8.0,1000,3.787,6.239,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+121,iH Hotels Milano Watt 13,6,0,1009.67,4.0,8.0,1000,3.787,6.239,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+122,Helios Hotel Monza,1,1,711.0,4.0,8.4,379,15.034,12.345,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+122,Helios Hotel Monza,2,1,711.0,4.0,8.4,379,15.034,12.345,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+122,Helios Hotel Monza,3,1,711.0,4.0,8.4,379,15.034,12.345,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+122,Helios Hotel Monza,4,0,713.04,4.0,8.4,379,15.034,12.345,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+122,Helios Hotel Monza,5,0,713.04,4.0,8.4,379,15.034,12.345,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+122,Helios Hotel Monza,6,0,713.04,4.0,8.4,379,15.034,12.345,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+123,Plus Welcome Milano,1,1,731.0,3.0,8.4,323,3.687,6.336,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+123,Plus Welcome Milano,2,1,731.0,3.0,8.4,323,3.687,6.336,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+123,Plus Welcome Milano,3,1,731.0,3.0,8.4,323,3.687,6.336,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+123,Plus Welcome Milano,4,0,733.3,3.0,8.4,323,3.687,6.336,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+123,Plus Welcome Milano,5,0,733.3,3.0,8.4,323,3.687,6.336,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+123,Plus Welcome Milano,6,0,733.3,3.0,8.4,323,3.687,6.336,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+124,Abacus Hotel,1,1,740.0,4.0,8.4,926,9.308,6.614,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+124,Abacus Hotel,2,1,740.0,4.0,8.4,926,9.308,6.614,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+124,Abacus Hotel,3,1,740.0,4.0,8.4,926,9.308,6.614,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+124,Abacus Hotel,4,0,742.51,4.0,8.4,926,9.308,6.614,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+124,Abacus Hotel,5,0,742.51,4.0,8.4,926,9.308,6.614,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+124,Abacus Hotel,6,0,742.51,4.0,8.4,926,9.308,6.614,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+125,7BA Hotel Milano,1,1,1111.0,4.0,8.4,234,1.765,1.173,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+125,7BA Hotel Milano,2,1,1111.0,4.0,8.4,234,1.765,1.173,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+125,7BA Hotel Milano,3,1,1111.0,4.0,8.4,234,1.765,1.173,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+125,7BA Hotel Milano,4,0,1114.69,4.0,8.4,234,1.765,1.173,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+125,7BA Hotel Milano,5,0,1114.69,4.0,8.4,234,1.765,1.173,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+125,7BA Hotel Milano,6,0,1114.69,4.0,8.4,234,1.765,1.173,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+126,Mokinba Hotels Sant'Ambroeus,1,1,806.0,3.0,7.8,365,2.082,4.225,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+126,Mokinba Hotels Sant'Ambroeus,2,1,806.0,3.0,7.8,365,2.082,4.225,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+126,Mokinba Hotels Sant'Ambroeus,3,1,806.0,3.0,7.8,365,2.082,4.225,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+126,Mokinba Hotels Sant'Ambroeus,4,0,808.84,3.0,7.8,365,2.082,4.225,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+126,Mokinba Hotels Sant'Ambroeus,5,0,808.84,3.0,7.8,365,2.082,4.225,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+126,Mokinba Hotels Sant'Ambroeus,6,0,808.84,3.0,7.8,365,2.082,4.225,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+127,Magville,1,1,1432.0,4.0,9.4,488,1.813,2.058,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+127,Magville,2,1,1432.0,4.0,9.4,488,1.813,2.058,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+127,Magville,3,1,1432.0,4.0,9.4,488,1.813,2.058,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+127,Magville,4,0,1284.2,4.0,9.4,488,1.813,2.058,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+127,Magville,5,0,1284.2,4.0,9.4,488,1.813,2.058,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+127,Magville,6,0,1284.2,4.0,9.4,488,1.813,2.058,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+128,Sant'Ambrogio Apartments,1,1,1357.0,2.5,9.0,250,1.258,3.717,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+128,Sant'Ambrogio Apartments,2,1,1342.0,2.5,9.0,250,1.258,3.717,0,0,Expedia.com,2026-12-10T19:30:27+00:00
+128,Sant'Ambrogio Apartments,3,1,1342.0,2.5,9.0,250,1.258,3.717,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+128,Sant'Ambrogio Apartments,4,0,1361.58,2.5,9.0,250,1.258,3.717,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+128,Sant'Ambrogio Apartments,5,0,1361.58,2.5,9.0,250,1.258,3.717,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+128,Sant'Ambrogio Apartments,6,0,1361.58,2.5,9.0,250,1.258,3.717,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+129,B&B HOTEL Milano Duomo Velasca,1,1,1945.0,2.5,8.4,167,0.387,3.079,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+129,B&B HOTEL Milano Duomo Velasca,2,1,1945.0,2.5,8.4,167,0.387,3.079,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+129,B&B HOTEL Milano Duomo Velasca,3,1,1945.0,2.5,8.4,167,0.387,3.079,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+129,B&B HOTEL Milano Duomo Velasca,4,0,1952.1,2.5,8.4,167,0.387,3.079,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+129,B&B HOTEL Milano Duomo Velasca,5,0,1952.1,2.5,8.4,167,0.387,3.079,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+129,B&B HOTEL Milano Duomo Velasca,6,0,1952.1,2.5,8.4,167,0.387,3.079,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+130,"Max Brown Hotel Missori, part of Sircle Collection",1,1,1185.0,4.0,8.6,387,0.72,3.389,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+130,"Max Brown Hotel Missori, part of Sircle Collection",2,1,1185.0,4.0,8.6,387,0.72,3.389,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+130,"Max Brown Hotel Missori, part of Sircle Collection",3,1,1185.0,4.0,8.6,387,0.72,3.389,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+130,"Max Brown Hotel Missori, part of Sircle Collection",4,0,1188.39,4.0,8.6,387,0.72,3.389,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+130,"Max Brown Hotel Missori, part of Sircle Collection",5,0,1188.39,4.0,8.6,387,0.72,3.389,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+130,"Max Brown Hotel Missori, part of Sircle Collection",6,0,1188.39,4.0,8.6,387,0.72,3.389,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+131,Nuovo Hotel Italia,1,1,624.0,4.0,8.4,159,22.49,24.327,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+131,Nuovo Hotel Italia,2,1,624.0,4.0,8.4,159,22.49,24.327,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+131,Nuovo Hotel Italia,3,1,624.0,4.0,8.4,159,22.49,24.327,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+131,Nuovo Hotel Italia,4,0,550.9,4.0,8.4,159,22.49,24.327,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+131,Nuovo Hotel Italia,5,0,531.55,4.0,8.4,159,22.49,24.327,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+131,Nuovo Hotel Italia,6,0,550.9,4.0,8.4,159,22.49,24.327,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+132,Santa Barbara Hotel,1,1,968.0,4.0,9.0,539,7.136,8.481,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+132,Santa Barbara Hotel,2,1,896.0,4.0,9.0,539,7.136,8.481,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+132,Santa Barbara Hotel,3,1,836.0,4.0,9.0,539,7.136,8.481,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+132,Santa Barbara Hotel,4,0,898.2,4.0,9.0,539,7.136,8.481,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+132,Santa Barbara Hotel,5,0,898.2,4.0,9.0,539,7.136,8.481,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+132,Santa Barbara Hotel,6,0,898.2,4.0,9.0,539,7.136,8.481,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+133,Miu Hotel,1,1,582.0,2.0,7.6,223,3.819,4.941,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+133,Miu Hotel,2,1,582.0,2.0,7.6,223,3.819,4.941,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+133,Miu Hotel,3,1,582.0,2.0,7.6,223,3.819,4.941,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+133,Miu Hotel,4,0,546.29,2.0,7.6,223,3.819,4.941,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+133,Miu Hotel,5,0,551.82,2.0,7.6,223,3.819,4.941,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+133,Miu Hotel,6,0,546.29,2.0,7.6,223,3.819,4.941,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+134,Crowne Plaza Milan City by IHG,1,1,1508.0,4.0,9.0,800,2.908,0.44,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+134,Crowne Plaza Milan City by IHG,2,1,1508.0,4.0,9.0,800,2.908,0.44,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+134,Crowne Plaza Milan City by IHG,3,1,1508.0,4.0,9.0,800,2.908,0.44,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+134,Crowne Plaza Milan City by IHG,4,0,1512.67,4.0,9.0,800,2.908,0.44,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+134,Crowne Plaza Milan City by IHG,5,0,1512.67,4.0,9.0,800,2.908,0.44,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+134,Crowne Plaza Milan City by IHG,6,0,1512.67,4.0,9.0,800,2.908,0.44,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+135,"Hotel Viu Milan, a Member of Design Hotels",1,1,1953.0,5.0,9.4,968,2.402,2.146,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+135,"Hotel Viu Milan, a Member of Design Hotels",2,1,1953.0,5.0,9.4,968,2.402,2.146,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+135,"Hotel Viu Milan, a Member of Design Hotels",3,1,1953.0,5.0,9.4,968,2.402,2.146,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+135,"Hotel Viu Milan, a Member of Design Hotels",4,0,1959.47,5.0,9.4,968,2.402,2.146,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+135,"Hotel Viu Milan, a Member of Design Hotels",5,0,1959.47,5.0,9.4,968,2.402,2.146,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+135,"Hotel Viu Milan, a Member of Design Hotels",6,0,1959.47,5.0,9.4,968,2.402,2.146,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+136,Andreola Central Hotel,1,1,1055.0,4.0,8.6,1009,2.512,0.39,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+136,Andreola Central Hotel,2,1,1055.0,4.0,8.6,1009,2.512,0.39,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+136,Andreola Central Hotel,3,1,1055.0,4.0,8.6,1009,2.512,0.39,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+136,Andreola Central Hotel,4,0,985.72,4.0,8.6,1009,2.512,0.39,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+136,Andreola Central Hotel,5,0,1058.5,4.0,8.6,1009,2.512,0.39,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+136,Andreola Central Hotel,6,0,985.72,4.0,8.6,1009,2.512,0.39,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+137,eco Hotel Milano & BioRiso Restaurant,1,1,729.0,3.0,8.4,790,5.458,3.512,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+137,eco Hotel Milano & BioRiso Restaurant,2,1,729.0,3.0,8.4,790,5.458,3.512,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+137,eco Hotel Milano & BioRiso Restaurant,3,1,729.0,3.0,8.4,790,5.458,3.512,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+137,eco Hotel Milano & BioRiso Restaurant,4,0,687.24,3.0,8.4,790,5.458,3.512,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+137,eco Hotel Milano & BioRiso Restaurant,5,0,693.69,3.0,8.4,790,5.458,3.512,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+137,eco Hotel Milano & BioRiso Restaurant,6,0,687.24,3.0,8.4,790,5.458,3.512,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+138,Hotel Metro,1,1,999.0,3.0,8.6,756,2.749,4.349,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+138,Hotel Metro,2,1,999.0,3.0,8.6,756,2.749,4.349,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+138,Hotel Metro,3,1,999.0,3.0,8.6,756,2.749,4.349,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+138,Hotel Metro,4,0,938.74,3.0,8.6,756,2.749,4.349,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+138,Hotel Metro,5,0,947.95,3.0,8.6,756,2.749,4.349,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+138,Hotel Metro,6,0,938.74,3.0,8.6,756,2.749,4.349,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+139,Auriga Hotel,1,1,1066.0,4.0,8.4,1000,2.324,0.411,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+139,Auriga Hotel,2,1,1014.0,4.0,8.4,1000,2.324,0.411,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+139,Auriga Hotel,3,1,1066.0,4.0,8.4,1000,2.324,0.411,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+139,Auriga Hotel,4,0,1069.55,4.0,8.4,1000,2.324,0.411,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+139,Auriga Hotel,5,0,1017.04,4.0,8.4,1000,2.324,0.411,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+139,Auriga Hotel,6,0,1069.55,4.0,8.4,1000,2.324,0.411,0,1,Expedia.com,2026-12-10T19:49:00+00:00
+140,City Life Hotel Poliziano - by R Collection Hotels,1,1,1129.0,4.0,8.4,832,3.02,3.113,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+140,City Life Hotel Poliziano - by R Collection Hotels,2,1,1129.0,4.0,8.4,832,3.02,3.113,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+140,City Life Hotel Poliziano - by R Collection Hotels,3,1,1129.0,4.0,8.4,832,3.02,3.113,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+140,City Life Hotel Poliziano - by R Collection Hotels,4,0,1053.89,4.0,8.4,832,3.02,3.113,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+140,City Life Hotel Poliziano - by R Collection Hotels,5,0,1073.24,4.0,8.4,832,3.02,3.113,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+140,City Life Hotel Poliziano - by R Collection Hotels,6,0,1053.89,4.0,8.4,832,3.02,3.113,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+141,15 Quindici by Serendipity Rooms,1,1,1081.0,3.5,8.6,120,0.717,3.411,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+141,15 Quindici by Serendipity Rooms,2,1,972.0,3.5,8.6,120,0.717,3.411,0,0,Expedia.com,2026-12-10T19:30:27+00:00
+141,15 Quindici by Serendipity Rooms,3,1,972.0,3.5,8.6,120,0.717,3.411,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+141,15 Quindici by Serendipity Rooms,4,0,975.59,3.5,8.6,120,0.717,3.411,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+141,15 Quindici by Serendipity Rooms,5,0,975.59,3.5,8.6,120,0.717,3.411,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+141,15 Quindici by Serendipity Rooms,6,0,975.59,3.5,8.6,120,0.717,3.411,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+142,Hotel de la Ville - Small Luxury Hotels of the World,1,1,1376.0,4.0,9.6,542,15.566,12.874,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+142,Hotel de la Ville - Small Luxury Hotels of the World,2,1,1376.0,4.0,9.6,542,15.566,12.874,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+142,Hotel de la Ville - Small Luxury Hotels of the World,3,1,1376.0,4.0,9.6,542,15.566,12.874,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+142,Hotel de la Ville - Small Luxury Hotels of the World,4,0,1380.93,4.0,9.6,542,15.566,12.874,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+142,Hotel de la Ville - Small Luxury Hotels of the World,5,0,1380.93,4.0,9.6,542,15.566,12.874,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+142,Hotel de la Ville - Small Luxury Hotels of the World,6,0,1380.93,4.0,9.6,542,15.566,12.874,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+143,Leonardo Hotel Milan City Center,1,1,1043.0,4.0,8.4,912,2.409,2.311,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+143,Leonardo Hotel Milan City Center,2,1,1043.0,4.0,8.4,912,2.409,2.311,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+143,Leonardo Hotel Milan City Center,3,1,1043.0,4.0,8.4,912,2.409,2.311,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+143,Leonardo Hotel Milan City Center,4,0,1046.52,4.0,8.4,912,2.409,2.311,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+143,Leonardo Hotel Milan City Center,5,0,1046.52,4.0,8.4,912,2.409,2.311,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+143,Leonardo Hotel Milan City Center,6,0,1046.52,4.0,8.4,912,2.409,2.311,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+144,Hotel Berlino,1,1,696.0,3.0,7.8,1000,4.213,4.062,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+144,Hotel Berlino,2,1,673.0,3.0,7.8,1000,4.213,4.062,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+144,Hotel Berlino,3,1,696.0,3.0,7.8,1000,4.213,4.062,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+144,Hotel Berlino,4,0,698.3,3.0,7.8,1000,4.213,4.062,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+144,Hotel Berlino,5,0,675.26,3.0,7.8,1000,4.213,4.062,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+144,Hotel Berlino,6,0,698.3,3.0,7.8,1000,4.213,4.062,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+145,Crowne Plaza Milan NoLo by IHG,1,1,1198.0,3.0,8.0,1,5.022,2.469,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+145,Crowne Plaza Milan NoLo by IHG,2,1,1198.0,3.0,8.0,1,5.022,2.469,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+145,Crowne Plaza Milan NoLo by IHG,3,1,1198.0,3.0,8.0,1,5.022,2.469,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+145,Crowne Plaza Milan NoLo by IHG,4,0,1202.21,3.0,8.0,1,5.022,2.469,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+145,Crowne Plaza Milan NoLo by IHG,5,0,1202.21,3.0,8.0,1,5.022,2.469,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+145,Crowne Plaza Milan NoLo by IHG,6,0,1202.21,3.0,8.0,1,5.022,2.469,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+146,Hilton Garden Inn Milan North,1,1,1004.0,4.0,8.8,1012,6.398,3.714,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+146,Hilton Garden Inn Milan North,2,1,1004.0,4.0,8.8,1012,6.398,3.714,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+146,Hilton Garden Inn Milan North,3,1,1004.0,4.0,8.8,1012,6.398,3.714,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+146,Hilton Garden Inn Milan North,4,0,1006.91,4.0,8.8,1012,6.398,3.714,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+146,Hilton Garden Inn Milan North,5,0,1006.91,4.0,8.8,1012,6.398,3.714,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+146,Hilton Garden Inn Milan North,6,0,1006.91,4.0,8.8,1012,6.398,3.714,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+147,Hotel Palladio,1,1,827.0,1.0,8.4,740,1.865,4.318,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+147,Hotel Palladio,2,1,827.0,1.0,8.4,740,1.865,4.318,0,0,Expedia.com,2026-12-10T19:30:27+00:00
+147,Hotel Palladio,3,1,827.0,1.0,8.4,740,1.865,4.318,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+147,Hotel Palladio,4,0,817.13,1.0,8.4,740,1.865,4.318,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+147,Hotel Palladio,5,0,817.13,1.0,8.4,740,1.865,4.318,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+147,Hotel Palladio,6,0,817.13,1.0,8.4,740,1.865,4.318,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+148,Hotel Nasco,1,1,1174.0,4.0,8.6,481,3.395,3.513,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+148,Hotel Nasco,2,1,1174.0,4.0,8.6,481,3.395,3.513,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+148,Hotel Nasco,3,1,1174.0,4.0,8.6,481,3.395,3.513,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+148,Hotel Nasco,4,0,1177.34,4.0,8.6,481,3.395,3.513,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+148,Hotel Nasco,5,0,1177.34,4.0,8.6,481,3.395,3.513,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+148,Hotel Nasco,6,0,1177.34,4.0,8.6,481,3.395,3.513,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+149,Boutique Hotel Martini 17,1,1,1110.0,3.0,9.6,222,3.834,1.875,0,0,Expedia.com,2026-12-10T19:24:41+00:00
+149,Boutique Hotel Martini 17,2,1,1008.0,3.0,9.6,222,3.834,1.875,1,0,Expedia.com,2026-12-10T19:30:27+00:00
+149,Boutique Hotel Martini 17,3,1,1008.0,3.0,9.6,222,3.834,1.875,0,0,Expedia.com,2026-12-10T19:43:53+00:00
+149,Boutique Hotel Martini 17,4,0,1011.52,3.0,9.6,222,3.834,1.875,0,0,Expedia.com,2026-12-10T19:53:14+00:00
+149,Boutique Hotel Martini 17,5,0,1011.52,3.0,9.6,222,3.834,1.875,0,0,Expedia.com,2026-12-10T20:03:00+00:00
+149,Boutique Hotel Martini 17,6,0,1011.52,3.0,9.6,222,3.834,1.875,0,0,Expedia.com,2026-12-10T19:49:00+00:00
+150,Biocity,1,1,843.0,3.0,9.0,446,3.345,0.658,0,1,Expedia.com,2026-12-10T19:24:41+00:00
+150,Biocity,2,1,843.0,3.0,9.0,446,3.345,0.658,1,1,Expedia.com,2026-12-10T19:30:27+00:00
+150,Biocity,3,1,843.0,3.0,9.0,446,3.345,0.658,0,1,Expedia.com,2026-12-10T19:43:53+00:00
+150,Biocity,4,0,845.69,3.0,9.0,446,3.345,0.658,0,1,Expedia.com,2026-12-10T19:53:14+00:00
+150,Biocity,5,0,845.69,3.0,9.0,446,3.345,0.658,0,1,Expedia.com,2026-12-10T20:03:00+00:00
+150,Biocity,6,0,845.69,3.0,9.0,446,3.345,0.658,0,1,Expedia.com,2026-12-10T19:49:00+00:00

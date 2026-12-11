@@ -1,0 +1,151 @@
+hotel_id,property_id,hotel_name,stars,rating,n_reviews,latitude,longitude,distance_center,distance_station,source_run
+1,854222,Enterprise Hotel,4.0,9.0,1008.0,45.486682,9.157548,3.664,3.676,multi_country_BG_DE_FR_HU_IT_RO
+2,90891185,Hotel Cyrano,4.0,9.0,692.0,45.622552,9.03647,21.367,19.994,multi_country_BG_DE_FR_HU_IT_RO
+3,9638,Hotel Cavour,4.0,9.0,1018.0,45.47264,9.194337,0.958,1.76,multi_country_BG_DE_FR_HU_IT_RO
+4,5478506,Magna Pars- L'Hotel à Parfum Small Luxury Hotels of the World,5.0,9.4,685.0,45.452485,9.166966,2.341,4.81,multi_country_BG_DE_FR_HU_IT_RO
+5,27681,Hotel Crivi's,4.0,8.2,438.0,45.452973,9.196165,1.292,3.809,multi_country_BG_DE_FR_HU_IT_RO
+6,527430,Hotel Tocq,4.0,8.8,1019.0,45.482731,9.186496,2.103,1.486,multi_country_BG_DE_FR_HU_IT_RO
+7,9748252,B&B Hotel Milano Cenisio Garibaldi,3.0,8.2,876.0,45.485912,9.173604,2.804,2.426,multi_country_BG_DE_FR_HU_IT_RO
+8,126213701,Hotel HMR Rho Milano,3.0,8.8,10.0,45.539782,9.049666,13.911,13.445,multi_country_BG_DE_FR_HU_IT_RO
+9,184070,UNA Hotels Galles Milano,4.0,8.8,1128.0,45.480425,9.21174,2.377,0.888,multi_country_BG_DE_FR_HU_IT_RO
+10,59898052,Amedia Milano - Trademark Collection by Wyndham,4.0,8.6,470.0,45.448349,9.11939,5.924,7.902,multi_country_BG_DE_FR_HU_IT_RO
+11,4251429,Uptown Palace,4.0,8.8,1011.0,45.457508,9.191984,0.744,3.394,multi_country_BG_DE_FR_HU_IT_RO
+12,3124159,Milan Suite Hotel,4.0,9.2,1005.0,45.500249,9.14263,5.552,5.067,multi_country_BG_DE_FR_HU_IT_RO
+13,2875,Rosa Grand Milano - Starhotels Collezione,4.0,9.0,1018.0,45.463834,9.19403,0.171,2.675,multi_country_BG_DE_FR_HU_IT_RO
+14,10110341,Hotel Da Vinci,4.0,7.8,1045.0,45.533176,9.171054,7.84,5.795,multi_country_BG_DE_FR_HU_IT_RO
+15,20187,Sina De la Ville,4.0,8.6,1000.0,45.465955,9.19229,0.198,2.501,multi_country_BG_DE_FR_HU_IT_RO
+16,8256286,Expo Hotel Milan,3.0,8.6,204.0,45.572064,8.960321,21.666,21.272,multi_country_BG_DE_FR_HU_IT_RO
+17,63400,AXYHOTELS InnStyle Milano,4.0,9.8,892.0,45.477135,9.205494,1.787,1.065,multi_country_BG_DE_FR_HU_IT_RO
+18,1652735,Starhotels Grand Milan,4.0,9.0,1001.0,45.622858,9.028659,21.745,20.423,multi_country_BG_DE_FR_HU_IT_RO
+19,14220,Hotel Brunelleschi,4.0,8.8,1430.0,45.461119,9.191199,0.347,3.033,multi_country_BG_DE_FR_HU_IT_RO
+20,8045673,B&B Hotel Milano - Sesto,3.0,8.4,857.0,45.526979,9.229493,7.571,4.878,multi_country_BG_DE_FR_HU_IT_RO
+21,48572,Starhotels Anderson,4.0,9.0,1029.0,45.485215,9.206882,2.612,0.237,multi_country_BG_DE_FR_HU_IT_RO
+22,2224808,UNA Hotels Expo Fiera Milano,4.0,8.8,1011.0,45.502521,9.088201,9.139,9.249,multi_country_BG_DE_FR_HU_IT_RO
+23,57988184,Milano Verticale | UNA Esperienze | Preferred Hotels and Resorts,4.0,9.2,1023.0,45.481667,9.188768,1.958,1.362,multi_country_BG_DE_FR_HU_IT_RO
+24,583510,Hotel Morfeo,4.0,9.0,544.0,45.49205,9.147705,4.633,4.483,multi_country_BG_DE_FR_HU_IT_RO
+25,95027463,IH Hotels Milano Centrale,4.0,8.8,1096.0,45.483379,9.203671,2.322,0.378,multi_country_BG_DE_FR_HU_IT_RO
+26,977287,Park Hyatt Milano,5.0,9.6,308.0,45.465416,9.188861,0.273,2.67,multi_country_BG_DE_FR_HU_IT_RO
+27,127792801,Breda Suites Hotel Milano,4.0,8.4,135.0,45.526153,9.215594,7.132,4.468,multi_country_BG_DE_FR_HU_IT_RO
+28,89244011,21 House of Stories Navigli,4.0,9.2,642.0,45.451242,9.178007,1.803,4.458,multi_country_BG_DE_FR_HU_IT_RO
+29,486278,Hotel Windsor Milano,4.0,8.6,1008.0,45.479468,9.195142,1.716,1.096,multi_country_BG_DE_FR_HU_IT_RO
+30,21978,Starhotels Ritz,4.0,8.8,1007.0,45.477929,9.209419,2.049,1.042,multi_country_BG_DE_FR_HU_IT_RO
+31,908234,Grand Visconti Palace,4.0,8.8,1011.0,45.447037,9.206356,2.217,4.412,multi_country_BG_DE_FR_HU_IT_RO
+32,17036706,NYX Hotel Milan by Leonardo Hotels,4.0,9.0,1005.0,45.48692,9.201893,2.644,0.22,multi_country_BG_DE_FR_HU_IT_RO
+33,2390101,Domina Milano Fiera,4.0,8.8,700.0,45.534672,9.124528,9.433,8.215,multi_country_BG_DE_FR_HU_IT_RO
+34,976642,Cosmo Hotel Palace,4.0,8.6,1005.0,45.54819,9.219202,9.579,6.93,multi_country_BG_DE_FR_HU_IT_RO
+35,54133,Starhotels Business Palace,4.0,8.2,1007.0,45.437332,9.231267,4.284,5.867,multi_country_BG_DE_FR_HU_IT_RO
+36,662486,Melia Milano,5.0,8.8,1012.0,45.478965,9.145406,3.98,4.702,multi_country_BG_DE_FR_HU_IT_RO
+37,124287898,Residence Inn By Marriott Milano Linate,3.0,9.6,96.0,45.469086,9.248211,4.425,3.917,multi_country_BG_DE_FR_HU_IT_RO
+38,12833,Hotel Dei Cavalieri Milano Duomo,4.0,9.0,1472.0,45.460957,9.188708,0.438,3.122,multi_country_BG_DE_FR_HU_IT_RO
+39,107884429,"Casa Brera, a Luxury Collection Hotel, Milan",5.0,9.2,60.0,45.467992,9.187447,0.546,2.477,multi_country_BG_DE_FR_HU_IT_RO
+40,15366,c-hotels Rubens,5.0,8.8,911.0,45.467167,9.143098,3.82,5.271,multi_country_BG_DE_FR_HU_IT_RO
+41,854856,Acca Sporting Hotel,4.0,8.6,433.0,45.395709,9.211364,7.766,10.131,multi_country_BG_DE_FR_HU_IT_RO
+42,72271394,NH Collection Milano City Life,4.0,9.2,551.0,45.48226,9.152639,3.661,4.089,multi_country_BG_DE_FR_HU_IT_RO
+43,134342699,Hotel Lume,3.0,8.4,11.0,45.491483,9.222874,3.878,1.513,multi_country_BG_DE_FR_HU_IT_RO
+44,3607260,NEO Hotel,4.0,8.8,1012.0,45.535785,9.197359,7.971,5.488,multi_country_BG_DE_FR_HU_IT_RO
+45,18129,Hotel Manin,4.0,9.0,1000.0,45.473989,9.195972,1.134,1.569,multi_country_BG_DE_FR_HU_IT_RO
+46,548350,Spice Hotel Milano,3.0,8.2,1372.0,45.483598,9.20465,2.375,0.345,multi_country_BG_DE_FR_HU_IT_RO
+47,124180975,Palazzo Loreto Hotel Milano,4.0,9.2,189.0,45.487443,9.216832,3.234,0.949,multi_country_BG_DE_FR_HU_IT_RO
+48,100582348,The Unique Hotel,4.0,9.4,622.0,45.470817,9.183829,0.968,2.401,multi_country_BG_DE_FR_HU_IT_RO
+49,134149920,Hotel Link Rho - JCUBE HOTELLERIE,2.0,8.6,4.0,45.526989,9.036748,13.964,13.834,multi_country_BG_DE_FR_HU_IT_RO
+50,2521132,Hotel Glam Milano,4.0,8.4,1416.0,45.48377,9.203362,2.352,0.342,multi_country_BG_DE_FR_HU_IT_RO
+51,789026,"Duo Milan Porta Nuova, A Tribute Portfolio Hotel",4.0,9.0,710.0,45.484977,9.19817,2.361,0.544,multi_country_BG_DE_FR_HU_IT_RO
+52,19948,Hotel Sanpi Milano,4.0,8.8,1001.0,45.477714,9.203102,1.738,1.007,multi_country_BG_DE_FR_HU_IT_RO
+53,1057997,Lancaster Hotel,3.0,9.4,936.0,45.475984,9.166301,2.388,3.222,multi_country_BG_DE_FR_HU_IT_RO
+54,113150373,Hotel Milu Milano,4.0,9.8,182.0,45.474731,9.205942,1.603,1.334,multi_country_BG_DE_FR_HU_IT_RO
+55,73242192,Belstay Milano Assago,4.0,8.4,468.0,45.400802,9.120828,8.97,11.578,multi_country_BG_DE_FR_HU_IT_RO
+56,63409,Hotel Flora,3.0,8.6,1016.0,45.483074,9.202943,2.268,0.426,multi_country_BG_DE_FR_HU_IT_RO
+57,5726,DORIA GRAND HOTEL ROOFTOP,4.0,8.6,1020.0,45.485405,9.211586,2.813,0.556,multi_country_BG_DE_FR_HU_IT_RO
+58,8659,Sheraton Milan San Siro,4.0,9.2,497.0,45.478329,9.103178,7.094,7.969,multi_country_BG_DE_FR_HU_IT_RO
+59,9385755,The Square Milano Duomo - Preferred Hotels & Resorts,4.0,9.2,1022.0,45.460901,9.188888,0.436,3.122,multi_country_BG_DE_FR_HU_IT_RO
+60,41955718,The Corner Duomo Hotel,4.0,9.2,1007.0,45.466846,9.192074,0.295,2.417,multi_country_BG_DE_FR_HU_IT_RO
+61,2527382,Hotel HÕMA 22 Marzo,2.0,9.2,406.0,45.462757,9.211776,1.558,2.719,multi_country_BG_DE_FR_HU_IT_RO
+62,28438,Just Hotel Milano,4.0,8.4,1013.0,45.483491,9.202892,2.31,0.384,multi_country_BG_DE_FR_HU_IT_RO
+63,120980482,AN Hotel Milano San Donato,3.0,8.6,104.0,45.43279,9.264889,6.68,7.614,multi_country_BG_DE_FR_HU_IT_RO
+64,200310,NH Collection Milano Porta Nuova,4.0,8.8,1000.0,45.481279,9.191648,1.899,1.183,multi_country_BG_DE_FR_HU_IT_RO
+65,1112215,Antica Locanda dei Mercanti,4.0,9.2,331.0,45.467272,9.184659,0.66,2.666,multi_country_BG_DE_FR_HU_IT_RO
+66,111042,WorldHotel Casati 18,4.0,8.8,924.0,45.478647,9.203971,1.862,0.897,multi_country_BG_DE_FR_HU_IT_RO
+67,107213260,Joy 124 Hotel Milano,4.0,8.4,524.0,45.493368,9.205888,3.422,0.747,multi_country_BG_DE_FR_HU_IT_RO
+68,88956047,Quark Hotel Milano,4.0,8.8,811.0,45.434419,9.190009,3.315,5.925,multi_country_BG_DE_FR_HU_IT_RO
+69,5426838,Klima Hotel Milano Fiere,4.0,8.2,1004.0,45.514918,9.11626,8.159,7.573,multi_country_BG_DE_FR_HU_IT_RO
+70,4720618,voco Milan - Fiere by IHG,4.0,8.4,1002.0,45.511566,9.124551,7.437,6.831,multi_country_BG_DE_FR_HU_IT_RO
+71,19557,NH Collection Milano Touring,4.0,8.8,1001.0,45.476936,9.196622,1.463,1.255,multi_country_BG_DE_FR_HU_IT_RO
+72,65794159,Belstay Milano Linate,4.0,8.4,500.0,45.451638,9.290611,7.825,7.751,multi_country_BG_DE_FR_HU_IT_RO
+73,2538101,Litta Palace Milano Urban Resort,4.0,9.0,771.0,45.562184,9.027785,16.8,16.137,multi_country_BG_DE_FR_HU_IT_RO
+74,910521,Casual Eclettico Milano Hotel by Casual Hoteles,3.0,8.0,193.0,45.479635,9.211488,2.298,0.947,multi_country_BG_DE_FR_HU_IT_RO
+75,987602,Cosmo Hotel Torri,4.0,8.8,538.0,45.601109,9.36233,20.199,17.679,multi_country_BG_DE_FR_HU_IT_RO
+76,83505,Hotel Alga,3.0,8.4,351.0,45.418919,9.157093,5.721,8.402,multi_country_BG_DE_FR_HU_IT_RO
+77,45789,c-hotels Mirage,4.0,8.8,749.0,45.494715,9.14188,5.169,4.977,multi_country_BG_DE_FR_HU_IT_RO
+78,40847894,INNSiDE by Meliá Milano Torre Galfa,4.0,9.4,753.0,45.486291,9.198854,2.516,0.458,multi_country_BG_DE_FR_HU_IT_RO
+79,4588641,Château Monfort,5.0,9.6,1012.0,45.468211,9.207435,1.291,2.067,multi_country_BG_DE_FR_HU_IT_RO
+80,7117200,Locanda San Paolo,3.5,8.8,198.0,45.585394,9.27402,14.918,12.231,multi_country_BG_DE_FR_HU_IT_RO
+81,7815154,Hotel Degli Arcimboldi,4.0,8.2,1007.0,45.52571,9.215039,7.073,4.412,multi_country_BG_DE_FR_HU_IT_RO
+82,8645510,Hyatt Centric Milan Centrale,4.0,9.0,1003.0,45.484207,9.198695,2.287,0.544,multi_country_BG_DE_FR_HU_IT_RO
+83,110301675,Garibaldi Palace,3.0,8.6,222.0,45.476237,9.184149,1.469,1.98,multi_country_BG_DE_FR_HU_IT_RO
+84,126138200,San Gregorio Rooms Milano Centrale,2.0,8.8,73.0,45.480964,9.201875,2.02,0.675,multi_country_BG_DE_FR_HU_IT_RO
+85,176472,Smart Hotel Milano,4.0,8.4,967.0,45.483383,9.203219,2.308,0.386,multi_country_BG_DE_FR_HU_IT_RO
+86,3621918,Holiday Inn Milan Nord Zara by IHG,4.0,8.8,788.0,45.552682,9.242122,10.589,7.895,multi_country_BG_DE_FR_HU_IT_RO
+87,65257893,Spark by Hilton Milan Linate Airport,3.0,7.8,31.0,45.467805,9.280726,6.939,6.289,multi_country_BG_DE_FR_HU_IT_RO
+88,33060489,J24 Hotel Milano,4.0,8.2,1004.0,45.497413,9.180725,3.794,2.216,multi_country_BG_DE_FR_HU_IT_RO
+89,88640484,Casa Baglioni Milan - The Leading Hotels of the World,5.0,9.8,129.0,45.472759,9.192531,0.953,1.817,multi_country_BG_DE_FR_HU_IT_RO
+90,1563929,AC Hotel Milano by Marriott,4.0,8.8,917.0,45.48521,9.18314,2.434,1.689,multi_country_BG_DE_FR_HU_IT_RO
+91,10498,Starhotels Tourist,4.0,8.8,977.0,45.526759,9.212558,7.14,4.496,multi_country_BG_DE_FR_HU_IT_RO
+92,106594326,Easy Milano Rooms & Apartments,2.0,8.0,64.0,45.449029,9.1806,1.903,4.591,multi_country_BG_DE_FR_HU_IT_RO
+93,85502936,Duomo Smart Suites,4.5,8.6,609.0,45.458552,9.18847,0.683,3.376,multi_country_BG_DE_FR_HU_IT_RO
+94,116537057,Kira Suites Hotel Milano,4.0,8.8,74.0,45.49736,9.18095,3.785,2.198,multi_country_BG_DE_FR_HU_IT_RO
+95,12943824,Bianca Maria Palace Hotel,4.0,8.8,1000.0,45.463534,9.2067,1.157,2.581,multi_country_BG_DE_FR_HU_IT_RO
+96,7517,Hotel Regina,4.0,8.8,1002.0,45.459552,9.179688,1.084,3.594,multi_country_BG_DE_FR_HU_IT_RO
+97,1217597,Genius Hotel Downtown,3.0,8.4,643.0,45.467098,9.182394,0.808,2.788,multi_country_BG_DE_FR_HU_IT_RO
+98,7673272,Albergo Amalfi Milano,2.0,8.4,183.0,45.463783,9.153872,2.966,4.712,multi_country_BG_DE_FR_HU_IT_RO
+99,22560,Hotel Mozart,4.0,8.8,234.0,45.483429,9.166641,2.907,2.989,multi_country_BG_DE_FR_HU_IT_RO
+100,460445,iH Hotels Milano Ambasciatori,4.0,7.8,1020.0,45.46444,9.1953,0.266,2.581,multi_country_BG_DE_FR_HU_IT_RO
+101,2508825,Best Western Plus The Hub Hotel,4.0,8.0,1006.0,45.5136,9.119149,7.895,7.308,multi_country_BG_DE_FR_HU_IT_RO
+102,122754241,Sechi Hotel Milano,2.0,10.0,1.0,45.434774,9.184198,3.327,5.991,multi_country_BG_DE_FR_HU_IT_RO
+103,3015181,For You Hotel,4.0,8.6,355.0,45.517359,9.338016,12.832,10.935,multi_country_BG_DE_FR_HU_IT_RO
+104,135002349,Palazzo Cornalia Hotel Milano,3.0,8.0,16.0,45.482553,9.196851,2.077,0.766,multi_country_BG_DE_FR_HU_IT_RO
+105,890242,Hotel Cristoforo Colombo – Preferred Hotels & Resorts,4.0,8.8,1002.0,45.475891,9.205909,1.698,1.206,multi_country_BG_DE_FR_HU_IT_RO
+106,54124,UNA Hotels Scandinavia Milano,4.0,8.6,1001.0,45.485457,9.164061,3.209,3.171,multi_country_BG_DE_FR_HU_IT_RO
+107,64665804,"Palazzo Touring Club Milan, A Radisson Collection Hotel",5.0,9.4,308.0,45.458979,9.1877,0.667,3.355,multi_country_BG_DE_FR_HU_IT_RO
+108,2571703,NH Milano Fiera,4.0,8.4,1010.0,45.517965,9.076036,10.831,10.613,multi_country_BG_DE_FR_HU_IT_RO
+109,909470,Sina The Gray,5.0,8.4,199.0,45.465672,9.191338,0.169,2.56,multi_country_BG_DE_FR_HU_IT_RO
+110,54320296,Milan Retreats Duomo Suites,2.0,9.4,166.0,45.465444,9.198352,0.522,2.415,multi_country_BG_DE_FR_HU_IT_RO
+111,3398,Hotel Capitol,4.0,8.6,609.0,45.466213,9.15871,2.598,4.248,multi_country_BG_DE_FR_HU_IT_RO
+112,1649038,"Radisson Blu Hotel, Milan",4.0,8.8,1000.0,45.500718,9.144741,5.478,4.927,multi_country_BG_DE_FR_HU_IT_RO
+113,3421152,Avani Palazzo Moscova Milan Hotel,4.0,8.4,404.0,45.48079,9.189867,1.852,1.33,multi_country_BG_DE_FR_HU_IT_RO
+114,54122,"Puccini Hotel Milan, Tapestry Collection by Hilton",4.0,9.6,9.0,45.479428,9.209743,2.192,0.899,multi_country_BG_DE_FR_HU_IT_RO
+115,897527,ibis Styles Milano Centro,3.0,8.0,1009.0,45.479448,9.209071,2.16,0.875,multi_country_BG_DE_FR_HU_IT_RO
+116,18186,NH Milano Congress Centre,4.0,8.8,932.0,45.40096,9.149292,7.778,10.468,multi_country_BG_DE_FR_HU_IT_RO
+117,1528495,Nhow Milano,4.0,8.8,1000.0,45.451147,9.160747,2.83,5.232,multi_country_BG_DE_FR_HU_IT_RO
+118,19999840,Hotel Roxy,3.0,8.2,310.0,45.471988,9.207633,1.502,1.652,multi_country_BG_DE_FR_HU_IT_RO
+119,113325923,QC room Milano Porta Romana,4.0,9.2,299.0,45.45105,9.19208,1.462,4.084,multi_country_BG_DE_FR_HU_IT_RO
+120,2406329,Italiana Hotels Milan Rho Fair,4.0,8.2,1003.0,45.523838,9.038222,13.692,13.615,multi_country_BG_DE_FR_HU_IT_RO
+121,1659751,iH Hotels Milano Watt 13,4.0,8.0,1000.0,45.443991,9.152821,3.787,6.239,multi_country_BG_DE_FR_HU_IT_RO
+122,3794034,Helios Hotel Monza,4.0,8.4,379.0,45.592349,9.25342,15.034,12.345,multi_country_BG_DE_FR_HU_IT_RO
+123,921374,Plus Welcome Milano,3.0,8.4,323.0,45.437215,9.164429,3.687,6.336,multi_country_BG_DE_FR_HU_IT_RO
+124,1439378,Abacus Hotel,4.0,8.4,926.0,45.541738,9.236893,9.308,6.614,multi_country_BG_DE_FR_HU_IT_RO
+125,116534479,7BA Hotel Milano,4.0,8.4,234.0,45.47624,9.20664,1.765,1.173,multi_country_BG_DE_FR_HU_IT_RO
+126,864349,Mokinba Hotels Sant'Ambroeus,3.0,7.8,365.0,45.46025,9.165802,2.082,4.225,multi_country_BG_DE_FR_HU_IT_RO
+127,33222931,Magville,4.0,9.4,488.0,45.469368,9.213951,1.813,2.058,multi_country_BG_DE_FR_HU_IT_RO
+128,91789171,Sant'Ambrogio Apartments,2.5,9.0,250.0,45.459322,9.177352,1.258,3.717,multi_country_BG_DE_FR_HU_IT_RO
+129,127757808,B&B HOTEL Milano Duomo Velasca,2.5,8.4,167.0,45.461081,9.189708,0.387,3.079,multi_country_BG_DE_FR_HU_IT_RO
+130,97355665,"Max Brown Hotel Missori, part of Sircle Collection",4.0,8.6,387.0,45.457749,9.1911,0.72,3.389,multi_country_BG_DE_FR_HU_IT_RO
+131,4274843,Nuovo Hotel Italia,4.0,8.4,159.0,45.398725,8.91921,22.49,24.327,multi_country_BG_DE_FR_HU_IT_RO
+132,80298,Santa Barbara Hotel,4.0,9.0,539.0,45.420655,9.259096,7.136,8.481,multi_country_BG_DE_FR_HU_IT_RO
+133,2687296,Miu Hotel,2.0,7.6,223.0,45.472819,9.144491,3.819,4.941,multi_country_BG_DE_FR_HU_IT_RO
+134,1941953,Crowne Plaza Milan City by IHG,4.0,9.0,800.0,45.489588,9.200836,2.908,0.44,multi_country_BG_DE_FR_HU_IT_RO
+135,17365843,"Hotel Viu Milan, a Member of Design Hotels",5.0,9.4,968.0,45.48333,9.177593,2.402,2.146,multi_country_BG_DE_FR_HU_IT_RO
+136,23438,Andreola Central Hotel,4.0,8.6,1009.0,45.483891,9.207697,2.512,0.39,multi_country_BG_DE_FR_HU_IT_RO
+137,909796,eco Hotel Milano & BioRiso Restaurant,3.0,8.4,790.0,45.512369,9.178455,5.458,3.512,multi_country_BG_DE_FR_HU_IT_RO
+138,1691141,Hotel Metro,3.0,8.6,756.0,45.466633,9.156821,2.749,4.349,multi_country_BG_DE_FR_HU_IT_RO
+139,54134,Auriga Hotel,4.0,8.4,1000.0,45.484123,9.200914,2.324,0.411,multi_country_BG_DE_FR_HU_IT_RO
+140,45775,City Life Hotel Poliziano - by R Collection Hotels,4.0,8.4,832.0,45.483742,9.164997,3.02,3.113,multi_country_BG_DE_FR_HU_IT_RO
+141,18263409,15 Quindici by Serendipity Rooms,3.5,8.6,120.0,45.458153,9.188697,0.717,3.411,multi_country_BG_DE_FR_HU_IT_RO
+142,110760,Hotel de la Ville - Small Luxury Hotels of the World,4.0,9.6,542.0,45.592618,9.27145,15.566,12.874,multi_country_BG_DE_FR_HU_IT_RO
+143,20068,Leonardo Hotel Milan City Center,4.0,8.4,912.0,45.48262,9.17563,2.409,2.311,multi_country_BG_DE_FR_HU_IT_RO
+144,1410,Hotel Berlino,3.0,7.8,1000.0,45.490393,9.152856,4.213,4.062,multi_country_BG_DE_FR_HU_IT_RO
+145,4546589,Crowne Plaza Milan NoLo by IHG,3.0,8.0,1.0,45.501399,9.228438,5.022,2.469,multi_country_BG_DE_FR_HU_IT_RO
+146,5484284,Hilton Garden Inn Milan North,4.0,8.8,1012.0,45.516165,9.227145,6.398,3.714,multi_country_BG_DE_FR_HU_IT_RO
+147,2534902,Hotel Palladio,1.0,8.4,740.0,45.448102,9.198597,1.865,4.318,multi_country_BG_DE_FR_HU_IT_RO
+148,1094943,Hotel Nasco,4.0,8.6,481.0,45.484763,9.159721,3.395,3.513,multi_country_BG_DE_FR_HU_IT_RO
+149,75775449,Boutique Hotel Martini 17,3.0,9.6,222.0,45.487036,9.228746,3.834,1.875,multi_country_BG_DE_FR_HU_IT_RO
+150,1190588,Biocity,3.0,9.0,446.0,45.49247,9.206558,3.345,0.658,multi_country_BG_DE_FR_HU_IT_RO
