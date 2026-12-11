@@ -4,3 +4,9 @@ __pycache__/
 data/raw/
 data/interim/
 logs/
+.pytest_cache/
+# local scratch: dated backups / staging copies and stray Stata runs from the repo root
+*_backup_*.csv
+*_backup_*.xlsx
+data/final/_staging_*/
+/output/

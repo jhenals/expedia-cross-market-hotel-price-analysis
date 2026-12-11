@@ -5,8 +5,10 @@ Modes:
   1. --from-all (recommended after scraping all 6 countries): ranks hotels by
      how many of the 6 countries they appear in (maximizing paired t-test sample),
      consolidates static metadata across runs, and optionally geocodes missing
-     coordinates to compute exact Haversine distances to Duomo & Milano Centrale.
-  2. --run <dir>: freezes from a single pilot capture folder.
+     coordinates. Hotels are selected by complete prices in all six countries;
+     missing static fields and distances are preserved.
+  2. --run <dir>: starts from one capture folder and applies the same
+     all-country price requirement.
 
 Usage:
     python -m expedia_scraper.build_hotel_list --from-all --geocode --force
@@ -36,7 +38,7 @@ MILAN_LAT_RANGE = (45.30, 45.65)
 MILAN_LON_RANGE = (8.95, 9.45)
 
 STATIC_COLS = [
-    "hotel_id", "property_id", "hotel_name", "stars", "rating",
+    "hotel_id", "property_id", "hotel_name", "stars", "stars_expedia_class", "rating",
     "n_reviews", "latitude", "longitude", "distance_center",
     "distance_station", "source_run",
 ]
@@ -54,6 +56,43 @@ def _load_latest_parsed(platform_name: str) -> dict[str, dict]:
     return {cc: p for cc, (_, p) in by_cc.items()}
 
 
+def _complete_price_property_ids(parsed_by_cc: dict[str, dict]) -> set[str]:
+    missing = sorted(set(config.COUNTRIES) - set(parsed_by_cc))
+    if missing:
+        raise SystemExit(
+            "complete-price sampling requires parsed captures for all six countries; "
+            f"missing: {', '.join(missing)}"
+        )
+
+    observations = []
+    for cc in config.COUNTRIES:
+        rows = pd.DataFrame(parsed_by_cc[cc].get("rows", []))
+        if not {"property_id", "price_raw", "currency_raw"}.issubset(rows.columns):
+            continue
+        prices = pd.to_numeric(rows["price_raw"], errors="coerce")
+        currencies = rows["currency_raw"].astype("string").str.strip()
+        has_price = (
+            rows["property_id"].notna()
+            & prices.gt(0)
+            & currencies.notna()
+            & currencies.ne("")
+        )
+        if has_price.any():
+            observations.append(
+                pd.DataFrame(
+                    {
+                        "property_id": rows.loc[has_price, "property_id"].astype(str),
+                        "country_code": cc,
+                    }
+                )
+            )
+
+    if not observations:
+        return set()
+    price_counts = pd.concat(observations).groupby("property_id")["country_code"].nunique()
+    return set(price_counts[price_counts == len(config.COUNTRIES)].index)
+
+
 def _recompute_distances(df: pd.DataFrame) -> pd.DataFrame:
     """Haversine distances from the consolidated coordinates."""
     for col in ("distance_center", "distance_station"):
@@ -66,22 +105,6 @@ def _recompute_distances(df: pd.DataFrame) -> pd.DataFrame:
             df.at[idx, "distance_center"] = dc
             df.at[idx, "distance_station"] = ds
     return df
-
-
-def _filter_to_center_radius(df: pd.DataFrame) -> pd.DataFrame:
-    """Keep only properties with known Duomo distance inside the project radius."""
-    if "distance_center" not in df.columns:
-        return df.iloc[0:0].copy()
-    distance = pd.to_numeric(df["distance_center"], errors="coerce")
-    eligible = distance.notna() & distance.le(config.MAX_CENTER_DISTANCE_KM)
-    excluded = int((~eligible).sum())
-    if excluded:
-        log.info(
-            "excluded %d properties with missing or >%.0f km Duomo distance",
-            excluded,
-            config.MAX_CENTER_DISTANCE_KM,
-        )
-    return df.loc[eligible].copy()
 
 
 def _geocode_missing(df: pd.DataFrame) -> pd.DataFrame:
@@ -145,6 +168,7 @@ def build_from_all(target: int, require_price: bool, geocode: bool, force: bool,
     parsed_by_cc = _load_latest_parsed(plat.name)
     if not parsed_by_cc:
         raise SystemExit("no parsed files in data/interim/ - run `parse --all` first")
+    complete_price_ids = _complete_price_property_ids(parsed_by_cc)
 
     all_rows = []
     for cc, payload in parsed_by_cc.items():
@@ -189,9 +213,18 @@ def build_from_all(target: int, require_price: bool, geocode: bool, force: bool,
         valid = s.dropna()
         return valid.iloc[0] if not valid.empty else None
 
+    # 1 when the star category shown is Expedia's own classification ("fornita
+    # dal nostro sistema di classificazione") rather than an official rating.
+    if "stars_expedia_class" not in raw_df.columns:
+        raw_df["stars_expedia_class"] = None
+    raw_df["stars_expedia_class"] = pd.to_numeric(
+        raw_df["stars_expedia_class"].where(raw_df["stars"].notna()), errors="coerce"
+    )
+
     grouped = raw_df.groupby("property_id", sort=False).agg({
         "hotel_name": first_valid,
         "stars": first_valid,
+        "stars_expedia_class": "max",
         "rating": first_valid,
         "n_reviews": first_valid,
         "latitude": first_valid,
@@ -204,7 +237,6 @@ def build_from_all(target: int, require_price: bool, geocode: bool, force: bool,
 
     grouped = grouped.merge(cc_counts, on="property_id", how="left")
     grouped = _recompute_distances(grouped)
-    grouped = _filter_to_center_radius(grouped)
     opt_cols = ["latitude", "longitude", "rating", "stars", "n_reviews"]
     grouped["_completeness"] = grouped[opt_cols].notna().sum(axis=1)
 
@@ -220,6 +252,15 @@ def build_from_all(target: int, require_price: bool, geocode: bool, force: bool,
         len(grouped), int((grouped["_n_countries"] == len(parsed_by_cc)).sum()), len(parsed_by_cc),
     )
 
+    before_complete_filter = len(grouped)
+    grouped = grouped[
+        grouped["property_id"].astype(str).isin(complete_price_ids)
+    ].reset_index(drop=True)
+    log.info(
+        "%d of %d eligible properties have prices in all six countries",
+        len(grouped),
+        before_complete_filter,
+    )
     df = grouped.head(target).reset_index(drop=True)
     df["hotel_id"] = range(1, len(df) + 1)
     df["source_run"] = "multi_country_" + "_".join(sorted(parsed_by_cc))
@@ -227,6 +268,7 @@ def build_from_all(target: int, require_price: bool, geocode: bool, force: bool,
     if geocode:
         df = _geocode_missing(df)
 
+    df["stars_expedia_class"] = expedia_class_flag(df)
     out = df[[c for c in STATIC_COLS if c in df.columns]].copy()
     HOTELS_CSV.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(HOTELS_CSV, index=False)
@@ -243,6 +285,8 @@ def build(rundir: Path, target: int, require_price: bool, geocode: bool, force: 
     if HOTELS_CSV.exists() and not force:
         raise SystemExit(f"{HOTELS_CSV} already exists. Pass --force to rebuild.")
     parsed = parse_run(rundir)
+    parsed_by_cc = _load_latest_parsed(parsed["metadata"]["platform"])
+    complete_price_ids = _complete_price_property_ids(parsed_by_cc)
     df = pd.DataFrame(parsed["rows"])
     if df.empty:
         raise SystemExit("parser found no properties")
@@ -253,6 +297,11 @@ def build(rundir: Path, target: int, require_price: bool, geocode: bool, force: 
         df = df[df["price_raw"].notna()]
     df = df.drop_duplicates(subset=["property_id"], keep="first")
 
+    df = _recompute_distances(df)
+    if geocode:
+        df = _geocode_missing(df)
+        df = _recompute_distances(df)
+
     optional_cols = [c for c in ("latitude", "longitude", "rating", "stars") if c in df.columns]
     df["_has_dom"] = df["source"].astype(str).str.contains("dom").astype(int)
     df["_completeness"] = df[optional_cols].notna().sum(axis=1)
@@ -260,18 +309,33 @@ def build(rundir: Path, target: int, require_price: bool, geocode: bool, force: 
     df = df.sort_values(by=["_has_dom", "_completeness", "_orig_order"], ascending=[False, False, True])
 
     log.info("%d properties parsed -> %d unique usable properties", before, len(df))
+    before_complete_filter = len(df)
+    df = df[df["property_id"].astype(str).isin(complete_price_ids)].reset_index(drop=True)
+    log.info(
+        "%d of %d eligible properties have prices in all six countries",
+        len(df),
+        before_complete_filter,
+    )
     df = df.head(target).reset_index(drop=True)
     df["hotel_id"] = range(1, len(df) + 1)
     df["source_run"] = rundir.name
 
-    if geocode:
-        df = _geocode_missing(df)
-
+    df["stars_expedia_class"] = expedia_class_flag(df)
     out = df[[c for c in STATIC_COLS if c in df.columns]].copy()
     HOTELS_CSV.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(HOTELS_CSV, index=False)
     log.info("froze %d hotels -> %s", len(out), HOTELS_CSV)
     return out
+
+
+def expedia_class_flag(df: pd.DataFrame) -> pd.Series:
+    """0/1 flag: 1 when `stars` is Expedia's own classification ("fornita dal
+    nostro sistema di classificazione") instead of an official rating, 0 when
+    the rating is official or the hotel shows no star category at all (then
+    `stars` stays blank)."""
+    flag = df["stars_expedia_class"] if "stars_expedia_class" in df else pd.Series(index=df.index, dtype=float)
+    stars = df["stars"] if "stars" in df else pd.Series(index=df.index, dtype=float)
+    return pd.to_numeric(flag, errors="coerce").where(stars.notna()).fillna(0).astype(int)
 
 
 def load_hotels() -> pd.DataFrame:

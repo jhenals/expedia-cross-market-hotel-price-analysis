@@ -19,7 +19,7 @@ Validation report for C:\Users\subol\Desktop\uni\2nd year - 1st semester\Digital
 [PASS] every hotel has exactly 6 rows
         0 hotels with wrong row count, e.g. {}
 [PASS] hotel sample contains 100-150 hotels
-        found 150 distinct hotels
+        found 119 distinct hotels
 [PASS] 'stars' identical across a hotel's 6 rows
         0 hotels vary, e.g. ids []
 [PASS] 'rating' identical across a hotel's 6 rows
@@ -36,25 +36,28 @@ Validation report for C:\Users\subol\Desktop\uni\2nd year - 1st semester\Digital
         0 rows mismatched
 [PASS] all six country_id values present
         got [1, 2, 3, 4, 5, 6]
-[PASS] price present in 900 of 900 rows (0 blank)
+[PASS] every included hotel has a price in all 6 countries
+        0 rows have a missing price
 [PASS] all prices within a plausible EUR range for 7 nights (150.0, 10000.0)
         0 rows outside; a value near 1/7 of its neighbours is a per-night figure. e.g. hotel_ids []
 [PASS] every price was explicitly labelled a stay total by the platform
-        0 rows inferred. breakdown: {'labelled_total': 900}
+        0 recorded prices lack explicit stay-total evidence; basis breakdown: {'labelled_total': 714}
 [PASS] all recorded prices include taxes and fees
-        0 rows are false or unverified
+        0 of 714 recorded prices are false or unverified
 [PASS] all prices are labelled totals for 7 nights
-        0 rows do not verify the full stay
+        0 of 714 recorded prices do not verify the full stay
 [PASS] native currencies seen: ['EUR', 'USD'] (all converted via the FX snapshot)
 [PASS] FX snapshot date matches the extraction date
-        snapshot 2026-12-10; extraction dates ['2026-12-10']
+        snapshot 2026-12-11; extraction dates ['2026-12-11']
 [PASS] EUR prices match native prices converted with the dated FX snapshot
         0 rows differ
-[PASS] 150 hotels have a price in all 6 countries (usable in the paired t-test)
+[PASS] 119 hotels have a price in all 6 countries (usable in the paired t-test)
         the brief asks for 100-150 hotels; below 100 the paired test gets thin
 [PASS] all six extractions carried out on the same day (timing rule)
-        found 1 distinct dates: [datetime.date(2026, 12, 10)]. Prices move over time, so a cross-day run confounds country with date.
-[PASS] extraction window spans 0.6 h
+        found 1 distinct dates: [datetime.date(2026, 12, 11)]. Prices move over time, so a cross-day run confounds country with date.
+[PASS] extraction window spans 1.2 h
         keep all six runs inside one morning or afternoon
-[PASS] all hotels have known Duomo distances within 30 km
-        0 rows are outside the radius or lack a distance
+[PASS] missing Duomo distances are retained as blank
+        0 blank values
+[WARN] reported Duomo distances are within 30 km
+        24 known distances are outside the radius

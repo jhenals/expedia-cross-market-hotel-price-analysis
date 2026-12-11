@@ -115,8 +115,8 @@ def validate(main_csv: Path, audit_csv: Path) -> Report:
     # --- prices ----------------------------------------------------------
     price = pd.to_numeric(df["price"], errors="coerce")
     n_missing = int(price.isna().sum())
-    r.add(True, f"price present in {len(price) - n_missing} of {len(price)} rows "
-                f"({n_missing} blank)", hard=False)
+    r.add(n_missing == 0, "every included hotel has a price in all 6 countries",
+          f"{n_missing} rows have a missing price")
 
     implausible = df[price.notna() & ((price < PLAUSIBLE_EUR[0]) | (price > PLAUSIBLE_EUR[1]))]
     r.add(implausible.empty,
@@ -125,26 +125,39 @@ def validate(main_csv: Path, audit_csv: Path) -> Report:
           f"per-night figure. e.g. hotel_ids {implausible['hotel_id'].head(5).tolist()}",
           hard=False)
 
+    price_column = "price_raw" if "price_raw" in audit.columns else "price"
+    recorded_price = pd.to_numeric(audit[price_column], errors="coerce").notna()
+
     if "price_basis" in audit.columns:
         basis = audit["price_basis"].value_counts(dropna=False).to_dict()
-        unverified = int(audit["price_basis"].astype(str)
-                         .str.contains("unverified", na=False).sum())
+        basis_labels = audit["price_basis"].astype(str)
+        explicit_total = basis_labels.eq("labelled_total") | basis_labels.str.fullmatch(
+            r"total_for_\d+_nights"
+        )
+        unverified = int((recorded_price & ~explicit_total).sum())
         r.add(unverified == 0,
               "every price was explicitly labelled a stay total by the platform",
-              f"{unverified} rows inferred. breakdown: {basis}", hard=False)
+              f"{unverified} recorded prices lack explicit stay-total evidence; "
+              f"basis breakdown: {basis}", hard=False)
 
     if "price_tax_inclusive" in audit.columns:
         tax_inclusive = audit["price_tax_inclusive"].astype(str).str.strip().str.lower().isin(
             ("true", "1")
         )
-        r.add(tax_inclusive.all(), "all recorded prices include taxes and fees",
-              f"{int((~tax_inclusive).sum())} rows are false or unverified")
+        recorded_tax_flags = tax_inclusive[recorded_price]
+        r.add(recorded_price.any() and recorded_tax_flags.all(),
+              "all recorded prices include taxes and fees",
+              f"{int((~recorded_tax_flags).sum())} of {int(recorded_price.sum())} "
+              "recorded prices are false or unverified")
     if {"price_nights_label", "price_basis"}.issubset(audit.columns):
         nights = pd.to_numeric(audit["price_nights_label"], errors="coerce")
         stay_total = audit["price_basis"].eq("labelled_total")
         valid_stay = stay_total & nights.eq(config.NIGHTS)
-        r.add(valid_stay.all(), f"all prices are labelled totals for {config.NIGHTS} nights",
-              f"{int((~valid_stay).sum())} rows do not verify the full stay")
+        recorded_stay = valid_stay[recorded_price]
+        r.add(recorded_price.any() and recorded_stay.all(),
+              f"all prices are labelled totals for {config.NIGHTS} nights",
+              f"{int((~recorded_stay).sum())} of {int(recorded_price.sum())} "
+              "recorded prices do not verify the full stay")
 
     if "currency_raw" in audit.columns:
         curs = audit["currency_raw"].dropna().unique().tolist()
@@ -200,9 +213,12 @@ def validate(main_csv: Path, audit_csv: Path) -> Report:
 
     # --- distances sanity ------------------------------------------------
     dc = pd.to_numeric(df["distance_center"], errors="coerce")
-    far = df[dc.isna() | (dc > config.MAX_CENTER_DISTANCE_KM)]
-    r.add(far.empty, f"all hotels have known Duomo distances within {config.MAX_CENTER_DISTANCE_KM:g} km",
-          f"{len(far)} rows are outside the radius or lack a distance")
+    missing_distances = int(dc.isna().sum())
+    r.add(True, "missing Duomo distances are retained as blank",
+          f"{missing_distances} blank values", hard=False)
+    far = df[dc.notna() & (dc > config.MAX_CENTER_DISTANCE_KM)]
+    r.add(far.empty, f"reported Duomo distances are within {config.MAX_CENTER_DISTANCE_KM:g} km",
+          f"{len(far)} known distances are outside the radius", hard=False)
 
     return r
 

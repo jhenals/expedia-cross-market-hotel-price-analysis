@@ -22,7 +22,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import config, fx, platforms
-from .build_hotel_list import load_hotels
+from .build_hotel_list import expedia_class_flag, load_hotels
 from .utils import get_logger
 
 log = get_logger("build_dataset")
@@ -34,7 +34,7 @@ REQUIRED_COLUMNS = [
 ]
 
 AUDIT_EXTRA = [
-    "country_code", "property_id", "price_raw", "currency_raw", "price_basis",
+    "country_code", "property_id", "stars_expedia_class", "price_raw", "currency_raw", "price_basis",
     "price_nights_label", "price_nightly_raw", "price_strikeout_raw",
     "price_tax_inclusive", "storefront_locale", "amenity_breakfast_available",
     "offers_observed", "price_missing", "hotel_unusable_in_paired_test",
@@ -96,6 +96,29 @@ def _run_phase2_checks(data: pd.DataFrame) -> None:
 
     completeness = {c: int(data[c].notna().sum()) for c in REQUIRED_COLUMNS}
     log.info("Non-null counts across %d rows: %s", len(data), completeness)
+
+
+def _filter_to_complete_price_hotels(data: pd.DataFrame) -> pd.DataFrame:
+    if data.empty:
+        raise SystemExit("no hotel rows were available to build the dataset")
+
+    coverage = data.groupby("hotel_id").agg(
+        country_count=("country_id", "nunique"),
+        all_prices_present=("price", lambda prices: prices.notna().all()),
+    )
+    keep_ids = coverage.index[
+        coverage["country_count"].eq(len(config.COUNTRIES))
+        & coverage["all_prices_present"]
+    ]
+    excluded = int(data["hotel_id"].nunique() - len(keep_ids))
+    if excluded:
+        log.info(
+            "excluded %d hotels missing a country observation or price",
+            excluded,
+        )
+    if len(keep_ids) == 0:
+        raise SystemExit("no hotels have a price in all six countries")
+    return data[data["hotel_id"].isin(keep_ids)].copy()
 
 
 def build(strict: bool, platform_key: str | None = None) -> pd.DataFrame:
@@ -174,14 +197,19 @@ def build(strict: bool, platform_key: str | None = None) -> pd.DataFrame:
 
     data = pd.concat(frames, ignore_index=True)
 
-    # Mark hotels missing a price in >= 1 country (cannot enter paired t-test)
+    data = _filter_to_complete_price_hotels(data)
+
+    # Every retained hotel is price-complete across all six countries.
     data["hotel_unusable_in_paired_test"] = data.groupby("hotel_id")["price_missing"].transform("max")
     data = data.sort_values(["hotel_id", "country_id"]).reset_index(drop=True)
+
+    # Audit-only 0/1 flag; also normalises a hotels.csv written before the flag was 0/1.
+    data["stars_expedia_class"] = expedia_class_flag(data)
 
     # Enforce clean dtypes so CSV/Excel have clean integers (no 1.0/0.0 floats)
     for int_col in ("hotel_id", "country_id", "richer_country"):
         data[int_col] = data[int_col].astype(int)
-    for nullable_int in ("n_reviews", "breakfast", "free_cancel",
+    for nullable_int in ("n_reviews", "breakfast", "free_cancel", "stars_expedia_class",
                          "amenity_breakfast_available", "offers_observed",
                          "price_nights_label"):
         if nullable_int in data.columns:

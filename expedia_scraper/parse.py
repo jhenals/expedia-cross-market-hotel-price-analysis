@@ -9,9 +9,10 @@ different display currency (EUR on the Western storefronts, USD on
 expedia.com), so any parser keyed on English words silently loses the three
 localized countries.
 
-Offer flags use the captured listing data first: free-breakfast amenities and
-the product cancellation boolean when its displayed price matches the card.
-Explicit DOM badges are a fallback. Unknown offers are encoded as 0.
+Offer flags use explicit included-price wording in listing cards and the
+product cancellation boolean when its displayed price matches the card.
+Property-level amenity icons alone do not prove breakfast is included in the
+displayed rate. Unknown offers are encoded as 0.
 
 Usage:
     python -m expedia_scraper.parse --all
@@ -46,26 +47,59 @@ log = get_logger("parse")
 # e.g. Italian "Colazione a pagamento" means breakfast is available FOR A FEE,
 # which is not the same as breakfast included in the rate.
 # ---------------------------------------------------------------------------
+# Expedia's result cards abbreviate the included-breakfast amenity: the captures
+# of 11 Dec 2026 show "Colazione incl." / "Colazione buffet incl." (it_IT),
+# "Frühstück inkl." / "Buffet inkl." (de_DE), "Breakfast incl" / "Buffet incl"
+# (en_US) and "Petit déjeuner inclus" (fr_FR). The bare "Buffet incl" forms
+# are only counted when they sit on the breakfast amenity icon (see
+# BUFFET_INCLUDED_PAT and breakfast_flag_from_card).
 BREAKFAST_INCLUDED_PAT = re.compile(
-    r"breakfast\s+included|free\s+breakfast|includes\s+breakfast"      # en
-    r"|colazione\s+inclusa|colazione\s+gratis|colazione\s+gratuita"    # it
-    r"|petit[-\s]?d[ée]jeuner\s+(?:inclus|gratuit)"                    # fr
-    r"|fr[üu]hst[üu]ck\s+(?:inklusive|inbegriffen|kostenlos|gratis)"   # de
+    r"(?:buffet\s+)?breakfast\s+(?:buffet\s+)?incl(?:uded|\.|\b)"       # en
+    r"|free\s+(?:buffet\s+)?breakfast|includes\s+breakfast"
+    r"|colazione\s+(?:a\s+)?(?:buffet\s+)?(?:incl(?:usa|\.|\b)|gratis|gratuita)"  # it
+    r"|petit[-\s]?d[ée]jeuner\s+(?:buffet\s+)?(?:inclus|gratuit)"      # fr
+    r"|fr[üu]hst[üu]ck(?:sbuffet)?\s+(?:inkl(?:usive|\.|\b)|inbegriffen|kostenlos|gratis)"  # de
+    r"|kostenlose[sn]?\s+fr[üu]hst[üu]ck"
+    r"|reggeli\s+(?:az\s+árban|ingyenes)|az\s+ár\s+tartalmazza\s+a\s+reggelit"  # hu
+    r"|mic(?:ul)?\s+dejun\s+(?:este\s+)?(?:inclus|gratuit)|include\s+micul\s+dejun"  # ro
+    r"|(?:закуска\s+(?:е\s+)?включена|безплатна\s+закуска|цената\s+включва\s+закуска)"  # bg
     r"|inkl\.?\s*fr[üu]hst[üu]ck",
     re.I,
 )
+# "Buffet incl" with no breakfast word: only meaningful on the breakfast icon.
+BUFFET_INCLUDED_PAT = re.compile(r"^\s*buffet\s+(?:incl(?:uded|\.|\b)|inkl(?:usive|\.|\b)|inclus)", re.I)
+BREAKFAST_ICON_ID = "free_breakfast"
+
+# Star-category disclaimer: Expedia's own classification vs an official rating.
+STAR_DISCLAIMER_KEY = "DUAL_STAR_RATING_MORE_INFO_DISCLAIMER_DATA"
+EXPEDIA_CLASS_RE = re.compile(
+    r"nostro\s+sistema\s+di\s+classificazione"
+    r"|notre\s+syst[eè]me\s+de\s+classement"
+    r"|our\s+rating\s+system|provided\s+by\s+our"
+    r"|unser(?:em)?\s+(?:eigenen\s+)?(?:klassifizierungs|bewertungs)system",
+    re.I,
+)
 BREAKFAST_PAID_PAT = re.compile(
-    r"breakfast\s+(?:for\s+a\s+fee|\(surcharge\)|surcharge)"
+    r"breakfast\s+(?:(?:available\s+)?for\s+(?:an?\s+)?(?:additional\s+)?(?:fee|charge)"
+    r"|\(surcharge\)|surcharge)"
     r"|colazione\s+a\s+pagamento"
-    r"|petit[-\s]?d[ée]jeuner\s+payant"
-    r"|fr[üu]hst[üu]ck\s+gegen\s+geb[üu]hr",
+    r"|colazione\s+(?:con\s+)?supplemento"
+    r"|petit[-\s]?d[ée]jeuner\s+(?:payant|en\s+suppl[eé]ment|avec\s+suppl[eé]ment)"
+    r"|fr[üu]hst[üu]ck\s+(?:gegen\s+geb[üu]hr|gegen\s+aufpreis|kostenpflichtig)"
+    r"|reggeli\s+(?:felár(?:\s+ellenében)?|díj(?:\s+ellenében)?|külön\s+díj(?:\s+ellenében)?)"
+    r"|mic\s+dejun\s+(?:contra\s+cost(?:\s+suplimentar)?|cu\s+plată|cu\s+plata)"
+    r"|закуска\s+(?:срещу\s+(?:допълнително\s+)?заплащане|се\s+заплаща|платена)"
+    r"|платена\s+закуска",
     re.I,
 )
 BREAKFAST_NOT_INCLUDED_PAT = re.compile(
     r"no\s+breakfast|breakfast\s+not\s+included"
     r"|colazione\s+non\s+inclusa"
     r"|petit[-\s]?d[ée]jeuner\s+non\s+(?:inclus|compris)"
-    r"|fr[üu]hst[üu]ck\s+nicht\s+(?:inklusive|inbegriffen)",
+    r"|fr[üu]hst[üu]ck\s+nicht\s+(?:inklusive|inbegriffen)"
+    r"|reggeli\s+(?:nincs\s+az\s+árban|nem\s+része\s+az\s+árnak)"
+    r"|mic(?:ul)?\s+dejun\s+(?:nu\s+este\s+inclus|neinclus)"
+    r"|закуска\s+не\s+(?:е\s+)?включена|без\s+закуска",
     re.I,
 )
 FREE_CANCEL_PAT = re.compile(
@@ -208,26 +242,80 @@ def _get(obj: Any, *keys, default=None):
     return cur if cur is not None else default
 
 
-def breakfast_flag_from_card(card: dict) -> int | None:
-    """Read an explicit free/included breakfast amenity from a listing card."""
+def _tnl_fields(card: dict) -> dict[str, Any]:
+    """headingSection.tnlFields as {key: value}."""
+    out: dict[str, Any] = {}
+    for field in _get(card, "headingSection", "tnlFields", default=[]) or []:
+        if isinstance(field, dict) and field.get("key"):
+            out[field["key"]] = field.get("value")
+    return out
+
+
+def card_amenities(card: dict) -> list[tuple[str | None, str]]:
+    """(icon id, label) for every amenity shown on a result card.
+
+    fr_FR ships them in `headingSection.amenities`; it_IT, de_DE and en_US ship
+    them as a JSON string in the `AMENITIES_ML_RANKING_V1` tnlField instead.
+    """
+    out: list[tuple[str | None, str]] = []
     for amenity in _get(card, "headingSection", "amenities", default=[]) or []:
         if not isinstance(amenity, dict):
             continue
-        icon = amenity.get("icon") or {}
-        if isinstance(icon, dict) and icon.get("id") == "free_breakfast":
-            return 1
-        text = " ".join(
-            value for value in (
-                amenity.get("text"),
-                _get(amenity, "icon", "description"),
-                _get(amenity, "icon", "title"),
-            )
-            if isinstance(value, str)
-        )
-        breakfast, _ = extract_offer_flags(text)
-        if breakfast is not None:
-            return breakfast
-    return None
+        label = amenity.get("text") or _get(amenity, "icon", "description")
+        if isinstance(label, str) and label.strip():
+            out.append((_get(amenity, "icon", "id"), label.strip()))
+    ranked = _tnl_fields(card).get("AMENITIES_ML_RANKING_V1")
+    if isinstance(ranked, str):
+        try:
+            items = json.loads(ranked)
+        except json.JSONDecodeError:
+            items = []
+        for amenity in items if isinstance(items, list) else []:
+            if not isinstance(amenity, dict):
+                continue
+            label = _get(amenity, "stylizedText", "text") or _get(amenity, "icon", "description")
+            if isinstance(label, str) and label.strip():
+                out.append((_get(amenity, "icon", "id"), label.strip()))
+    return out
+
+
+def breakfast_evidence_from_card(card: dict) -> tuple[int | None, str | None]:
+    """(breakfast flag, the card text that decided it).
+
+    Decided by the displayed wording only: the `free_breakfast` icon id is
+    also used for "Breakfast for a fee" / "Petit déjeuner payant", so the icon
+    alone never makes breakfast = 1.
+    """
+    flag, evidence = None, None
+    for icon_id, label in card_amenities(card):
+        value, _ = extract_offer_flags(label)
+        if value is None and icon_id == BREAKFAST_ICON_ID and BUFFET_INCLUDED_PAT.search(label):
+            value = 1
+        if value == 1:
+            return 1, label
+        if value == 0 and flag is None:
+            flag, evidence = 0, label
+    return flag, evidence
+
+
+def breakfast_flag_from_card(card: dict) -> int | None:
+    """Read explicit breakfast inclusion text, not property amenity icon IDs."""
+    return breakfast_evidence_from_card(card)[0]
+
+
+def stars_expedia_class_from_card(card: dict) -> int | None:
+    """1 if the card's star category is Expedia's own classification, 0 if it
+    is an official rating, None when the card shows no star category."""
+    if _get(card, "headingSection", "productRating", "rating") is None:
+        return None
+    raw = _tnl_fields(card).get(STAR_DISCLAIMER_KEY)
+    if not isinstance(raw, str):
+        return None
+    try:
+        description = json.loads(raw).get("description") or ""
+    except (json.JSONDecodeError, AttributeError):
+        description = raw
+    return 1 if EXPEDIA_CLASS_RE.search(description) else 0
 
 
 def analytics_products_by_id(payload: Any) -> dict[str, list[dict]]:
@@ -501,16 +589,19 @@ def row_from_lodging_card(
 
     rating, n_reviews = extract_review_summary(card)
     tokens = amenity_tokens(card)
+    breakfast, breakfast_text = breakfast_evidence_from_card(card)
 
     row = {
         "property_id": pid,
         "hotel_name": str(name).strip(),
         "stars": stars,
+        "stars_expedia_class": stars_expedia_class_from_card(card) if stars is not None else None,
         "rating": rating,
         "n_reviews": n_reviews,
         "latitude": None,
         "longitude": None,
-        "breakfast": breakfast_flag_from_card(card),
+        "breakfast": breakfast,
+        "breakfast_text": breakfast_text,
         "free_cancel": matching_free_cancellation(card, analytics_products or {}),
         "amenity_breakfast_available": 1 if "breakfast" in tokens else 0,
         "source": "json",
@@ -553,14 +644,18 @@ def parse_json_payloads(rundir: Path) -> tuple[list[dict], dict[str, tuple[float
                 current = best_rows.get(pid)
                 if current is None or (prefer and row.get("price_raw") is not None):
                     if current is not None:
-                        for field in ("breakfast", "free_cancel"):
-                            if row.get(field) is None:
-                                row[field] = current.get(field)
+                        if row.get("breakfast") is None:
+                            row["breakfast"] = current.get("breakfast")
+                            row["breakfast_text"] = current.get("breakfast_text")
+                        if row.get("free_cancel") is None:
+                            row["free_cancel"] = current.get("free_cancel")
                     best_rows[pid] = row
                 else:
-                    for field in ("breakfast", "free_cancel"):
-                        if current.get(field) is None and row.get(field) is not None:
-                            current[field] = row[field]
+                    if current.get("breakfast") is None and row.get("breakfast") is not None:
+                        current["breakfast"] = row["breakfast"]
+                        current["breakfast_text"] = row.get("breakfast_text")
+                    if current.get("free_cancel") is None and row.get("free_cancel") is not None:
+                        current["free_cancel"] = row["free_cancel"]
 
     return list(best_rows.values()), coords
 
@@ -650,6 +745,11 @@ def parse_dom(rundir: Path, plat: platforms.Platform | None = None) -> list[dict
                 stars = None
 
         breakfast, free_cancel = extract_offer_flags(full_text)
+        breakfast_text = None
+        if breakfast is not None:
+            m = (BREAKFAST_INCLUDED_PAT.search(full_text) if breakfast == 1 else
+                 BREAKFAST_PAID_PAT.search(full_text) or BREAKFAST_NOT_INCLUDED_PAT.search(full_text))
+            breakfast_text = "dom: " + m.group(0) if m else "dom"
 
         rows.append({
             "property_id": pid,
@@ -660,6 +760,7 @@ def parse_dom(rundir: Path, plat: platforms.Platform | None = None) -> list[dict
             "latitude": None,
             "longitude": None,
             "breakfast": breakfast,
+            "breakfast_text": breakfast_text,
             "free_cancel": free_cancel,
             "amenity_breakfast_available": None,
             "price_raw": None,
@@ -682,8 +783,7 @@ def _key(row: dict) -> str:
 
 
 def merge_rows(json_rows: list[dict], dom_rows: list[dict]) -> list[dict]:
-    """One row per property. The payload wins on every measured field; the DOM
-    only contributes the two offer badges it alone carries."""
+    """Prefer payload fields, but let explicit result-card offers take priority."""
     merged: dict[str, dict] = {}
     for row in json_rows:
         merged[_key(row)] = dict(row)
@@ -699,22 +799,26 @@ def merge_rows(json_rows: list[dict], dom_rows: list[dict]) -> list[dict]:
             merged[k] = dict(row)
             continue
         cur = merged[k]
-        for field in ("breakfast", "free_cancel", "stars"):
+        for field in ("free_cancel", "stars"):
             if cur.get(field) is None and row.get(field) is not None:
                 cur[field] = row[field]
+        if row.get("breakfast") is not None:
+            cur["breakfast"] = row["breakfast"]
+            cur["breakfast_text"] = row.get("breakfast_text")
         cur["source"] = "json+dom"
 
     # A DOM card whose href id differs from the payload id still matches by name.
     for cur in merged.values():
-        if cur.get("breakfast") is not None and cur.get("free_cancel") is not None:
-            continue
         nk = re.sub(r"\W+", "", str(cur.get("hotel_name", "")).lower())[:40]
         d = dom_by_name.get(nk)
         if not d:
             continue
-        for field in ("breakfast", "free_cancel", "stars"):
+        for field in ("free_cancel", "stars"):
             if cur.get(field) is None and d.get(field) is not None:
                 cur[field] = d[field]
+        if d.get("breakfast") is not None:
+            cur["breakfast"] = d["breakfast"]
+            cur["breakfast_text"] = d.get("breakfast_text")
         if cur.get("source") == "json":
             cur["source"] = "json+dom"
 

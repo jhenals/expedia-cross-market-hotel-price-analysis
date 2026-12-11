@@ -197,16 +197,18 @@ python -m expedia_scraper.validate
 
 1. `python -m expedia_scraper.parse --all` parses all captured runs under
    `data/raw/` and writes the parsed results to `data/interim/`.
-2. `python -m expedia_scraper.build_hotel_list --run ...` reads the specified
-   raw capture and freezes the hotel sample in `data/final/hotels.csv`. For
-   example, if the capture folder is `expedia_IT_20261210T192441+0000`, use:
+2. `python -m expedia_scraper.build_hotel_list --from-all` combines the six
+   parsed captures. Hotels are selected only when a usable price is present
+   for that property in all six countries. Missing stars, ratings, review
+   counts, or distances remain blank; they do not exclude a hotel. The sample
+   is capped at 150 and must contain at least 100 hotels.
 
    ```text
-   python -m expedia_scraper.build_hotel_list --run "data\raw\expedia_IT_20261210T192441+0000"
+   python -m expedia_scraper.build_hotel_list --from-all
    ```
 
-   Use forward slashes in the path on Linux. If `data/final/hotels.csv`
-   already exists and you intend to rebuild it, add `--force` to this command.
+   If `data/final/hotels.csv` already exists and you intend to rebuild it, add
+   `--force` to this command.
 3. `python -m expedia_scraper.fx` fetches and saves the exchange-rate snapshot
    at `data/interim/fx_snapshot.json`.
 4. `python -m expedia_scraper.build_dataset` combines the hotel sample,
@@ -237,9 +239,8 @@ python -m expedia_scraper.fx --manual HUF=400 RON=5.05 BGN=1.95583
 
 ## 4. Run the analysis
 
-In Stata, set the working directory to either the project root (the folder
-containing `analysis/` and `data/`) or to the `analysis/` folder, then use the
-matching command:
+The do-file imports `analysis/dataset_expedia.csv` directly. It can be started
+from either the project root or the `analysis/` folder:
 
 ```stata
 * If the working directory is the project root
@@ -252,6 +253,8 @@ do phase3_analysis.do
 ## Validation expectations
 
 - 100-150 distinct hotels
+- Every selected hotel has a recorded price in all six countries
+- Missing stars, ratings, review counts, or distances are retained as blanks
 - Exactly 6 rows per hotel
 - Unique `hotel_id` and `country_id` pairs
 - Static hotel characteristics identical across countries
