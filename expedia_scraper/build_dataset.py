@@ -6,6 +6,8 @@ Writes:
   data/final/dataset_expedia.xlsx       <- Excel version of the deliverable
   data/final/dataset_expedia_audit.csv  <- deliverable + diagnostic & paired-test flags
   data/final/dataset_expedia_audit.xlsx <- Excel version of the audit dataset
+  analysis/dataset_expedia.csv          <- copy for the Stata analysis
+  analysis/dataset_expedia.xlsx         <- copy for reference
 
 Usage:
     python -m expedia_scraper.build_dataset
@@ -14,6 +16,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
+from pathlib import Path
 
 import pandas as pd
 
@@ -36,6 +40,13 @@ AUDIT_EXTRA = [
     "offers_observed", "price_missing", "hotel_unusable_in_paired_test",
     "final_url", "source_run",
 ]
+
+
+def _copy_to_analysis(source: Path) -> Path:
+    destination = config.ROOT / "analysis" / source.name
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, destination)
+    return destination
 
 
 def load_parsed(platform_name: str | None = None) -> dict[str, dict]:
@@ -190,13 +201,17 @@ def build(strict: bool, platform_key: str | None = None) -> pd.DataFrame:
     main_df.to_csv(main_csv, index=False)
     audit_df.to_csv(audit_csv, index=False)
     log.info("wrote CSVs -> %s and %s", main_csv, audit_csv)
+    analysis_csv = _copy_to_analysis(main_csv)
+    log.info("copied Stata input -> %s", analysis_csv)
 
     try:
         main_xlsx = config.FINAL / f"{stem}.xlsx"
         audit_xlsx = config.FINAL / f"{stem}_audit.xlsx"
         main_df.to_excel(main_xlsx, index=False)
+        analysis_xlsx = _copy_to_analysis(main_xlsx)
         audit_df.to_excel(audit_xlsx, index=False)
         log.info("wrote Excel files -> %s and %s", main_xlsx, audit_xlsx)
+        log.info("copied Excel deliverable -> %s", analysis_xlsx)
     except ImportError:
         log.warning("openpyxl not installed; skipped .xlsx export (`pip install openpyxl`)")
 

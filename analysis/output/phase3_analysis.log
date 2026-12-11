@@ -1,0 +1,23 @@
+--------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\subol\Desktop\uni\2nd year - 1st semester\Digital Economic
+> s\projects\expedia_scraper_group2\analysis\output/phase3_analysis.log
+  log type:  text
+ opened on:  11 Dec 2026, 12:48:39
+
+. 
+. *-----------------------------------------------------------------------------
+> -
+. * 1. Load and prepare
+. *-----------------------------------------------------------------------------
+> -
+. import delimited "$DATA/dataset_expedia.csv", clear varnames(1) encoding(UTF-8
+> )
+file ./data/final/dataset_expedia.csv not found
+r(601);
+
+end of do-file
+
+r(601);
+
+. exit, clear

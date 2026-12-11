@@ -211,6 +211,8 @@ python -m expedia_scraper.validate
    at `data/interim/fx_snapshot.json`.
 4. `python -m expedia_scraper.build_dataset` combines the hotel sample,
    parsed captures and FX snapshot to create the final CSV and Excel datasets.
+   It also copies the main CSV and Excel deliverables into `analysis/` for the
+   Stata workflow.
 5. `python -m expedia_scraper.validate` checks the resulting dataset and writes
    `data/final/validation_report.txt`.
 
@@ -221,6 +223,8 @@ The deliverable outputs are:
 | `data/final/hotels.csv` | Frozen hotel sample used to build the dataset |
 | `data/final/dataset_expedia.csv` | 14-column deliverable dataset |
 | `data/final/dataset_expedia.xlsx` | Excel version of the deliverable |
+| `analysis/dataset_expedia.csv` | Copy of the deliverable CSV used by Stata |
+| `analysis/dataset_expedia.xlsx` | Copy of the deliverable workbook |
 | `data/final/dataset_expedia_audit.csv` | Deliverable plus diagnostic columns |
 | `data/final/dataset_expedia_audit.xlsx` | Excel version of the audit dataset |
 | `data/final/validation_report.txt` | Phase II validation checks |
@@ -233,11 +237,16 @@ python -m expedia_scraper.fx --manual HUF=400 RON=5.05 BGN=1.95583
 
 ## 4. Run the analysis
 
-In Stata, set the working directory to the project root (the folder containing
-`analysis/` and `data/`), then run:
+In Stata, set the working directory to either the project root (the folder
+containing `analysis/` and `data/`) or to the `analysis/` folder, then use the
+matching command:
 
 ```stata
+* If the working directory is the project root
 do analysis/phase3_analysis.do
+
+* If the working directory is analysis/
+do phase3_analysis.do
 ```
 
 ## Validation expectations

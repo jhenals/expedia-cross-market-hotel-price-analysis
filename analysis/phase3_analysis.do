@@ -1,7 +1,7 @@
 *==============================================================================
 * Digital Markets & Price Discrimination Analysis
 * Group 2  -  Expedia.com  -  Milan, 25 Jan to 1 Feb 2027
-* Ruberto, Subol, Yihdego
+* Subol, Yihdego
 *
 * Phase III: descriptive statistics, significance testing, OLS regression.
 * Input : data/final/dataset_expedia.csv   (one row per hotel x country)
@@ -15,8 +15,24 @@ capture log close
 *------------------------------------------------------------------------------
 * 0. Paths
 *------------------------------------------------------------------------------
-* Run this do-file with the project root as Stata's working directory.
+* Support running from either the project root or its analysis/ directory.
 global PROJ "."
+capture confirm file "$PROJ/data/final/dataset_expedia.csv"
+if _rc {
+    global PROJ ".."
+    capture confirm file "$PROJ/data/final/dataset_expedia.csv"
+}
+if _rc {
+    di as error "Cannot find data/final/dataset_expedia.csv."
+    di as error "Set Stata's working directory to the project root or analysis/."
+    exit 601
+}
+capture confirm file "$PROJ/analysis/dataset_expedia.csv"
+if _rc {
+    di as error "Cannot find analysis/dataset_expedia.csv."
+    di as error "Run python -m expedia_scraper.build_dataset first."
+    exit 601
+}
 
 global DATA "$PROJ/data/final"
 global OUT  "$PROJ/output"
@@ -27,7 +43,7 @@ log using "$OUT/phase3_analysis.log", replace text
 *------------------------------------------------------------------------------
 * 1. Load and prepare
 *------------------------------------------------------------------------------
-import delimited "$DATA/dataset_expedia.csv", clear varnames(1) encoding(UTF-8)
+import delimited "$PROJ/analysis/dataset_expedia.csv", clear varnames(1) encoding(UTF-8)
 
 * Blank cells import as strings if the column is mixed. Force numeric.
 foreach v in price stars rating n_reviews distance_center distance_station ///
