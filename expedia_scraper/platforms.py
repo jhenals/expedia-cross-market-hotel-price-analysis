@@ -16,44 +16,26 @@ class Platform:
     key: str                      # --platform value
     name: str                     # goes in the dataset's `platform` column
     base_domain: str
-    group: int                    # which course group is assigned to it
     region_id: str | None = None  # Expedia-family destination id
     card_selectors: tuple[str, ...] = ()
     show_more_selectors: tuple[str, ...] = ()
-    dismiss_selectors: tuple[str, ...] = ()
     api_url_patterns: tuple[str, ...] = ()
     property_id_re: str = r"(?:[./]h|hotelId=|propertyId=)(\d{3,})"
-    verified: bool = False
-    notes: str = ""
 
     def search_url(self, city: str, check_in: str, check_out: str,
                    adults: int, rooms: int) -> str:
         """Build the results URL for the fixed itinerary."""
-        if self.key in ("expedia", "hotels"):
-            params = {
-                "destination": city,
-                "startDate": check_in,
-                "endDate": check_out,
-                "adults": str(adults),
-                "rooms": str(rooms),
-                "sort": "RECOMMENDED",
-            }
-            if self.region_id:
-                params["regionId"] = self.region_id
-            return f"{self.base_domain}/Hotel-Search?" + urllib.parse.urlencode(params)
-
-        if self.key == "booking":
-            params = {
-                "ss": city,
-                "checkin": check_in,
-                "checkout": check_out,
-                "group_adults": str(adults),
-                "no_rooms": str(rooms),
-                "group_children": "0",
-            }
-            return f"{self.base_domain}/searchresults.html?" + urllib.parse.urlencode(params)
-
-        raise ValueError(f"no URL builder for platform {self.key!r}")
+        params = {
+            "destination": city,
+            "startDate": check_in,
+            "endDate": check_out,
+            "adults": str(adults),
+            "rooms": str(rooms),
+            "sort": "RECOMMENDED",
+        }
+        if self.region_id:
+            params["regionId"] = self.region_id
+        return f"{self.base_domain}/Hotel-Search?" + urllib.parse.urlencode(params)
 
 
 # Verified against saved Expedia result pages (Dec 2026) in it_IT, fr_FR,
@@ -80,13 +62,10 @@ PLATFORMS: dict[str, Platform] = {
         key="expedia",
         name="Expedia.com",
         base_domain="https://www.expedia.com",
-        group=2,
         region_id="180012",
         card_selectors=_EXPEDIA_CARDS,
         show_more_selectors=_EXPEDIA_MORE,
         api_url_patterns=_EXPEDIA_API,
-        verified=True,
-        notes="Group 2. Automated via Patchright persistent context.",
     )
 }
 

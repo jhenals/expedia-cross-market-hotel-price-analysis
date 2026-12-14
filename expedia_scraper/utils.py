@@ -164,10 +164,7 @@ def localized_number(text: str | None) -> float | None:
         return None
     whole = re.sub(r"[.,%s]" % re.escape(_SEPS), "", m.group(1))
     frac = m.group(2)
-    try:
-        value = float(whole)
-    except ValueError:
-        return None
+    value = float(whole)
     if frac:
         value += float(frac) / (10 ** len(frac))
     return value

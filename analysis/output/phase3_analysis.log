@@ -3,16 +3,13 @@
        log:  C:\Users\subol\Desktop\uni\2nd year - 1st semester\Digital Economi
 > cs\projects\expedia_scraper_group2\analysis\output/phase3_analysis.log
   log type:  text
- opened on:  11 Dec 2026, 20:09:27
+ opened on:  14 Dec 2026, 17:52:11
 
 . 
-. 
-. *============================================================================
-> ==
-. * PART 0: DATA PREPARATION AND CHECKS
-. *============================================================================
-> ==
-. if `has_xlsx' {
+. * Import the data (Excel file if available, otherwise csv)
+. capture confirm file "dataset_expedia.xlsx"
+
+. if !_rc {
 .     import excel using "dataset_expedia.xlsx", firstrow clear
 (14 vars, 714 obs)
 . }
@@ -22,8 +19,18 @@
 . }
 
 . 
-. * Blank cells make Stata read a column as text. Force the numeric columns to
-. * be numbers (a blank cell becomes a missing value ".").
+. 
+. *============================================================================
+> ==
+. * PART 1: DATA PREPARATION
+. *============================================================================
+> ==
+. * 119 hotels x 6 countries = 714 rows.
+. * price          = total price in EUR of the cheapest room (key variable)
+. * richer_country = 1 for Italy, France, Germany; 0 for Hungary, Romania, Bulg
+> aria
+. 
+. * Convert to numeric any variable imported as text
 . foreach v in price stars rating n_reviews distance_center distance_station //
 > /
 >              breakfast free_cancel hotel_id country_id richer_country {
@@ -34,6 +41,7 @@
   6. }
 
 . 
+. * Labels
 . label define cty 1 "Italy" 2 "France" 3 "Germany" ///
 >                  4 "Hungary" 5 "Romania" 6 "Bulgaria"
 
@@ -43,7 +51,6 @@
 
 . label values richer_country rich
 
-. 
 . label var price            "Total price for 7 nights (EUR)"
 
 . label var richer_country   "Request from a Western country"
@@ -63,6 +70,7 @@
 . label var free_cancel      "Free cancellation"
 
 . 
+. * Variable overview
 . describe
 
 Contains data
@@ -91,85 +99,833 @@ extraction_time str25   %25s                  extraction_time
 Sorted by: 
      Note: Dataset has changed since last saved.
 
+. 
+. * Long format: each hotel has 6 rows, one per country
 . sort hotel_id country_id
 
-. 
-. * Look at the data: each hotel appears 6 times, once for each country
-. * ("long" format). Rows 1-6 are hotel 1, rows 7-12 are hotel 2.
-. list hotel_id country_id stars price breakfast free_cancel in 1/12, sepby(hot
-> el_id)
+. list hotel_id country_id stars price in 1/12, sepby(hotel_id)
 
-     +-------------------------------------------------------------+
-     | hotel_id   countr~d   stars     price   breakf~t   free_c~l |
-     |-------------------------------------------------------------|
-  1. |        1      Italy       4       631          0          0 |
-  2. |        1     France       4       630          0          0 |
-  3. |        1    Germany       4       630          0          0 |
-  4. |        1    Hungary       4    627.54          0          0 |
-  5. |        1    Romania       4    627.54          0          0 |
-  6. |        1   Bulgaria       4    627.54          0          0 |
-     |-------------------------------------------------------------|
-  7. |        2      Italy       4      1662          0          0 |
-  8. |        2     France       4      1662          0          0 |
-  9. |        2    Germany       4      1662          0          0 |
- 10. |        2    Hungary       4   1653.42          0          0 |
- 11. |        2    Romania       4   1653.42          0          0 |
- 12. |        2   Bulgaria       4   1653.42          0          0 |
-     +-------------------------------------------------------------+
+     +---------------------------------------+
+     | hotel_id   countr~d   stars     price |
+     |---------------------------------------|
+  1. |        1      Italy       4       631 |
+  2. |        1     France       4       630 |
+  3. |        1    Germany       4       630 |
+  4. |        1    Hungary       4    627.54 |
+  5. |        1    Romania       4    627.54 |
+  6. |        1   Bulgaria       4    627.54 |
+     |---------------------------------------|
+  7. |        2      Italy       4      1662 |
+  8. |        2     France       4      1662 |
+  9. |        2    Germany       4      1662 |
+ 10. |        2    Hungary       4   1653.42 |
+ 11. |        2    Romania       4   1653.42 |
+ 12. |        2   Bulgaria       4   1653.42 |
+     +---------------------------------------+
 
 . 
-. *----------------------------------------------------------------------------
-> --
-. * 0.1 New variables
-. *----------------------------------------------------------------------------
-> --
-. * Log of price: coefficients can be read as percentage changes.
-. gen ln_price = ln(price)
+. * Log of price: coefficients can be read as percentage changes
+. gen ln_price = log(price)
 
 . label var ln_price "ln(total price)"
 
 . 
-. * Log of the number of reviews: a few hotels have very many reviews, the log
-. * stops them from dominating. (+1 so that a hotel with 0 reviews is not lost.
-> )
-. gen ln_reviews = ln(1 + n_reviews)
-
-. label var ln_reviews "ln(1 + number of reviews)"
-
-. 
-. * Hotel category dummy: 1 if 4 stars or more (4, 4.5, 5).
-. * "if !missing(stars)": a hotel without stars gets a MISSING value, not 0.
-. * (Writing "gen x = 0" then "replace x = 1 if stars >= 4" would wrongly put
-. *  hotels with missing stars in the low category.)
-. gen byte upscale = (stars >= 4) if !missing(stars)
+. * Dummy for 4-5 star hotels (missing stars stay missing)
+. gen byte high_category = (stars >= 4) if !missing(stars) 
 
 . label define up 0 "Up to 3.5 stars" 1 "4-5 stars"
 
-. label values upscale up
+. label values high_category up
 
-. label var upscale "Hotel category: 4 stars or more"
+. label var high_category "Hotel category: 4 stars or more"
 
 . 
-. * Extraction time. The scraper writes it in UTC ("2026-12-10T19:24:41+00:00")
+. * Hotels with a price in all 6 countries (needed for the paired test)
+. bysort hotel_id: egen n_price = count(price)
+
+. gen byte balanced = (n_price == 6)
+
+. label var balanced "Hotel priced in all 6 countries"
+
+. tab balanced if country_id == 1
+
+      Hotel |
+  priced in |
+      all 6 |
+  countries |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          1 |        119      100.00      100.00
+------------+-----------------------------------
+      Total |        119      100.00
+
+. 
+. 
+. *============================================================================
+> ==
+. * PART 2: DESCRIPTIVE ANALYSIS
+. *============================================================================
+> ==
+. 
+. * Summary statistics
+. summarize price stars rating n_reviews distance_center distance_station ///
+>           breakfast free_cancel
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+       price |        714    1340.668    1268.993     386.32       8730
+       stars |        714    3.689076    .6740791          2          5
+      rating |        714         8.8    .5504047        7.2         10
+   n_reviews |        714    543.5882    413.5026          1       1472
+distance_c~r |        714    4.710193    7.543381       .169     42.516
+-------------+---------------------------------------------------------
+distance_s~n |        714    4.778571    7.439598        .22     42.343
+   breakfast |        714    .1260504    .3321389          0          1
+ free_cancel |        714    .1638655     .370413          0          1
+
+. 
+. * --- Outlier check ---
+. * The mean is above the median: a few expensive hotels pull it up
+. summarize price, detail
+
+               Total price for 7 nights (EUR)
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%       543.44         386.32
+ 5%       617.38         386.32
+10%          668         386.32       Obs                 714
+25%       801.29            388       Sum of wgt.         714
+
+50%         1055                      Mean           1340.668
+                        Largest       Std. dev.      1268.993
+75%         1300        8685.77
+90%      1876.16           8730       Variance        1610343
+95%      2939.93           8730       Skewness       4.220072
+99%         8176           8730       Kurtosis       21.76666
+
+. scalar p99 = r(p99)
+
+. scalar pmin = r(min)
+
+. scalar pmax = r(max)
+
+. 
+. * Hotels with the lowest and the highest price
+. list hotel_id hotel_name country_id stars price ///
+>      if price == pmin | price == pmax, abbreviate(12) noobs
+
+  +---------------------------------------------------------------+
+  | hotel_id             hotel_name   country_id   stars    price |
+  |---------------------------------------------------------------|
+  |        7   Hotel HMR Rho Milano      Hungary       3   386.32 |
+  |        7   Hotel HMR Rho Milano      Romania       3   386.32 |
+  |        7   Hotel HMR Rho Milano     Bulgaria       3   386.32 |
+  |       59      Park Hyatt Milano        Italy       5     8730 |
+  |       59      Park Hyatt Milano       France       5     8730 |
+  |---------------------------------------------------------------|
+  |       59      Park Hyatt Milano      Germany       5     8730 |
+  +---------------------------------------------------------------+
+
+. 
+. * Impossible values (should be 0)
+. count if price <= 0
+  0
+
+. 
+. * Prices above the 99th percentile
+. count if price > p99 & !missing(price)
+  6
+
+. 
+. * These are the 6 rows of one 5-star hotel (Park Hyatt Milano). It is expensi
+> ve
+. * from every country, so it is a real price and we keep it (see also 5.8).
+. 
+. * --- Average price by group and by country ---
+. bysort richer_country: summarize price
+
+-------------------------------------------------------------------------------
+-> richer_country = Eastern
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+       price |        357    1317.177    1258.801     386.32    8685.77
+
+-------------------------------------------------------------------------------
+-> richer_country = Western
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+       price |        357     1364.16    1280.438        388       8730
+
+
+. tabstat price, by(country_id) stat(n mean sd min p25 median p75 max) ///
+>         format(%9.2f) columns(statistics)
+
+Summary for variables: price
+Group variable: country_id (country_id)
+
+country_id |         N      Mean        SD       Min       p25       p50
+-----------+------------------------------------------------------------
+     Italy |    119.00   1363.20   1282.85    430.00    820.00   1071.00
+    France |    119.00   1364.74   1284.46    388.00    809.00   1079.00
+   Germany |    119.00   1364.54   1284.83    388.00    809.00   1081.00
+   Hungary |    119.00   1317.18   1262.35    386.32    782.81   1036.97
+   Romania |    119.00   1317.18   1262.35    386.32    782.81   1036.97
+  Bulgaria |    119.00   1317.18   1262.35    386.32    782.81   1036.97
+-----------+------------------------------------------------------------
+     Total |    714.00   1340.67   1268.99    386.32    801.29   1055.00
+------------------------------------------------------------------------
+
+country_id |       p75       Max
+-----------+--------------------
+     Italy |   1326.00   8730.00
+    France |   1326.00   8730.00
+   Germany |   1326.00   8730.00
+   Hungary |   1268.95   8685.77
+   Romania |   1268.95   8685.77
+  Bulgaria |   1268.95   8685.77
+-----------+--------------------
+     Total |   1300.00   8730.00
+--------------------------------
+
+. 
+. * Hotels by category (one country only, so each hotel is counted once)
+. tab stars if country_id == 1
+
+      Hotel |
+   category |
+    (stars) |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          2 |          7        5.88        5.88
+        2.5 |          1        0.84        6.72
+          3 |         27       22.69       29.41
+        3.5 |          4        3.36       32.77
+          4 |         72       60.50       93.28
+        4.5 |          1        0.84       94.12
+          5 |          7        5.88      100.00
+------------+-----------------------------------
+      Total |        119      100.00
+
+. tab high_category if country_id == 1
+
+Hotel category: |
+4 stars or more |      Freq.     Percent        Cum.
+----------------+-----------------------------------
+Up to 3.5 stars |         39       32.77       32.77
+      4-5 stars |         80       67.23      100.00
+----------------+-----------------------------------
+          Total |        119      100.00
+
+. 
+. * Figure 1: price distribution with kernel density (course example)
+. * The histogram splits prices into intervals (bars): a tall bar means that ma
+> ny
+. * prices fall in that interval. The KERNEL DENSITY is a "smoothed histogram":
+. * where the line is high, many prices are concentrated (area under it = 1).
+. * Result: most prices are between about 500 and 2,000 EUR, with a long tail t
+> o
+. * the right (skewed). This is one reason to use the log of price.
+. histogram price, bin(30) percent ///
+>     kdensity kdenopts(lwidth(medthick)) ///
+>     title("Price Distribution with Density Line") ///
+>     subtitle("Expedia, Milan, 7 nights, 2 adults, 6 countries pooled") ///
+>     xtitle("Total price for the stay (EUR)") ytitle("Percent of observations"
+> ) ///
+>     note("Source: own collection. One observation = one hotel seen from one c
+> ountry.") ///
+>     name(hist_line, replace)
+(bin=30, start=386.32, width=278.12267)
+
+. graph export "$OUT/fig1_price_histogram.png", replace width(1600)
+file output/fig1_price_histogram.png saved as PNG format
+
+. 
+. * Figure 3: log price distribution, Western vs Eastern countries
+. twoway ///
+>     (kdensity ln_price if richer_country == 1, color(blue%30) lcolor(blue) re
+> cast(area)) ///
+>     (kdensity ln_price if richer_country == 0, color(red%30) lcolor(red) reca
+> st(area)), ///
+>     legend(order(1 "Western EU (Blue)" 2 "Eastern EU (Red)") rows(1)) ///
+>     title("Comparing Distributions: Western vs Eastern") ///
+>     subtitle("Same hotels, same dates, same platform") ///
+>     xtitle("Log of price") ytitle("Density") name(density_we, replace)
+
+. graph export "$OUT/fig3_lnprice_density_by_group.png", replace width(1600)
+file output/fig3_lnprice_density_by_group.png saved as PNG format
+
+. 
+. * How to read it (course example): the curves show the (log) price of the SAM
+> E
+. * 119 hotels, seen from Western (blue) and Eastern (red) countries.
+. * - If the blue curve is shifted to the RIGHT, Western countries see HIGHER p
+> rices.
+. * - The width of each curve shows how different prices are across hotels.
+. * - Where the curves overlap, East and West see similar prices.
+. * Result: the two curves almost coincide. The West-East gap is small compared
+. * with the price differences between hotels, so the unpaired test cannot see 
+> it.
+. 
+. 
+. *============================================================================
+> ==
+. * PART 3: T-TESTS
+. *============================================================================
+> ==
+. 
+. * --- Test A: unpaired t-test --------------------------------
+. * H0: mean price is the same in Western and Eastern countries, no price discr
+> imination
+. * Ha: the means are different (5% significance level)
+. * Stata reports Eastern - Western, so a negative value means West is dearer.
+. ttest price, by(richer_country)
+
+Two-sample t test with equal variances
+------------------------------------------------------------------------------
+   Group |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
+---------+--------------------------------------------------------------------
+ Eastern |     357    1317.177     66.6228    1258.801    1186.153      1448.2
+ Western |     357     1364.16    67.76798    1280.438    1230.884    1497.436
+---------+--------------------------------------------------------------------
+Combined |     714    1340.668    47.49086    1268.993     1247.43    1433.907
+---------+--------------------------------------------------------------------
+    diff |           -46.98303    95.03208               -233.5597    139.5936
+------------------------------------------------------------------------------
+    diff = mean(Eastern) - mean(Western)                          t =  -0.4944
+H0: diff = 0                                     Degrees of freedom =      712
+
+    Ha: diff < 0                 Ha: diff != 0                 Ha: diff > 0
+ Pr(T < t) = 0.3106         Pr(|T| > |t|) = 0.6212          Pr(T > t) = 0.6894
+
+. 
+. scalar gap_unp = r(mu_2) - r(mu_1)
+
+. scalar se_unp  = r(se)
+
+. scalar t_unp   = -r(t)
+
+. scalar p_unp   = r(p)
+
+. 
+. * Result: gap of about 47 EUR, t = -0.49, p = 0.62. We cannot reject H0.
+. * Prices vary a lot between hotels, so the standard error is large. The test
+. * also ignores that both groups contain the same hotels.
+. 
+. * --- Test B: paired t-test ----------------------------------
+. * Each hotel is compared with ITSELF, in 3 steps (as in the course example):
+. *   STEP 1. For each hotel: average of the 3 Western prices -> price_west
+. *                           average of the 3 Eastern prices -> price_east
+. *   STEP 2. Difference for each hotel: diff = price_west - price_east
+. *   STEP 3. Test whether the average of diff (over the 119 hotels) is zero
+. * The hotel's own price level (2 stars or 5 stars) disappears when we subtrac
+> t
+. * it from itself: less noise, so a smaller standard error.
+. * H0: the average difference is zero (no price discrimination)
+. preserve
+
+. 
+. keep if balanced
+(0 observations deleted)
+
+. keep hotel_id richer_country price
+
+. 
+. * Mean price of each hotel in the Western and in the Eastern countries
+. collapse (mean) price, by(hotel_id richer_country)
+
+. 
+. * One row per hotel (price1 = West, price0 = East)
+. reshape wide price, i(hotel_id) j(richer_country)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations              238   ->   119         
+Number of variables                   3   ->   3           
+j variable (2 values)    richer_country   ->   (dropped)
+xij variables:
+                                  price   ->   price0 price1
+-----------------------------------------------------------------------------
+
+. rename price1 price_west
+
+. rename price0 price_east
+
+. label var price_west "Mean price, 3 Western countries"
+
+. label var price_east "Mean price, 3 Eastern countries"
+
+. 
+. * Difference for each hotel
+. gen diff = price_west - price_east
+
+. label var diff "Western minus Eastern, same hotel (EUR)"
+
+. list hotel_id price_west price_east diff in 1/5
+
+     +--------------------------------------------+
+     | hotel_id   price_w~t   pric~ast       diff |
+     |--------------------------------------------|
+  1. |        1   630.33333     627.54   2.793333 |
+  2. |        2        1662    1653.42       8.58 |
+  3. |        3        1311    1210.72     100.28 |
+  4. |        4         906      793.9      112.1 |
+  5. |        5         758     754.16       3.84 |
+     +--------------------------------------------+
+
+. 
+. * Test that the average difference is zero
+. ttest diff == 0
+
+One-sample t test
+------------------------------------------------------------------------------
+Variable |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
+---------+--------------------------------------------------------------------
+    diff |     119    46.98303    7.558181    82.45002    32.01577    61.95028
+------------------------------------------------------------------------------
+    mean = mean(diff)                                             t =   6.2162
+H0: mean = 0                                     Degrees of freedom =      118
+
+    Ha: mean < 0                 Ha: mean != 0                 Ha: mean > 0
+ Pr(T < t) = 1.0000         Pr(|T| > |t|) = 0.0000          Pr(T > t) = 0.0000
+
+. 
+. scalar gap_pair = r(mu_1)
+
+. scalar se_pair  = r(se)
+
+. scalar t_pair   = r(t)
+
+. scalar p_pair   = r(p)
+
+. 
+. * Equivalent test using the two columns
+. ttest price_west == price_east
+
+Paired t test
+------------------------------------------------------------------------------
+Variable |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
+---------+--------------------------------------------------------------------
+pric~est |     119     1364.16    117.6962    1283.914    1131.089     1597.23
+pric~ast |     119    1317.177    115.7196    1262.352     1088.02    1546.333
+---------+--------------------------------------------------------------------
+    diff |     119    46.98303    7.558181    82.45002    32.01577    61.95028
+------------------------------------------------------------------------------
+     mean(diff) = mean(price_west - price_east)                   t =   6.2162
+ H0: mean(diff) = 0                              Degrees of freedom =      118
+
+ Ha: mean(diff) < 0           Ha: mean(diff) != 0           Ha: mean(diff) > 0
+ Pr(T < t) = 1.0000         Pr(|T| > |t|) = 0.0000          Pr(T > t) = 0.0000
+
+. 
+. * Save the data with one row per hotel
+. save "$OUT/expedia_wide.dta", replace
+file output/expedia_wide.dta saved
+
+. 
+. restore
+
+. 
+. * Compare the two tests (gap = West - East)
+. di as txt _n "{hline 70}"
+
+----------------------------------------------------------------------
+
+. di as txt "                      gap (EUR)      s.e.         t          p"
+                      gap (EUR)      s.e.         t          p
+
+. di as txt "A. Unpaired       " %10.2f gap_unp  %10.2f se_unp  %9.2f t_unp  %1
+> 0.4f p_unp
+A. Unpaired            46.98     95.03     0.49    0.6212
+
+. di as txt "B. Paired         " %10.2f gap_pair %10.2f se_pair %9.2f t_pair %1
+> 0.4f p_pair
+B. Paired              46.98      7.56     6.22    0.0000
+
+. di as txt "{hline 70}"
+----------------------------------------------------------------------
+
+. 
+. * Result: the gap is the SAME in A and B (47 EUR). This is a mathematical
+. * identity: the mean of a difference equals the difference of the means.
+. * But the standard error of B is much smaller (7.56 instead of 95), so
+. * t = 6.22 and p < 0.05. We reject H0: the same hotel costs more from the Wes
+> t.
+. 
+. * --- Test C: hotel category up to 3.5 stars vs 4-5 stars --------------
+. * Unpaired, because the two groups contain different hotels. We use one row p
+> er
+. * hotel (its mean price), so that each hotel is counted once.
+. tabstat price, by(high_category) stat(n mean sd median) format(%9.2f)
+
+Summary for variables: price
+Group variable: high_category (Hotel category: 4 stars or more)
+
+  high_category |         N      Mean        SD       p50
+----------------+----------------------------------------
+Up to 3.5 stars |    234.00    926.82    321.96    847.83
+      4-5 stars |    480.00   1542.42   1490.69   1167.00
+----------------+----------------------------------------
+          Total |    714.00   1340.67   1268.99   1055.00
+---------------------------------------------------------
+
+. 
+. preserve
+
+. collapse (mean) price high_category, by(hotel_id)
+
+. label values high_category up
+
+. ttest price, by(high_category)
+
+Two-sample t test with equal variances
+------------------------------------------------------------------------------
+   Group |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
+---------+--------------------------------------------------------------------
+Up to 3. |      39    926.8189    51.90203     324.128    821.7488    1031.889
+4-5 star |      80     1542.42    167.4206    1497.455    1209.177    1875.662
+---------+--------------------------------------------------------------------
+Combined |     119    1340.668    116.6509    1272.511    1109.668    1571.669
+---------+--------------------------------------------------------------------
+    diff |           -615.6007    243.0021               -1096.854   -134.3478
+------------------------------------------------------------------------------
+    diff = mean(Up to 3.) - mean(4-5 star)                        t =  -2.5333
+H0: diff = 0                                     Degrees of freedom =      117
+
+    Ha: diff < 0                 Ha: diff != 0                 Ha: diff > 0
+ Pr(T < t) = 0.0063         Pr(|T| > |t|) = 0.0126          Pr(T > t) = 0.9937
+
+. restore
+
+. * Result: 4-5 star hotels cost about 616 EUR more (p = 0.01).
+. 
+. 
+. *============================================================================
+> ==
+. * PART 4: OLS REGRESSIONS
+. *============================================================================
+> ==
+. * Regression adds control variables and gives the gap in percentage.
+. 
+. * --- Regression 1: country dummy only ---
+. * Same gap and t-statistic as Test A (opposite sign).
+. regress price richer_country
+
+      Source |       SS           df       MS      Number of obs   =       714
+-------------+----------------------------------   F(1, 712)       =      0.24
+       Model |  394021.731         1  394021.731   Prob > F        =    0.6212
+    Residual |  1.1478e+09       712  1612050.83   R-squared       =    0.0003
+-------------+----------------------------------   Adj R-squared   =   -0.0011
+       Total |  1.1482e+09       713  1610342.52   Root MSE        =    1269.7
+
+------------------------------------------------------------------------------
+       price | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+richer_cou~y |   46.98303   95.03208     0.49   0.621    -139.5936    233.5597
+       _cons |   1317.177   67.19783    19.60   0.000     1185.247    1449.106
+------------------------------------------------------------------------------
+
+. 
+. * --- Regression 2: add hotel characteristics ---
+. * Correlation between the explanatory variables: richer_country is uncorrelat
+> ed
+. * with stars, rating and distance, because every country sees the same hotels
 > .
-. * We convert it to a Stata date-time and to Italian time (UTC+1 in winter).
-. capture confirm string variable extraction_time
+. corr richer_country stars rating distance_center breakfast
+(obs=714)
 
-. if !_rc {
-.     gen double ext_utc = clock(subinstr(substr(extraction_time,1,19),"T"," ",
-> 1), "YMDhms")
-.     gen double ext_rome = ext_utc + msofhours(1)
-.     format ext_utc ext_rome %tcDD_Mon_CCYY_HH:MM:SS
-.     label var ext_rome "Extraction time (Rome)"
-. }
+             | richer~y    stars   rating distan~r breakf~t
+-------------+---------------------------------------------
+richer_cou~y |   1.0000
+       stars |   0.0000   1.0000
+      rating |   0.0000   0.0817   1.0000
+distance_c~r |   0.0000  -0.0288  -0.1207   1.0000
+   breakfast |   0.0506  -0.1348   0.0844   0.1752   1.0000
 
+
+. 
+. * Outliers (course note): always check potential outliers. The course suggest
+> s
+. * winsor2 ln_price, cuts(1 99). We checked outliers in Part 2 and we re-estim
+> ate
+. * without the extreme values in 5.8: the result does not change.
+. *
+. * Model: ln(price) = b0 + b1 richer_country + b2 stars + b3 rating + b4 dista
+> nce + e
+. * Interpretation (ceteris paribus = all else equal): b1 is the "location
+. * premium", the Western premium for two hotels with the same stars, rating an
+> d
+. * distance. A coefficient of 0.10 means about +10% on the price.
+. * NOTE: coefficient x 100 is a good approximation of the % change only for SM
+> ALL
+. * coefficients (below about 0.1). For larger ones use 100*(exp(b) - 1).
+. regress ln_price richer_country stars rating distance_center
+
+      Source |       SS           df       MS      Number of obs   =       714
+-------------+----------------------------------   F(4, 709)       =    207.64
+       Model |  101.834403         4  25.4586008   Prob > F        =    0.0000
+    Residual |  86.9282679       709  .122606866   R-squared       =    0.5395
+-------------+----------------------------------   Adj R-squared   =    0.5369
+       Total |  188.762671       713  .264744279   Root MSE        =    .35015
+
+------------------------------------------------------------------------------
+    ln_price | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+richer_cou~y |   .0393897   .0262083     1.50   0.133    -.0120654    .0908448
+       stars |   .3798827   .0195224    19.46   0.000      .341554    .4182114
+      rating |   .2786398   .0240751    11.57   0.000     .2313729    .3259068
+distance_c~r |  -.0254918   .0017515   -14.55   0.000    -.0289306   -.0220531
+       _cons |   3.261786   .2202654    14.81   0.000     2.829335    3.694236
+------------------------------------------------------------------------------
+
+. estimates store m_ols
+
+. scalar b_nc  = _b[richer_country]
+
+. scalar se_nc = _se[richer_country]
+
+. 
+. * --- Regression 3: standard errors clustered by hotel ---
+. * Each hotel appears 6 times. Its 6 rows are NOT independent (same hotel, sam
+> e
+. * hidden quality), but Regression 2 treats them as 714 independent rows. In
+. * reality we have only 119 different hotels. vce(cluster hotel_id) tells Stat
+> a
+. * that the 6 rows of each hotel belong together.
+. regress ln_price richer_country stars rating distance_center, vce(cluster hot
+> el_id)
+
+Linear regression                               Number of obs     =        714
+                                                F(4, 118)         =      36.03
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.5395
+                                                Root MSE          =     .35015
+
+                             (Std. err. adjusted for 119 clusters in hotel_id)
+------------------------------------------------------------------------------
+             |               Robust
+    ln_price | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+richer_cou~y |   .0393897   .0048358     8.15   0.000     .0298135    .0489659
+       stars |   .3798827   .0655301     5.80   0.000     .2501152    .5096502
+      rating |   .2786398   .0583854     4.77   0.000     .1630209    .3942588
+distance_c~r |  -.0254918   .0034961    -7.29   0.000    -.0324151   -.0185686
+       _cons |   3.261786   .6393007     5.10   0.000     1.995796    4.527775
+------------------------------------------------------------------------------
+
+. estimates store m_clust
+
+. scalar b_cl  = _b[richer_country]
+
+. scalar se_cl = _se[richer_country]
+
+. 
+. di as txt _n "{hline 66}"
+
+------------------------------------------------------------------
+
+. di as txt "                         coefficient      s.e.         t"
+                         coefficient      s.e.         t
+
+. di as txt "No clustering        " %12.4f b_nc %10.4f se_nc %9.2f b_nc/se_nc
+No clustering              0.0394    0.0262     1.50
+
+. di as txt "Clustered by hotel   " %12.4f b_cl %10.4f se_cl %9.2f b_cl/se_cl
+Clustered by hotel         0.0394    0.0048     8.15
+
+. di as txt "{hline 66}"
+------------------------------------------------------------------
+
+. 
+. * Clustering does not change the coefficients. It makes the standard errors
+. * (and so t and p) RELIABLE. They can go up or down:
+. * - stars, rating, distance: UP (they are the same in the 6 rows of a hotel)
+. * - richer_country: DOWN, from 0.026 to 0.005 (it changes inside each hotel, 
+> so
+. *   the hotel's own price level cancels out, as in the paired test)
+. * Result: richer_country is now statistically significant (t = 8.15).
 . 
 . *----------------------------------------------------------------------------
 > --
-. * 0.2 Checks required by the project brief (Phase II)
+. * FROM HERE ON: OUR EXTRAS (beyond the course example)
 . *----------------------------------------------------------------------------
 > --
-. * (a) No duplicated rows: each hotel x country appears once.
+. 
+. * --- Size of the effect (semi-elasticity) ---
+. * Significance says that the gap is not zero. The SIZE says how big it is.
+. * Our model is log-level: ln(price) = a + b*x. Here b is a SEMI-ELASTICITY:
+. * if x increases by 1 UNIT, the price changes by about 100*b %.
+. * Exact % effect: 100*(exp(b) - 1). richer_country is a dummy (0 -> 1), so b 
+> is
+. * the % gap between a Western and an Eastern request.
+. di as txt _n "Effect of a Western request on the price:"
+
+Effect of a Western request on the price:
+
+. di as txt "  approx. (coefficient x 100)      : " %5.2f 100*b_cl " %"
+  approx. (coefficient x 100)      :  3.94 %
+
+. di as txt "  exact   (100 x (exp(coef) - 1))  : " %5.2f 100*(exp(b_cl)-1) " %
+> "
+  exact   (100 x (exp(coef) - 1))  :  4.02 %
+
+. nlcom (pct_west: 100*(exp(_b[richer_country]) - 1))
+
+    pct_west: 100*(exp(_b[richer_country]) - 1)
+
+------------------------------------------------------------------------------
+    ln_price | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    pct_west |   4.017575   .5030093     7.99   0.000     3.031695    5.003455
+------------------------------------------------------------------------------
+
+. 
+. * % change in price for one more star, rating point or km from the centre
+. nlcom (pct_star:   100*(exp(_b[stars]) - 1)) ///
+>       (pct_rating: 100*(exp(_b[rating]) - 1)) ///
+>       (pct_km:     100*(exp(_b[distance_center]) - 1))
+
+    pct_star: 100*(exp(_b[stars]) - 1)
+  pct_rating: 100*(exp(_b[rating]) - 1)
+      pct_km: 100*(exp(_b[distance_center]) - 1)
+
+------------------------------------------------------------------------------
+    ln_price | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    pct_star |   46.21131   9.581247     4.82   0.000     27.43242    64.99021
+  pct_rating |   32.13314   7.714646     4.17   0.000     17.01271    47.25356
+      pct_km |  -2.516967   .3408106    -7.39   0.000    -3.184944   -1.848991
+------------------------------------------------------------------------------
+
+. * Result: Western request +4.02% (95% CI 3.0% to 5.0%). One more star +46%,
+. * one more rating point +32%, one more km from the Duomo -2.5%.
+. 
+. * --- Log-log model (elasticities) ---
+. * Now x is also in logs: ln(price) = a + b*ln(x).
+. * Here b is an ELASTICITY: if x increases by 1%, the price changes by about b
+>  %.
+. *   b > 1     : the price reacts MORE than proportionally to x
+. *   0 < b < 1 : the price reacts LESS than proportionally to x
+. *   b < 0     : the price goes DOWN when x goes up
+. * richer_country stays a dummy (ln(0) does not exist): its coefficient is sti
+> ll
+. * a semi-elasticity (about +4%).
+. gen ln_distance = ln(distance_center)
+
+. gen ln_rating   = ln(rating)
+
+. label var ln_distance "ln(distance from the Duomo)"
+
+. label var ln_rating   "ln(review score)"
+
+. regress ln_price richer_country stars ln_rating ln_distance, vce(cluster hote
+> l_id)
+
+Linear regression                               Number of obs     =        714
+                                                F(4, 118)         =      46.29
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6867
+                                                Root MSE          =      .2888
+
+                             (Std. err. adjusted for 119 clusters in hotel_id)
+------------------------------------------------------------------------------
+             |               Robust
+    ln_price | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+richer_cou~y |   .0393897   .0048358     8.15   0.000     .0298135    .0489659
+       stars |   .3256847   .0517329     6.30   0.000     .2232395    .4281299
+   ln_rating |   1.654491   .4228766     3.91   0.000     .8170799    2.491901
+ ln_distance |   -.266868   .0260961   -10.23   0.000    -.3185453   -.2151907
+       _cons |    2.43403   1.000514     2.43   0.016      .452741    4.415319
+------------------------------------------------------------------------------
+
+. estimates store m_loglog
+
+. 
+. * Exact effect of a larger change in x: % change in price = 100*((1 + change)
+> ^b - 1)
+. scalar e_rat  = _b[ln_rating]
+
+. scalar e_dist = _b[ln_distance]
+
+. di as txt _n "{hline 66}"
+
+------------------------------------------------------------------
+
+. di as txt "ELASTICITIES (log-log model)          rating    distance"
+ELASTICITIES (log-log model)          rating    distance
+
+. di as txt "Elasticity (b)                    " %9.3f scalar(e_rat) %12.3f sca
+> lar(e_dist)
+Elasticity (b)                        1.654      -0.267
+
+. di as txt "x +1%   -> % change in price      " %9.2f 100*(1.01^scalar(e_rat)-
+> 1) %12.2f 100*(1.01^scalar(e_dist)-1)
+x +1%   -> % change in price           1.66       -0.27
+
+. di as txt "x +10%  -> % change in price      " %9.2f 100*(1.10^scalar(e_rat)-
+> 1) %12.2f 100*(1.10^scalar(e_dist)-1)
+x +10%  -> % change in price          17.08       -2.51
+
+. di as txt "Distance doubles (e.g. 1 -> 2 km) -> % change in price: " %6.2f 10
+> 0*(2^scalar(e_dist)-1)
+Distance doubles (e.g. 1 -> 2 km) -> % change in price: -16.89
+
+. di as txt "{hline 66}"
+------------------------------------------------------------------
+
+. * Result (final run):
+. * - Rating: elasticity 1.65. A 10% higher rating (e.g. 8.0 -> 8.8) means a pr
+> ice
+. *   about 17% higher. The price reacts MORE than proportionally to the rating
+> .
+. * - Distance: elasticity -0.27. 10% farther from the Duomo means about 2.5% l
+> ower;
+. *   twice as far (1 -> 2 km, or 10 -> 20 km) means about 17% lower. So distan
+> ce
+. *   matters a lot near the centre and little far away.
+. * - This model fits better than Regression 3 (R-squared 0.69 vs 0.54).
+. * - The Western premium does not change: +4%.
+. 
+. * --- Regression 4: add breakfast (extra) ---
+. * Checks that the gap is not due to breakfast being included more often in
+. * Western offers.
+. regress ln_price richer_country stars rating distance_center breakfast, ///
+>         vce(cluster hotel_id)
+
+Linear regression                               Number of obs     =        714
+                                                F(5, 118)         =      28.32
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.5404
+                                                Root MSE          =     .35003
+
+                             (Std. err. adjusted for 119 clusters in hotel_id)
+------------------------------------------------------------------------------
+             |               Robust
+    ln_price | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+richer_cou~y |   .0377231   .0053572     7.04   0.000     .0271144    .0483318
+       stars |   .3832808     .06653     5.76   0.000     .2515334    .5150283
+      rating |   .2751057   .0577853     4.76   0.000      .160675    .3895364
+distance_c~r |  -.0258966   .0036986    -7.00   0.000    -.0332209   -.0185724
+   breakfast |   .0495811   .0901355     0.55   0.583    -.1289118    .2280739
+       _cons |   3.276841   .6298254     5.20   0.000     2.029615    4.524066
+------------------------------------------------------------------------------
+
+. estimates store m_bkf
+
+. * Result: the Western premium is almost unchanged (0.038) and significant.
+. * Breakfast is not significant (p = 0.58).
+. 
+. 
+. *============================================================================
+> ==
+. * PART 5: EXTRA ANALYSIS AND ROBUSTNESS
+. *============================================================================
+> ==
+. 
+. * --- 5.1 Data quality checks ---
+. * (a) No duplicates: each hotel x country appears once
 . duplicates report hotel_id country_id
 
 Duplicates in terms of hotel_id country_id
@@ -181,23 +937,8 @@ Duplicates in terms of hotel_id country_id
 --------------------------------------
 
 . 
-. * (b) Every hotel has exactly 6 rows.
-. bysort hotel_id: gen n_rows = _N
-
-. tab n_rows
-
-     n_rows |      Freq.     Percent        Cum.
-------------+-----------------------------------
-          6 |        714      100.00      100.00
-------------+-----------------------------------
-      Total |        714      100.00
-
-. 
-. * (c) stars, rating, reviews and distances are the SAME in the 6 rows of a
-. *     hotel (they describe the hotel, not the request). sd = 0 means constant
-> .
-. *     Stata stores decimals like 8.6 with tiny rounding errors, so a constant
-. *     variable can show an sd of 0.0000001: we only flag sd > 0.0001.
+. * (b) Hotel characteristics are the same in all 6 rows of a hotel
+. *     (0.0001 allows for rounding in stored decimals)
 . foreach v in stars rating n_reviews distance_center distance_station {
   2.     quietly egen sd_`v' = sd(`v'), by(hotel_id)
   3.     quietly count if sd_`v' > 0.0001 & !missing(sd_`v')
@@ -211,7 +952,7 @@ Rows where distance_center differs within a hotel: 0
 Rows where distance_station differs within a hotel: 0
 
 . 
-. * (d) richer_country is coded correctly (1 = IT, FR, DE; 0 = HU, RO, BG).
+. * (c) Coding of richer_country
 . tab country_id richer_country
 
            |    Request from a
@@ -228,41 +969,20 @@ country_id |   Eastern    Western |     Total
      Total |       357        357 |       714 
 
 . 
-. * (e) Hotels with a missing price in one of the 6 countries are marked:
-. *     they cannot be used in the paired test.
-. bysort hotel_id: egen n_price = count(price)
+. * (d) Extraction time by country, converted from UTC to Italian time.
+. *     All searches were made within about 70 minutes, to limit dynamic pricin
+> g.
+. capture confirm string variable extraction_time
 
-. gen byte balanced = (n_price == 6)
-
-. label var balanced "Hotel priced in all 6 countries"
-
-. 
-. quietly count if country_id == 1
-
-. local n_hotels = r(N)
-
-. quietly count if balanced & country_id == 1
-
-. local n_bal = r(N)
-
-. di as txt _n "{hline 60}"
-
-------------------------------------------------------------
-
-. di as txt "Rows                       : " %6.0f _N
-Rows                       :    714
-
-. di as txt "Distinct hotels            : " %6.0f `n_hotels'
-Distinct hotels            :    119
-
-. di as txt "Hotels priced in all 6     : " %6.0f `n_bal'
-Hotels priced in all 6     :    119
-
-. di as txt "{hline 60}"
-------------------------------------------------------------
+. if !_rc {
+.     gen double ext_utc = clock(subinstr(substr(extraction_time,1,19),"T"," ",
+> 1), "YMDhms")
+.     gen double ext_rome = ext_utc + msofhours(1)
+.     format ext_utc ext_rome %tcDD_Mon_CCYY_HH:MM:SS
+.     label var ext_rome "Extraction time (Rome)"
+. }
 
 . 
-. * (f) Timing rule: all 6 extractions in the same half-day.
 . capture confirm variable ext_rome
 
 . if !_rc {
@@ -286,10 +1006,8 @@ Hotels priced in all 6     :    119
 . }
 
 . 
-. * (g) How often does a hotel get EXACTLY the same price in two countries?
-. *     Equal prices are normal (same price list). But two countries with the
-. *     same price for EVERY hotel, to the cent, may mean the same page was
-. *     captured twice: check the raw files before trusting that country.
+. * (e) Share of hotels with exactly the same price in two countries.
+. *     Hungary, Romania and Bulgaria always show identical prices.
 . preserve
 
 .     keep hotel_id country_id price
@@ -338,11 +1056,7 @@ Share of hotels with an identical price in the two countries
 . restore
 
 . 
-. * (h) Offer conditions by country. Breakfast and free cancellation describe
-. *     the OFFER, so they can differ across countries. A share that is very
-. *     different in one single country is more likely a scraping problem
-. *     (e.g. a word read differently on one language version of the site)
-. *     than a real difference: check it before using these as controls.
+. * (f) Offer conditions by country and by group
 . tabstat breakfast free_cancel, by(country_id) stat(mean n) format(%9.3f)
 
 Summary statistics: Mean, N
@@ -372,211 +1086,49 @@ country_id |  breakf~t  free_c~l
            |   714.000   714.000
 --------------------------------
 
-. 
-. 
-. *============================================================================
-> ==
-. * PART 1: DESCRIPTIVE ANALYSIS & PLOTS
-. *============================================================================
-> ==
-. summarize price stars rating n_reviews distance_center distance_station, deta
-> il
+. tabstat breakfast free_cancel, by(richer_country) stat(mean n) format(%9.3f)
 
-               Total price for 7 nights (EUR)
--------------------------------------------------------------
-      Percentiles      Smallest
- 1%       543.44         386.32
- 5%       617.38         386.32
-10%          668         386.32       Obs                 714
-25%       801.29            388       Sum of wgt.         714
-
-50%         1055                      Mean           1340.668
-                        Largest       Std. dev.      1268.993
-75%         1300        8685.77
-90%      1876.16           8730       Variance        1610343
-95%      2939.93           8730       Skewness       4.220072
-99%         8176           8730       Kurtosis       21.76666
-
-                   Hotel category (stars)
--------------------------------------------------------------
-      Percentiles      Smallest
- 1%            2              2
- 5%            2              2
-10%            3              2       Obs                 714
-25%            3              2       Sum of wgt.         714
-
-50%            4                      Mean           3.689076
-                        Largest       Std. dev.      .6740791
-75%            4              5
-90%            4              5       Variance       .4543826
-95%            5              5       Skewness      -.7095369
-99%            5              5       Kurtosis         3.5447
-
-                 Average review score (1-10)
--------------------------------------------------------------
-      Percentiles      Smallest
- 1%          7.2            7.2
- 5%            8            7.2
-10%          8.2            7.2       Obs                 714
-25%          8.4            7.2       Sum of wgt.         714
-
-50%          8.8                      Mean                8.8
-                        Largest       Std. dev.      .5504047
-75%          9.2             10
-90%          9.6             10       Variance       .3029453
-95%          9.8             10       Skewness      -.0557556
-99%           10             10       Kurtosis        3.34963
-
-                      Number of reviews
--------------------------------------------------------------
-      Percentiles      Smallest
- 1%            1              1
- 5%            9              1
-10%           32              1       Obs                 714
-25%          131              1       Sum of wgt.         714
-
-50%          490                      Mean           543.5882
-                        Largest       Std. dev.      413.5026
-75%         1002           1472
-90%         1014           1472       Variance       170984.4
-95%         1045           1472       Skewness        .160772
-99%         1416           1472       Kurtosis       1.563693
-
-                Distance from the Duomo (km)
--------------------------------------------------------------
-      Percentiles      Smallest
- 1%         .198           .169
- 5%         .438           .169
-10%         .717           .169       Obs                 714
-25%        1.258           .169       Sum of wgt.         714
-
-50%        2.308                      Mean           4.710193
-                        Largest       Std. dev.      7.543381
-75%        3.664         42.516
-90%       10.831         42.516       Variance       56.90259
-95%        22.49         42.516       Skewness       3.302656
-99%       38.889         42.516       Kurtosis       14.18292
-
-             Distance from Milano Centrale (km)
--------------------------------------------------------------
-      Percentiles      Smallest
- 1%         .237            .22
- 5%         .378            .22
-10%         .556            .22       Obs                 714
-25%        1.065            .22       Sum of wgt.         714
-
-50%        2.581                      Mean           4.778571
-                        Largest       Std. dev.      7.439598
-75%        4.349         42.343
-90%       11.393         42.343       Variance       55.34763
-95%       23.953         42.343       Skewness       3.335017
-99%       39.058         42.343       Kurtosis       14.47626
-
-. 
-. * By country, then by the West/East split
-. tabstat price, by(country_id) stat(n mean sd min p25 median p75 max) ///
->         format(%9.2f) columns(statistics)
-
-Summary for variables: price
-Group variable: country_id (country_id)
-
-country_id |         N      Mean        SD       Min       p25       p50
------------+------------------------------------------------------------
-     Italy |    119.00   1363.20   1282.85    430.00    820.00   1071.00
-    France |    119.00   1364.74   1284.46    388.00    809.00   1079.00
-   Germany |    119.00   1364.54   1284.83    388.00    809.00   1081.00
-   Hungary |    119.00   1317.18   1262.35    386.32    782.81   1036.97
-   Romania |    119.00   1317.18   1262.35    386.32    782.81   1036.97
-  Bulgaria |    119.00   1317.18   1262.35    386.32    782.81   1036.97
------------+------------------------------------------------------------
-     Total |    714.00   1340.67   1268.99    386.32    801.29   1055.00
-------------------------------------------------------------------------
-
-country_id |       p75       Max
------------+--------------------
-     Italy |   1326.00   8730.00
-    France |   1326.00   8730.00
-   Germany |   1326.00   8730.00
-   Hungary |   1268.95   8685.77
-   Romania |   1268.95   8685.77
-  Bulgaria |   1268.95   8685.77
------------+--------------------
-     Total |   1300.00   8730.00
---------------------------------
-
-. tabstat price ln_price, by(richer_country) stat(n mean sd median) format(%9.3
-> f)
-
-Summary statistics: N, Mean, SD, p50
+Summary statistics: Mean, N
 Group variable: richer_country (Request from a Western country)
 
-richer_country |     price  ln_price
+richer_country |  breakf~t  free_c~l
 ---------------+--------------------
-       Eastern |   357.000   357.000
-               |  1317.177     6.995
-               |  1258.801     0.517
-               |  1036.970     6.944
+       Eastern |     0.109     0.168
+               |   357.000   357.000
 ---------------+--------------------
-       Western |   357.000   357.000
-               |  1364.160     7.035
-               |  1280.438     0.512
-               |  1079.000     6.984
+       Western |     0.143     0.160
+               |   357.000   357.000
 ---------------+--------------------
-         Total |   714.000   714.000
-               |  1340.668     7.015
-               |  1268.993     0.515
-               |  1055.000     6.961
+         Total |     0.126     0.164
+               |   714.000   714.000
 ------------------------------------
 
 . 
-. * Distribution by stars. We look only at the rows of one country (Italy),
-. * so that every hotel is counted ONCE.
-. tab stars if country_id == 1
+. * (g) Currency of the website: EUR for the Western countries, USD for the
+. *     Eastern ones (converted to EUR in price). The currency split is identic
+> al
+. *     to the West/East split, which is the main limitation (see Part 6).
+. gen str3 currency = cond(inlist(country_id, 1, 2, 3), "EUR", "USD")
 
-      Hotel |
-   category |
-    (stars) |      Freq.     Percent        Cum.
-------------+-----------------------------------
-          2 |          7        5.88        5.88
-        2.5 |          1        0.84        6.72
-          3 |         27       22.69       29.41
-        3.5 |          4        3.36       32.77
-          4 |         72       60.50       93.28
-        4.5 |          1        0.84       94.12
-          5 |          7        5.88      100.00
-------------+-----------------------------------
-      Total |        119      100.00
+. label var currency "Storefront currency"
 
-. tab upscale if country_id == 1
+. tab country_id currency
 
-Hotel category: |
-4 stars or more |      Freq.     Percent        Cum.
-----------------+-----------------------------------
-Up to 3.5 stars |         39       32.77       32.77
-      4-5 stars |         80       67.23      100.00
-----------------+-----------------------------------
-          Total |        119      100.00
+           |  Storefront currency
+country_id |       EUR        USD |     Total
+-----------+----------------------+----------
+     Italy |       119          0 |       119 
+    France |       119          0 |       119 
+   Germany |       119          0 |       119 
+   Hungary |         0        119 |       119 
+   Romania |         0        119 |       119 
+  Bulgaria |         0        119 |       119 
+-----------+----------------------+----------
+     Total |       357        357 |       714 
 
 . 
-. * GRAPH 1: Histogram with a continuous line (kernel density)
-. * The kernel density is a "smoothed histogram": where the line is high,
-. * many prices are concentrated. Prices are right-skewed (a few very
-. * expensive hotels), which is why the regression uses the log of the price.
-. histogram price, bin(30) percent ///
->     kdensity kdenopts(lwidth(medthick)) ///
->     title("Distribution of total prices, Expedia") ///
->     subtitle("Milan, 7 nights, 2 adults, 6 request countries pooled") ///
->     xtitle("Total price for the stay (EUR)") ytitle("Percent of observations"
-> ) ///
->     note("Source: own collection. One observation = one hotel seen from one c
-> ountry.")
-(bin=30, start=386.32, width=278.12267)
-
-. graph export "$OUT/fig1_price_histogram.png", replace width(1600)
-file output/fig1_price_histogram.png saved as PNG format
-
-. 
-. * GRAPH 2: the log transform makes the distribution much more symmetric.
+. * --- 5.2 Extra figures ---
+. * Figure 2: log prices are more symmetric than prices
 . histogram ln_price, bin(30) percent kdensity kdenopts(lwidth(medthick)) ///
 >     title("Distribution of log prices") xtitle("ln(total price)")
 (bin=30, start=5.956666, width=.1039285)
@@ -585,29 +1137,7 @@ file output/fig1_price_histogram.png saved as PNG format
 file output/fig2_lnprice_histogram.png saved as PNG format
 
 . 
-. * GRAPH 3: OVERLAPPING DISTRIBUTIONS (Western vs Eastern)
-. * The curves show the SAME hotels, seen from the West (blue) and from
-. * the East (red). A blue curve shifted to the RIGHT = higher Western prices.
-. * With a gap of a few percent, the two curves will almost coincide: the
-. * distribution is dominated by the differences BETWEEN hotels, which is
-. * exactly why the unpaired test below cannot see the gap.
-. twoway ///
->     (kdensity ln_price if richer_country == 1, color(blue%30) lcolor(blue) re
-> cast(area)) ///
->     (kdensity ln_price if richer_country == 0, color(red%30) lcolor(red) reca
-> st(area)), ///
->     legend(order(1 "Western (IT, FR, DE)" 2 "Eastern (HU, RO, BG)") rows(1)) 
-> ///
->     title("Comparing distributions: Western vs Eastern") ///
->     subtitle("Same hotels, same dates, same platform") ///
->     xtitle("Log of price") ytitle("Density")
-
-. graph export "$OUT/fig3_lnprice_density_by_group.png", replace width(1600)
-file output/fig3_lnprice_density_by_group.png saved as PNG format
-
-. 
-. * GRAPH 4: mean log price by country, relative to Italy. Shows whether the
-. * West-East gap comes from all countries or from only one of them.
+. * Figure 4: average price by country, % difference from Italy
 . preserve
 
 .     collapse (mean) ln_price, by(country_id)
@@ -627,109 +1157,18 @@ file output/fig4_price_by_country.png saved as PNG format
 . restore
 
 . 
-. * GRAPH 5: box plot by country: an outlier or a bad conversion is obvious.
-. graph box price, over(country_id, label(angle(45))) ///
->     title("Total price by country of request") ytitle("EUR")
-
-. graph export "$OUT/fig5_price_box_by_country.png", replace width(1600)
-file output/fig5_price_box_by_country.png saved as PNG format
-
-. 
-. 
-. *============================================================================
-> ==
-. * PART 2: SIGNIFICANCE TESTING (T-TEST)
-. *============================================================================
-> ==
-. 
-. *----------------------------------------------------------------------------
-> --
-. * TEST A: UNPAIRED t-test (all Western prices against all Eastern prices)
-. *----------------------------------------------------------------------------
-> --
-. * All Western prices go in one box, all Eastern prices in another,
-. * and we compare the two averages. Each box contains ALL kinds of hotels,
-. * from 1 star to 5 stars, so prices vary a lot inside each box and the
-. * standard error is large: the test is "noisy".
-. * H0: Mean Price (Western) = Mean Price (Eastern)
-. 
-. ttest price, by(richer_country)
-
-Two-sample t test with equal variances
-------------------------------------------------------------------------------
-   Group |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
----------+--------------------------------------------------------------------
- Eastern |     357    1317.177     66.6228    1258.801    1186.153      1448.2
- Western |     357     1364.16    67.76798    1280.438    1230.884    1497.436
----------+--------------------------------------------------------------------
-Combined |     714    1340.668    47.49086    1268.993     1247.43    1433.907
----------+--------------------------------------------------------------------
-    diff |           -46.98303    95.03208               -233.5597    139.5936
-------------------------------------------------------------------------------
-    diff = mean(Eastern) - mean(Western)                          t =  -0.4944
-H0: diff = 0                                     Degrees of freedom =      712
-
-    Ha: diff < 0                 Ha: diff != 0                 Ha: diff > 0
- Pr(T < t) = 0.3106         Pr(|T| > |t|) = 0.6212          Pr(T > t) = 0.6894
-
-. 
-. * ttest orders the groups 0 (Eastern) then 1 (Western): mu_2 - mu_1 = West - 
-> East
-. scalar gap_unp = r(mu_2) - r(mu_1)
-
-. scalar se_unp  = r(se)
-
-. scalar t_unp   = r(t)
-
-. scalar p_unp   = r(p)
-
-. 
-. * The same test on the balanced hotels only (the sample of the paired test).
-. * If every hotel is balanced, this is identical to the test above.
-. ttest price if balanced, by(richer_country)
-
-Two-sample t test with equal variances
-------------------------------------------------------------------------------
-   Group |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
----------+--------------------------------------------------------------------
- Eastern |     357    1317.177     66.6228    1258.801    1186.153      1448.2
- Western |     357     1364.16    67.76798    1280.438    1230.884    1497.436
----------+--------------------------------------------------------------------
-Combined |     714    1340.668    47.49086    1268.993     1247.43    1433.907
----------+--------------------------------------------------------------------
-    diff |           -46.98303    95.03208               -233.5597    139.5936
-------------------------------------------------------------------------------
-    diff = mean(Eastern) - mean(Western)                          t =  -0.4944
-H0: diff = 0                                     Degrees of freedom =      712
-
-    Ha: diff < 0                 Ha: diff != 0                 Ha: diff > 0
- Pr(T < t) = 0.3106         Pr(|T| > |t|) = 0.6212          Pr(T > t) = 0.6894
-
-. 
-. *----------------------------------------------------------------------------
-> --
-. * TEST B: PAIRED t-test (each hotel is compared with itself)
-. *----------------------------------------------------------------------------
-> --
-. * For EACH hotel:
-. *   STEP 1. average of the 3 Western prices -> price_west
-. *           average of the 3 Eastern prices -> price_east
-. *   STEP 2. diff = price_west - price_east
-. *   STEP 3. test whether the AVERAGE of the diffs (over hotels) is zero
-. * The hotel's own price level disappears when we subtract it from itself:
-. * less noise, smaller standard error.
-. * Only hotels priced in ALL 6 countries are used (balanced == 1).
-. 
+. * --- 5.3 More on the paired test ---
+. * One row per hotel, as in Test B, with price and log price
 . preserve
 
-.     keep if balanced
+. keep if balanced
 (0 observations deleted)
 
-.     keep hotel_id richer_country price ln_price
+. keep hotel_id richer_country price ln_price
 
-.     collapse (mean) price ln_price, by(hotel_id richer_country)
+. collapse (mean) price ln_price, by(hotel_id richer_country)
 
-.     reshape wide price ln_price, i(hotel_id) j(richer_country)
+. reshape wide price ln_price, i(hotel_id) j(richer_country)
 (j = 0 1)
 
 Data                               Long   ->   Wide
@@ -742,37 +1181,19 @@ xij variables:
                                ln_price   ->   ln_price0 ln_price1
 -----------------------------------------------------------------------------
 
-.     rename price1    price_west
+. rename price1    price_west
 
-.     rename price0    price_east
+. rename price0    price_east
 
-.     rename ln_price1 ln_west
+. rename ln_price1 ln_west
 
-.     rename ln_price0 ln_east
+. rename ln_price0 ln_east
 
-.     label var price_west "Mean price, 3 Western countries"
+. gen diff = price_west - price_east
 
-.     label var price_east "Mean price, 3 Eastern countries"
+. label var diff "Western minus Eastern, same hotel (EUR)"
 
-. 
-.     gen diff = price_west - price_east
-
-.     label var diff "Western minus Eastern, same hotel (EUR)"
-
-.     list hotel_id price_west price_east diff in 1/5
-
-     +--------------------------------------------+
-     | hotel_id   price_w~t   pric~ast       diff |
-     |--------------------------------------------|
-  1. |        1   630.33333     627.54   2.793333 |
-  2. |        2        1662    1653.42       8.58 |
-  3. |        3        1311    1210.72     100.28 |
-  4. |        4         906      793.9      112.1 |
-  5. |        5         758     754.16       3.84 |
-     +--------------------------------------------+
-
-. 
-.     summarize diff, detail
+. summarize diff, detail
 
            Western minus Eastern, same hotel (EUR)
 -------------------------------------------------------------
@@ -790,74 +1211,66 @@ xij variables:
 99%       288.79         702.88       Kurtosis       35.43636
 
 . 
-.     * Step B3: H0: average of diff = 0
-.     ttest diff == 0
+. * Percentage gap for each hotel. The median (0.6%) is far below the mean (4.2
+> %):
+. * the average is driven by a minority of hotels with large gaps.
+. gen gap_pct = 100 * (price_west / price_east - 1)
 
-One-sample t test
-------------------------------------------------------------------------------
-Variable |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
----------+--------------------------------------------------------------------
-    diff |     119    46.98303    7.558181    82.45002    32.01577    61.95028
-------------------------------------------------------------------------------
-    mean = mean(diff)                                             t =   6.2162
-H0: mean = 0                                     Degrees of freedom =      118
+. label var gap_pct "Western minus Eastern, same hotel (%)"
 
-    Ha: mean < 0                 Ha: mean != 0                 Ha: mean > 0
- Pr(T < t) = 1.0000         Pr(|T| > |t|) = 0.0000          Pr(T > t) = 0.0000
+. summarize gap_pct, detail
 
-.     scalar gap_pair = r(mu_1)
+            Western minus Eastern, same hotel (%)
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -4.581485      -6.094556
+ 5%    -1.973958      -4.581485
+10%     .4495427      -3.821899       Obs                 119
+25%     .5113787      -3.441489       Sum of wgt.         119
 
-.     scalar se_pair  = r(se)
+50%     .5815019                      Mean           4.181072
+                        Largest       Std. dev.      5.653181
+75%     7.675136       14.78906
+90%      13.2299       15.06736       Variance       31.95846
+95%     14.24178       19.88415       Skewness       1.314748
+99%     19.88415       29.31253       Kurtosis       5.298152
 
-.     scalar t_pair   = r(t)
+. count if abs(gap_pct) < 1
+  55
 
-.     scalar p_pair   = r(p)
+. di as txt "Hotels with a gap below 1% (could be exchange rate/rounding): " r(
+> N)
+Hotels with a gap below 1% (could be exchange rate/rounding): 55
 
-. 
-.     * Same test in LOGS: the gap as a (approximate) percentage of the price.
-.     * Expensive hotels no longer weigh more than cheap ones.
-.     gen diff_ln = ln_west - ln_east
+. count if gap_pct > 5
+  42
 
-.     label var diff_ln "ln(West) - ln(East), same hotel"
-
-.     ttest diff_ln == 0
-
-One-sample t test
-------------------------------------------------------------------------------
-Variable |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
----------+--------------------------------------------------------------------
- diff_ln |     119    .0393897    .0048222    .0526043    .0298404     .048939
-------------------------------------------------------------------------------
-    mean = mean(diff_ln)                                          t =   8.1684
-H0: mean = 0                                     Degrees of freedom =      118
-
-    Ha: mean < 0                 Ha: mean != 0                 Ha: mean > 0
- Pr(T < t) = 1.0000         Pr(|T| > |t|) = 0.0000          Pr(T > t) = 0.0000
+. di as txt "Hotels more than 5% dearer from the West: " r(N)
+Hotels more than 5% dearer from the West: 42
 
 . 
-.     * How many hotels are dearer from the West? The mean can be driven by a
-.     * few hotels with large gaps; these counts and the Wilcoxon signed-rank
-.     * test (which does not assume a normal distribution) check that.
-.     count if diff > 0
+. * Number of hotels dearer from each side, and Wilcoxon signed-rank test
+. * (does not assume a normal distribution)
+. count if diff > 0
   109
 
-.     local npos = r(N)
+. local npos = r(N)
 
-.     count if diff < 0
+. count if diff < 0
   10
 
-.     local nneg = r(N)
+. local nneg = r(N)
 
-.     count if diff == 0
+. count if diff == 0
   0
 
-.     local nzero = r(N)
+. local nzero = r(N)
 
-.     di as txt "Hotels dearer from West: `npos'  dearer from East: `nneg'  equ
-> al: `nzero'"
+. di as txt "Hotels dearer from West: `npos'  dearer from East: `nneg'  equal: 
+> `nzero'"
 Hotels dearer from West: 109  dearer from East: 10  equal: 0
 
-.     signrank price_west = price_east
+. signrank price_west = price_east
 
 Wilcoxon signed-rank test
 
@@ -881,306 +1294,26 @@ Prob > |z| = 0.0000
 Exact prob = 0.0000
 
 . 
-.     histogram diff, bin(30) percent ///
->         xline(0, lpattern(dash) lcolor(gs8)) ///
->         title("Within-hotel price difference, Western minus Eastern") ///
->         xtitle("EUR") ///
->         note("Mass to the right of zero = the same hotel costs more from a We
-> stern country.")
+. * Figure 6: distribution of the price difference within hotels
+. histogram diff, bin(30) percent ///
+>     xline(0, lpattern(dash) lcolor(gs8)) ///
+>     title("Within-hotel price difference, Western minus Eastern") ///
+>     xtitle("EUR") ///
+>     note("Mass to the right of zero = the same hotel costs more from a Wester
+> n country.")
 (bin=30, start=-52.439999, width=25.177333)
 
-.     graph export "$OUT/fig6_paired_difference.png", replace width(1600)
+. graph export "$OUT/fig6_paired_difference.png", replace width(1600)
 file output/fig6_paired_difference.png saved as PNG format
 
-. 
-.     * The transformed (wide) data, one row per hotel
-.     save "$OUT/expedia_wide.dta", replace
-file output/expedia_wide.dta saved
-
 . restore
 
 . 
-. *----------------------------------------------------------------------------
-> --
-. * Compare A and B
-. *----------------------------------------------------------------------------
-> --
-. di as txt _n "{hline 70}"
+. * --- 5.4 More controls: number of reviews and distance from the station ---
+. gen ln_reviews = ln(1 + n_reviews)
 
-----------------------------------------------------------------------
+. label var ln_reviews "ln(1 + number of reviews)"
 
-. di as txt "                      gap (EUR)      s.e.         t          p"
-                      gap (EUR)      s.e.         t          p
-
-. di as txt "A. Unpaired       " %10.2f gap_unp  %10.2f se_unp  %9.2f t_unp  %1
-> 0.4f p_unp
-A. Unpaired            46.98     95.03    -0.49    0.6212
-
-. di as txt "B. Paired         " %10.2f gap_pair %10.2f se_pair %9.2f t_pair %1
-> 0.4f p_pair
-B. Paired              46.98      7.56     6.22    0.0000
-
-. di as txt "{hline 70}"
-----------------------------------------------------------------------
-
-. * The gap is the SAME (with a balanced sample it is a mathematical identity:
-. * the mean of the differences equals the difference of the means).
-. * The standard error of B is much smaller, so the t-statistic is much larger.
-. * The unpaired test puts all the variation BETWEEN hotels into the noise:
-. * a 5-star hotel at 3,000 EUR and a 2-star at 500 EUR differ by far more than
-. * any country effect. The paired test compares each hotel with itself, so
-. * quality, location and size cancel out and only the country effect is left.
-. * This is also why the paired design supports a price discrimination
-. * reading: it holds the product fixed.
-. 
-. *----------------------------------------------------------------------------
-> --
-. * TEST C: hotel categories (up to 3.5 stars vs 4-5 stars)
-. *----------------------------------------------------------------------------
-> --
-. * Which test? UNPAIRED. A 3-star and a 5-star hotel are DIFFERENT hotels:
-. * there is no natural pair, so there is no within-hotel difference to take.
-. * (Test B was possible only because the same hotel is seen from 6 countries.)
-. *
-. * Careful: with the long data each hotel enters 6 times, so a t-test on all
-. * rows pretends we have 6 times more independent hotels than we have. We run 
-> it
-. * once on all rows (as in the course file), then on ONE row per hotel
-. * (its average price over the 6 countries), which is the correct version.
-. 
-. tabstat price, by(upscale) stat(n mean sd median) format(%9.2f)
-
-Summary for variables: price
-Group variable: upscale (Hotel category: 4 stars or more)
-
-        upscale |         N      Mean        SD       p50
-----------------+----------------------------------------
-Up to 3.5 stars |    234.00    926.82    321.96    847.83
-      4-5 stars |    480.00   1542.42   1490.69   1167.00
-----------------+----------------------------------------
-          Total |    714.00   1340.67   1268.99   1055.00
----------------------------------------------------------
-
-. ttest price, by(upscale)
-
-Two-sample t test with equal variances
-------------------------------------------------------------------------------
-   Group |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
----------+--------------------------------------------------------------------
-Up to 3. |     234    926.8189    21.04741    321.9635    885.3514    968.2865
-4-5 star |     480     1542.42    68.04016    1490.685    1408.726    1676.114
----------+--------------------------------------------------------------------
-Combined |     714    1340.668    47.49086    1268.993     1247.43    1433.907
----------+--------------------------------------------------------------------
-    diff |           -615.6007    98.58403               -809.1509   -422.0506
-------------------------------------------------------------------------------
-    diff = mean(Up to 3.) - mean(4-5 star)                        t =  -6.2444
-H0: diff = 0                                     Degrees of freedom =      712
-
-    Ha: diff < 0                 Ha: diff != 0                 Ha: diff > 0
- Pr(T < t) = 0.0000         Pr(|T| > |t|) = 0.0000          Pr(T > t) = 1.0000
-
-. 
-. preserve
-
-.     collapse (mean) price upscale, by(hotel_id)
-
-.     di as txt _n "Category test with one observation per hotel:"
-
-Category test with one observation per hotel:
-
-.     ttest price, by(upscale)
-
-Two-sample t test with equal variances
-------------------------------------------------------------------------------
-   Group |     Obs        Mean    Std. err.   Std. dev.   [95% conf. interval]
----------+--------------------------------------------------------------------
-       0 |      39    926.8189    51.90203     324.128    821.7488    1031.889
-       1 |      80     1542.42    167.4206    1497.455    1209.177    1875.662
----------+--------------------------------------------------------------------
-Combined |     119    1340.668    116.6509    1272.511    1109.668    1571.669
----------+--------------------------------------------------------------------
-    diff |           -615.6007    243.0021               -1096.854   -134.3478
-------------------------------------------------------------------------------
-    diff = mean(0) - mean(1)                                      t =  -2.5333
-H0: diff = 0                                     Degrees of freedom =      117
-
-    Ha: diff < 0                 Ha: diff != 0                 Ha: diff > 0
- Pr(T < t) = 0.0063         Pr(|T| > |t|) = 0.0126          Pr(T > t) = 0.9937
-
-. restore
-
-. 
-. 
-. *============================================================================
-> ==
-. * PART 3: ECONOMETRIC REGRESSION (OLS)
-. *============================================================================
-> ==
-. 
-. *----------------------------------------------------------------------------
-> --
-. * REGRESSION 1: only the country dummy
-. *----------------------------------------------------------------------------
-> --
-. * Same gap and same t-statistic as TEST A: the coefficient of richer_country
-. * is the difference between the two averages.
-. regress price richer_country
-
-      Source |       SS           df       MS      Number of obs   =       714
--------------+----------------------------------   F(1, 712)       =      0.24
-       Model |  394021.731         1  394021.731   Prob > F        =    0.6212
-    Residual |  1.1478e+09       712  1612050.83   R-squared       =    0.0003
--------------+----------------------------------   Adj R-squared   =   -0.0011
-       Total |  1.1482e+09       713  1610342.52   Root MSE        =    1269.7
-
-------------------------------------------------------------------------------
-       price | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
--------------+----------------------------------------------------------------
-richer_cou~y |   46.98303   95.03208     0.49   0.621    -139.5936    233.5597
-       _cons |   1317.177   67.19783    19.60   0.000     1185.247    1449.106
-------------------------------------------------------------------------------
-
-. 
-. *----------------------------------------------------------------------------
-> --
-. * REGRESSION 2: the model of the brief, WITHOUT clustering
-. *----------------------------------------------------------------------------
-> --
-. * Correlation between the explanatory variables. richer_country is
-. * uncorrelated with everything by construction (same hotels in every
-. * country). distance_center and distance_station are very strongly
-. * correlated, so we put only one of them in the main model.
-. corr richer_country stars rating ln_reviews distance_center distance_station
-(obs=714)
-
-             | richer~y    stars   rating ln_rev~s distan~r distan~n
--------------+------------------------------------------------------
-richer_cou~y |   1.0000
-       stars |   0.0000   1.0000
-      rating |   0.0000   0.0817   1.0000
-  ln_reviews |   0.0000   0.4384  -0.1449   1.0000
-distance_c~r |   0.0000  -0.0288  -0.1207  -0.2117   1.0000
-distance_s~n |  -0.0000  -0.0282  -0.0804  -0.2185   0.9741   1.0000
-
-
-. 
-. * Model: ln(Price) = b0 + b1 RichCountry + b2 Stars + b3 Rating + b4 Distance
->  + e
-. * b1 is the "location premium": a coefficient of 0.03 means about +3% for
-. * the same stars, rating and distance (ceteris paribus).
-. regress ln_price richer_country stars rating distance_center
-
-      Source |       SS           df       MS      Number of obs   =       714
--------------+----------------------------------   F(4, 709)       =    207.64
-       Model |  101.834403         4  25.4586008   Prob > F        =    0.0000
-    Residual |  86.9282679       709  .122606866   R-squared       =    0.5395
--------------+----------------------------------   Adj R-squared   =    0.5369
-       Total |  188.762671       713  .264744279   Root MSE        =    .35015
-
-------------------------------------------------------------------------------
-    ln_price | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
--------------+----------------------------------------------------------------
-richer_cou~y |   .0393897   .0262083     1.50   0.133    -.0120654    .0908448
-       stars |   .3798827   .0195224    19.46   0.000      .341554    .4182114
-      rating |   .2786398   .0240751    11.57   0.000     .2313729    .3259068
-distance_c~r |  -.0254918   .0017515   -14.55   0.000    -.0289306   -.0220531
-       _cons |   3.261786   .2202654    14.81   0.000     2.829335    3.694236
-------------------------------------------------------------------------------
-
-. estimates store m_ols
-
-. scalar b_nc  = _b[richer_country]
-
-. scalar se_nc = _se[richer_country]
-
-. 
-. *----------------------------------------------------------------------------
-> --
-. * REGRESSION 3: same model, standard errors CLUSTERED by hotel
-. *----------------------------------------------------------------------------
-> --
-. * Each hotel appears 6 times: its 6 rows are NOT independent (same hotel,
-. * same hidden quality), but Regression 2 treats them as independent
-. * observations. vce(cluster hotel_id) tells Stata that the 6 rows of each
-. * hotel belong together.
-. regress ln_price richer_country stars rating distance_center, vce(cluster hot
-> el_id)
-
-Linear regression                               Number of obs     =        714
-                                                F(4, 118)         =      36.03
-                                                Prob > F          =     0.0000
-                                                R-squared         =     0.5395
-                                                Root MSE          =     .35015
-
-                             (Std. err. adjusted for 119 clusters in hotel_id)
-------------------------------------------------------------------------------
-             |               Robust
-    ln_price | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
--------------+----------------------------------------------------------------
-richer_cou~y |   .0393897   .0048358     8.15   0.000     .0298135    .0489659
-       stars |   .3798827   .0655301     5.80   0.000     .2501152    .5096502
-      rating |   .2786398   .0583854     4.77   0.000     .1630209    .3942588
-distance_c~r |  -.0254918   .0034961    -7.29   0.000    -.0324151   -.0185686
-       _cons |   3.261786   .6393007     5.10   0.000     1.995796    4.527775
-------------------------------------------------------------------------------
-
-. estimates store m_clust
-
-. scalar b_cl  = _b[richer_country]
-
-. scalar se_cl = _se[richer_country]
-
-. 
-. di as txt _n "{hline 66}"
-
-------------------------------------------------------------------
-
-. di as txt "                         coefficient      s.e.         t"
-                         coefficient      s.e.         t
-
-. di as txt "No clustering        " %12.4f b_nc %10.4f se_nc %9.2f b_nc/se_nc
-No clustering              0.0394    0.0262     1.50
-
-. di as txt "Clustered by hotel   " %12.4f b_cl %10.4f se_cl %9.2f b_cl/se_cl
-Clustered by hotel         0.0394    0.0048     8.15
-
-. di as txt "{hline 66}"
-------------------------------------------------------------------
-
-. di as txt "clustered s.e. / plain s.e. = " %5.2f se_cl/se_nc
-clustered s.e. / plain s.e. =  0.18
-
-. * Clustering does NOT change the coefficients, only the standard errors.
-. * For stars, rating and distance (CONSTANT within a hotel) the clustered
-. * s.e. go UP: the 6 rows carry the information of 1 hotel, not 6.
-. * For richer_country the clustered s.e. goes DOWN: richer_country VARIES
-. * within each hotel (3 Western + 3 Eastern rows), and the hotel's hidden
-. * quality is common to its 6 rows, so it cancels out of the comparison.
-. * Recognising this is the regression version of moving from Test A to
-. * Test B. Either way, the clustered s.e. is the one to report.
-. 
-. * Effect in %. Rule of the course: below about 0.1, coefficient x 100 is a
-. * good approximation; otherwise use 100 x (exp(b) - 1). nlcom gives the
-. * exact % with its own standard error and confidence interval.
-. nlcom (pct_west: 100*(exp(_b[richer_country]) - 1))
-
-    pct_west: 100*(exp(_b[richer_country]) - 1)
-
-------------------------------------------------------------------------------
-    ln_price | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
--------------+----------------------------------------------------------------
-    pct_west |   4.017575   .5030093     7.99   0.000     3.031695    5.003455
-------------------------------------------------------------------------------
-
-. 
-. *----------------------------------------------------------------------------
-> --
-. * REGRESSION 4: more controls
-. *----------------------------------------------------------------------------
-> --
-. * Reputation is also the NUMBER of reviews, and a hotel near the station
-. * may be priced differently from one near the Duomo.
 . regress ln_price richer_country stars rating ln_reviews distance_center ///
 >         distance_station, vce(cluster hotel_id)
 
@@ -1207,23 +1340,9 @@ distance_s~n |   .0803097   .0174796     4.59   0.000     .0456954    .1149239
 . estimates store m_ext
 
 . 
-. 
-. *============================================================================
-> ==
-. * PART 4: ROBUSTNESS
-. *============================================================================
-> ==
-. 
-. *----------------------------------------------------------------------------
-> --
-. * 4.1 Hotel fixed effects (the regression version of the paired test)
-. *----------------------------------------------------------------------------
-> --
-. * A dummy for EVERY hotel absorbs everything that is constant within the
-. * hotel (stars, rating, location, but also what we do not observe: room
-. * size, brand, view...). richer_country is then estimated ONLY by comparing
-. * each hotel with itself. stars, rating, distance cannot be included: they
-. * never change within a hotel.
+. * --- 5.5 Hotel fixed effects ---
+. * Controls for everything constant within a hotel, observed or not. Stars,
+. * rating and distance drop out because they do not vary within a hotel.
 . xtset hotel_id country_id
 
 Panel variable: hotel_id (strongly balanced)
@@ -1259,13 +1378,8 @@ richer_cou~y |   .0393897   .0048256     8.16   0.000     .0298337    .0489457
 . estimates store m_fe
 
 . 
-. *----------------------------------------------------------------------------
-> --
-. * 4.2 Country by country
-. *----------------------------------------------------------------------------
-> --
-. * Is the gap a West-East pattern, or is it driven by ONE country?
-. * Italy is the base category: each coefficient is the % gap vs Italy.
+. * --- 5.6 Country by country ---
+. * Each coefficient is the gap relative to Italy (base category)
 . xtreg ln_price ib1.country_id, fe vce(cluster hotel_id)
 
 Fixed-effects (within) regression               Number of obs     =        714
@@ -1301,22 +1415,7 @@ corr(u_i, Xb) = 0.0000                          Prob > F          =          .
 . estimates store m_cty
 
 . 
-. * Average West minus average East (Italy's coefficient is 0). Must equal
-. * the richer_country coefficient in 4.1.
-. lincom (2.country_id + 3.country_id)/3 - (4.country_id + 5.country_id + 6.cou
-> ntry_id)/3
-
- ( 1)  .3333333*2.country_id + .3333333*3.country_id - .3333333*4.country_id -
-       .3333333*5.country_id - .3333333*6.country_id = 0
-
-------------------------------------------------------------------------------
-    ln_price | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
--------------+----------------------------------------------------------------
-         (1) |   .0393897   .0048392     8.14   0.000     .0298067    .0489727
-------------------------------------------------------------------------------
-
-. 
-. * Same price inside each group?   H0: IT = FR = DE    and    H0: HU = RO = BG
+. * H0: Italy = France = Germany (not rejected, p = 0.86)
 . test 2.country_id 3.country_id
 
  ( 1)  2.country_id = 0
@@ -1325,23 +1424,8 @@ corr(u_i, Xb) = 0.0000                          Prob > F          =          .
        F(  2,   118) =    0.15
             Prob > F =    0.8649
 
-. * (If HU, RO and BG have identical prices, as in our data, the three
-. *  coefficients are the same number and Stata reports F(0) with a missing
-. *  p-value: there is nothing to test, the three countries see one price.)
-. test 4.country_id = 5.country_id = 6.country_id
-
- ( 1)  4.country_id - 5.country_id = 0
- ( 2)  4.country_id - 6.country_id = 0
-       Constraint 1 dropped
-       Constraint 2 dropped
-
-       F(  0,   118) =       .
-            Prob > F =         .
-
 . 
-. * Without Italy: is there still a West-East gap if we drop the home market?
-. * (Italy is the country of the hotels: a "domestic" price is a different
-. * story from discrimination against Eastern Europeans.)
+. * Without Italy, the home market of the hotels: the gap is unchanged
 . xtreg ln_price richer_country if country_id != 1, fe vce(cluster hotel_id)
 
 Fixed-effects (within) regression               Number of obs     =        595
@@ -1371,16 +1455,11 @@ richer_cou~y |   .0392977   .0047467     8.28   0.000     .0298979    .0486974
 . estimates store m_noIT
 
 . 
-. *----------------------------------------------------------------------------
-> --
-. * 4.3 Offer conditions (breakfast, free cancellation)
-. *----------------------------------------------------------------------------
-> --
-. * If Western requests were shown better offers (e.g. a refundable rate),
-. * part of the gap would be a different product, not discrimination.
-. * WARNING: check 0.2(h) first. If breakfast = 1 almost only in ONE country,
-. * the breakfast dummy is just a dummy for that country and its coefficient
-. * means nothing. In that case keep only free_cancel (first model).
+. * --- 5.7 Offer conditions ---
+. * Checks that the gap is not due to a better offer (free cancellation) shown 
+> to
+. * Western countries, now with hotel fixed effects. Breakfast: see Regression 
+> 4.
 . xtreg ln_price richer_country free_cancel, fe vce(cluster hotel_id)
 
 Fixed-effects (within) regression               Number of obs     =        714
@@ -1410,46 +1489,9 @@ richer_cou~y |   .0398644   .0047772     8.34   0.000     .0304042    .0493246
 
 . estimates store m_cond
 
-. xtreg ln_price richer_country free_cancel breakfast, fe vce(cluster hotel_id)
-
-Fixed-effects (within) regression               Number of obs     =        714
-Group variable: hotel_id                        Number of groups  =        119
-
-R-squared:                                      Obs per group:
-     Within  = 0.3307                                         min =          6
-     Between = 0.0016                                         avg =        6.0
-     Overall = 0.0031                                         max =          6
-
-                                                F(3, 118)         =      25.07
-corr(u_i, Xb) = -0.0003                         Prob > F          =     0.0000
-
-                             (Std. err. adjusted for 119 clusters in hotel_id)
-------------------------------------------------------------------------------
-             |               Robust
-    ln_price | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
--------------+----------------------------------------------------------------
-richer_cou~y |    .040065   .0048166     8.32   0.000     .0305268    .0496032
- free_cancel |   .0572954     .01832     3.13   0.002     .0210169     .093574
-   breakfast |  -.0057663    .009404    -0.61   0.541    -.0243888    .0128562
-       _cons |   6.986161   .0040795  1712.51   0.000     6.978083     6.99424
--------------+----------------------------------------------------------------
-     sigma_u |  .51473118
-     sigma_e |  .03168742
-         rho |  .99622454   (fraction of variance due to u_i)
-------------------------------------------------------------------------------
-
-. estimates store m_cond2
-
 . 
-. *----------------------------------------------------------------------------
-> --
-. * 4.4 Outliers
-. *----------------------------------------------------------------------------
-> --
-. * (a) Winsorizing, as suggested in the course file (winsor2 ln_price,
-. *     cuts(1 99)). Done by hand here, so no package is needed: values below
-. *     the 1st percentile are set to the 1st percentile, values above the
-. *     99th to the 99th.
+. * --- 5.8 Outliers ---
+. * (a) Winsorize log price at the 1st and 99th percentiles
 . quietly _pctile ln_price, p(1 99)
 
 . local p1  = r(r1)
@@ -1491,64 +1533,11 @@ distance_c~r |  -.0249891   .0033139    -7.54   0.000    -.0315515   -.0184267
 . estimates store m_wins
 
 . 
-. * (b) Winsorizing row by row can cut the Eastern price of a luxury hotel but
-. *     not its Western price (or the opposite), which creates an artificial
-. *     gap. A cleaner check: drop WHOLE hotels whose average price is in the
-. *     top or bottom 1%, then re-run the fixed-effects model.
-. egen hotel_mean = mean(price), by(hotel_id)
-
-. quietly _pctile hotel_mean if country_id == 1, p(1 99)
-
-. gen byte trim_sample = inrange(hotel_mean, r(r1), r(r2))
-
-. tab trim_sample if country_id == 1
-
-trim_sample |      Freq.     Percent        Cum.
-------------+-----------------------------------
-          0 |          2        1.68        1.68
-          1 |        117       98.32      100.00
-------------+-----------------------------------
-      Total |        119      100.00
-
-. xtreg ln_price richer_country if trim_sample, fe vce(cluster hotel_id)
-
-Fixed-effects (within) regression               Number of obs     =        702
-Group variable: hotel_id                        Number of groups  =        117
-
-R-squared:                                      Obs per group:
-     Within  = 0.3146                                         min =          6
-                                                              avg =        6.0
-     Overall = 0.0018                                         max =          6
-
-                                                F(1, 116)         =      65.62
-corr(u_i, Xb) = 0.0000                          Prob > F          =     0.0000
-
-                             (Std. err. adjusted for 117 clusters in hotel_id)
-------------------------------------------------------------------------------
-             |               Robust
-    ln_price | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
--------------+----------------------------------------------------------------
-richer_cou~y |   .0396897   .0048996     8.10   0.000     .0299855    .0493939
-       _cons |   6.986308   .0024498  2851.80   0.000     6.981456     6.99116
--------------+----------------------------------------------------------------
-     sigma_u |  .47336379
-     sigma_e |  .03211626
-         rho |  .99541789   (fraction of variance due to u_i)
-------------------------------------------------------------------------------
-
-. estimates store m_trim
-
-. 
-. *----------------------------------------------------------------------------
-> --
-. * 4.5 Is the gap different for upscale hotels?
-. *----------------------------------------------------------------------------
-> --
-. * The interaction richer_country x upscale measures how much LARGER (or
-. * smaller) the West-East gap is for 4-5 star hotels. upscale alone drops
-. * out (constant within hotel).
-. xtreg ln_price i.richer_country##i.upscale, fe vce(cluster hotel_id)
-note: 1.upscale omitted because of collinearity.
+. * --- 5.9 Is the gap different for 4-5 star hotels? ---
+. * Result: the interaction is not significant (p = 0.15), so no clear differen
+> ce.
+. xtreg ln_price i.richer_country##i.high_category, fe vce(cluster hotel_id)
+note: 1.high_category omitted because of collinearity.
 
 Fixed-effects (within) regression               Number of obs     =        714
 Group variable: hotel_id                        Number of groups  =        119
@@ -1569,11 +1558,11 @@ corr(u_i, Xb) = 0.0491                          Prob > F          =     0.0000
 richer_cou~y |
     Western  |   .0303767   .0068744     4.42   0.000     .0167634    .0439899
              |
-     upscale |
+high_categ~y |
   4-5 stars  |          0  (omitted)
              |
 richer_cou~y#|
-     upscale |
+high_categ~y |
     Western #|
   4-5 stars  |   .0134069   .0093209     1.44   0.153    -.0050511    .0318648
              |
@@ -1587,12 +1576,45 @@ richer_cou~y#|
 . estimates store m_cat
 
 . 
-. *----------------------------------------------------------------------------
-> --
-. * 4.6 Summary table
-. *----------------------------------------------------------------------------
-> --
-. estimates table m_ols m_clust m_ext m_fe m_noIT m_cond m_wins m_trim, ///
+. * --- 5.10 Only hotels within 10 km of the Duomo ---
+. count if country_id == 1 & distance_center > 10 & !missing(distance_center)
+  13
+
+. di as txt "Hotels more than 10 km from the Duomo: " r(N)
+Hotels more than 10 km from the Duomo: 13
+
+. xtreg ln_price richer_country if distance_center <= 10, fe vce(cluster hotel_
+> id)
+
+Fixed-effects (within) regression               Number of obs     =        636
+Group variable: hotel_id                        Number of groups  =        106
+
+R-squared:                                      Obs per group:
+     Within  = 0.3156                                         min =          6
+     Between = 0.0000                                         avg =        6.0
+     Overall = 0.0014                                         max =          6
+
+                                                F(1, 105)         =      57.51
+corr(u_i, Xb) = -0.0000                         Prob > F          =     0.0000
+
+                             (Std. err. adjusted for 106 clusters in hotel_id)
+------------------------------------------------------------------------------
+             |               Robust
+    ln_price | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+richer_cou~y |   .0383035   .0050507     7.58   0.000      .028289    .0483181
+       _cons |   7.057107   .0025253  2794.53   0.000     7.052099    7.062114
+-------------+----------------------------------------------------------------
+     sigma_u |  .50633765
+     sigma_e |  .03092079
+         rho |  .99628461   (fraction of variance due to u_i)
+------------------------------------------------------------------------------
+
+. estimates store m_near
+
+. 
+. * --- 5.11 Summary table of the regressions ---
+. estimates table m_ols m_clust m_ext m_fe m_noIT m_cond m_wins m_near, ///
 >     keep(richer_country stars rating ln_reviews distance_center ///
 >          distance_station free_cancel) ///
 >     b(%9.4f) se(%9.4f) stats(N r2) varwidth(18)
@@ -1622,10 +1644,10 @@ richer_cou~y#|
 
 
 --------------------------------------------------------------------
-          Variable |  m_noIT      m_cond      m_wins      m_trim    
+          Variable |  m_noIT      m_cond      m_wins      m_near    
 -------------------+------------------------------------------------
-    richer_country |    0.0393      0.0399      0.0391      0.0397  
-                   |    0.0047      0.0048      0.0049      0.0049  
+    richer_country |    0.0393      0.0399      0.0391      0.0383  
+                   |    0.0047      0.0048      0.0049      0.0051  
              stars |                            0.3744              
                    |                            0.0647              
             rating |                            0.2786              
@@ -1639,58 +1661,46 @@ richer_cou~y#|
        free_cancel |                0.0565                          
                    |                0.0188                          
 -------------------+------------------------------------------------
-                 N |       595         714         714         702  
-                r2 |    0.3569      0.3304      0.5400      0.3146  
+                 N |       595         714         714         636  
+                r2 |    0.3569      0.3304      0.5400      0.3156  
 --------------------------------------------------------------------
                                                         Legend: b/se
 
 . 
-. * Word table if esttab is installed (ssc install estout)
-. capture which esttab
-
-. if _rc == 0 {
-.     esttab m_ols m_clust m_ext m_fe m_noIT m_cond m_trim ///
->         using "$OUT/table_regressions.rtf", replace se ///
->         star(* 0.10 ** 0.05 *** 0.01) b(%9.4f) se(%9.4f) ///
->         keep(richer_country stars rating ln_reviews distance_center ///
->              distance_station free_cancel) ///
->         mtitles("OLS" "Clustered" "More controls" "Hotel FE" ///
->                 "FE, no Italy" "FE + free canc." "FE, trimmed") ///
->         title("Determinants of ln(total price), Expedia, Milan") ///
->         addnotes("Standard errors clustered by hotel in all columns but the f
-> irst.")
-. }
-
 . 
 . 
 . *============================================================================
 > ==
-. * PART 5: NOTES FOR THE DISCUSSION
+. * PART 6: CONCLUSIONS AND LIMITATIONS
 . *============================================================================
 > ==
-. * Could something other than price discrimination explain the gap?
-. *  - Storefront and currency. In our run, Hungarian, Romanian and Bulgarian
-. *    requests were all redirected to expedia.com and priced in USD (converted
-. *    to EUR at the daily rate), while IT, FR and DE got their national sites
-. *    in EUR. The gap is between storefronts, and an exchange-rate margin can
-. *    explain a gap below about 1% (about half the hotels), not the larger one
+. * Western countries see prices about 4% higher for the same hotels. The resul
+> t
+. * holds with controls, hotel fixed effects, without Italy and without outlier
 > s.
-. *  - Home market. If the gap comes mainly from Italy (Graph 4, 4.2), it may
-. *    reflect a domestic rate or Italian taxes shown differently, not
-. *    discrimination against Eastern Europe.
-. *  - Offer mix. Breakfast and free cancellation are controlled in 4.3; room
-. *    type, bed type and other rate conditions are not observed.
-. *  - Dynamic pricing. All 6 extractions were made within about 70 minutes on 
-> one afternoon (0.2 f),
-. *    but prices can still move within an hour.
-. *  - Point of sale. Expedia may redirect to a local storefront: the
-. *    comparison is then across storefronts, not only across IP addresses.
-. *  - One city, one platform, one date: limited external validity.
+. *
+. * Limitations:
+. * - Website and currency: Western searches used national Expedia sites in EUR
+> ,
+. *   Eastern searches used expedia.com in USD. We cannot separate the effect o
+> f
+. *   location from the effect of website and currency, so the gap is not proof
+. *   of price discrimination by location.
+. * - Exchange rate: a conversion margin could explain gaps below about 1% (abo
+> ut
+. *   half of the hotels), but not the larger ones.
+. * - Eastern prices: the three Eastern countries show identical prices, so the
+> y
+. *   are not three independent observations.
+. * - Offers: room type and other rate conditions are not observed.
+. * - Timing: prices may change even within the 70 minutes of data collection.
+. * - Sample: hotels with missing stars, rating or reviews are excluded, and we
+. *   study one city, one platform and one week.
 . 
 . log close
       name:  <unnamed>
        log:  C:\Users\subol\Desktop\uni\2nd year - 1st semester\Digital Economi
 > cs\projects\expedia_scraper_group2\analysis\output/phase3_analysis.log
   log type:  text
- closed on:  11 Dec 2026, 20:09:32
+ closed on:  14 Dec 2026, 17:52:18
 -------------------------------------------------------------------------------

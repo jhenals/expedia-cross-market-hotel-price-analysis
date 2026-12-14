@@ -27,22 +27,12 @@ for _p in (RAW, INTERIM, FINAL, LOGS):
 # ---------------------------------------------------------------------------
 # Search parameters - identical for every group and every run (see brief)
 # ---------------------------------------------------------------------------
-PLATFORM = "Expedia.com"
 CITY = "Milan, Lombardy, Italy"
 CHECK_IN = "2027-01-25"   # Monday
 CHECK_OUT = "2027-02-01"  # Monday, 7 nights
 NIGHTS = 7
 ADULTS = 2
 ROOMS = 1
-
-MILAN_REGION_ID = "180012"
-
-BASE_DOMAIN = "https://www.expedia.com"
-ACCEPT_LANGUAGE = "en-GB,en;q=0.9"
-LOCALE = "en-GB"
-TIMEZONE = "Europe/Rome"
-
-FORCE_CURRENCY: str | None = None
 
 # ---------------------------------------------------------------------------
 # Countries (VPN exit nodes). country_id values are mandated by the brief.
@@ -69,9 +59,6 @@ COUNTRIES: dict[str, Country] = {
     "BG": Country("BG", "Bulgaria", 6, 0, "https://www.expedia.com", "bg-BG", "Europe/Sofia",     "bg-BG,bg;q=0.9,en;q=0.8"),
 }
 
-WESTERN = ("IT", "FR", "DE")
-EASTERN = ("HU", "RO", "BG")
-
 # ---------------------------------------------------------------------------
 # Reference points for the distance variables (WGS84)
 # ---------------------------------------------------------------------------
@@ -96,7 +83,7 @@ MAX_RETRIES = 3
 CARD_WAIT_MS = 45_000
 
 # ---------------------------------------------------------------------------
-# Block detection & network capture patterns
+# Block detection
 # ---------------------------------------------------------------------------
 BLOCK_SIGNALS = (
     "pardon our interruption",
@@ -110,5 +97,3 @@ BLOCK_SIGNALS = (
     "request blocked",
     "suspicious activity",
 )
-
-CAPTURE_URL_PATTERNS = ("/graphql", "/api/", "/searchresults")

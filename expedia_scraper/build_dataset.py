@@ -15,14 +15,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 from pathlib import Path
 
 import pandas as pd
 
 from . import config, fx, platforms
-from .build_hotel_list import expedia_class_flag, load_hotels
+from .build_hotel_list import _load_latest_parsed, expedia_class_flag, load_hotels
 from .utils import get_logger
 
 log = get_logger("build_dataset")
@@ -47,18 +46,6 @@ def _copy_to_analysis(source: Path) -> Path:
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source, destination)
     return destination
-
-
-def load_parsed(platform_name: str | None = None) -> dict[str, dict]:
-    by_country: dict[str, tuple[str, dict]] = {}
-    for f in sorted(config.INTERIM.glob("parsed_*.json")):
-        payload = json.loads(f.read_text(encoding="utf-8"))
-        if platform_name and payload["metadata"].get("platform") != platform_name:
-            continue
-        cc = payload["metadata"]["country_code"]
-        if cc not in by_country or f.name > by_country[cc][0]:
-            by_country[cc] = (f.name, payload)
-    return {cc: p for cc, (_, p) in by_country.items()}
 
 
 def _run_phase2_checks(data: pd.DataFrame) -> None:
@@ -125,7 +112,7 @@ def build(strict: bool, platform_key: str | None = None) -> pd.DataFrame:
     plat = platforms.get(platform_key)
     hotels = load_hotels()
     snap = fx.load()
-    parsed = load_parsed(plat.name)
+    parsed = _load_latest_parsed(plat.name)
 
     missing_countries = [c for c in config.COUNTRIES if c not in parsed]
     if missing_countries:
@@ -153,7 +140,7 @@ def build(strict: bool, platform_key: str | None = None) -> pd.DataFrame:
                             "storefront_locale", "amenity_breakfast_available",
                             "breakfast", "free_cancel", "extraction_time", "final_url")
                 if c in obs.columns]
-        df = hotels.merge(obs[keep] if keep else obs, on="property_id", how="left")
+        df = hotels.merge(obs[keep], on="property_id", how="left")
 
         df["country_code"] = cc
         df["country_id"] = country.country_id
@@ -173,14 +160,7 @@ def build(strict: bool, platform_key: str | None = None) -> pd.DataFrame:
 
         # Record whether an offer-bearing property card was present before
         # encoding missing country observations as the required binary zero.
-        if "breakfast" in df.columns or "free_cancel" in df.columns:
-            seen = pd.Series(False, index=df.index)
-            for col in ("breakfast", "free_cancel"):
-                if col in df.columns:
-                    seen |= df[col].notna()
-            df["offers_observed"] = seen.astype(int)
-        else:
-            df["offers_observed"] = 0
+        df["offers_observed"] = df[["breakfast", "free_cancel"]].notna().any(axis=1).astype(int)
 
         for col in ("breakfast", "free_cancel"):
             df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0).astype("Int64")

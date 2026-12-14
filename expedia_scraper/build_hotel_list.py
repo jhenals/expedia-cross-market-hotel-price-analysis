@@ -45,15 +45,14 @@ STATIC_COLS = [
 
 
 def _load_latest_parsed(platform_name: str) -> dict[str, dict]:
-    by_cc: dict[str, tuple[str, dict]] = {}
+    """Latest parsed capture per country (file names sort by timestamp)."""
+    by_cc: dict[str, dict] = {}
     for f in sorted(config.INTERIM.glob("parsed_*.json")):
         payload = json.loads(f.read_text(encoding="utf-8"))
         if payload["metadata"].get("platform") != platform_name:
             continue
-        cc = payload["metadata"]["country_code"]
-        if cc not in by_cc or f.name > by_cc[cc][0]:
-            by_cc[cc] = (f.name, payload)
-    return {cc: p for cc, (_, p) in by_cc.items()}
+        by_cc[payload["metadata"]["country_code"]] = payload
+    return by_cc
 
 
 def _complete_price_property_ids(parsed_by_cc: dict[str, dict]) -> set[str]:
@@ -108,6 +107,7 @@ def _recompute_distances(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _geocode_missing(df: pd.DataFrame) -> pd.DataFrame:
+    """Fill missing coordinates and their distances; the other rows are left as is."""
     cache: dict[str, list[float] | None] = {}
     if GEOCODE_CACHE.exists():
         try:
@@ -119,9 +119,6 @@ def _geocode_missing(df: pd.DataFrame) -> pd.DataFrame:
     for idx, row in df.iterrows():
         lat, lon = row.get("latitude"), row.get("longitude")
         if pd.notna(lat) and pd.notna(lon):
-            dc, ds = distance_to_landmarks(float(lat), float(lon))
-            df.at[idx, "distance_center"] = dc
-            df.at[idx, "distance_station"] = ds
             continue
 
         name = str(row["hotel_name"]).strip()
@@ -205,8 +202,8 @@ def build_from_all(target: int, require_price: bool, geocode: bool, force: bool,
     # coordinates only come from the result map, so consolidating ACROSS runs is
     # what makes these columns complete for every hotel.
     raw_df["_is_dom"] = raw_df["source"].astype(str).str.contains("dom").astype(int)
-    _static = [c for c in ("stars", "rating", "n_reviews", "latitude", "longitude") if c in raw_df.columns]
-    raw_df["_rich"] = raw_df[_static].notna().sum(axis=1)
+    static_cols = ["stars", "rating", "n_reviews", "latitude", "longitude"]
+    raw_df["_rich"] = raw_df[static_cols].notna().sum(axis=1)
     raw_df = raw_df.sort_values(by=["_rich", "_order"], ascending=[False, True])
 
     def first_valid(s: pd.Series):
@@ -237,8 +234,7 @@ def build_from_all(target: int, require_price: bool, geocode: bool, force: bool,
 
     grouped = grouped.merge(cc_counts, on="property_id", how="left")
     grouped = _recompute_distances(grouped)
-    opt_cols = ["latitude", "longitude", "rating", "stars", "n_reviews"]
-    grouped["_completeness"] = grouped[opt_cols].notna().sum(axis=1)
+    grouped["_completeness"] = grouped[static_cols].notna().sum(axis=1)
 
     # Prioritize hotels present in all 6 countries, verified on DOM, richest metadata
     grouped = grouped.sort_values(
@@ -254,7 +250,7 @@ def build_from_all(target: int, require_price: bool, geocode: bool, force: bool,
 
     before_complete_filter = len(grouped)
     grouped = grouped[
-        grouped["property_id"].astype(str).isin(complete_price_ids)
+        grouped["property_id"].isin(complete_price_ids)
     ].reset_index(drop=True)
     log.info(
         "%d of %d eligible properties have prices in all six countries",
@@ -274,10 +270,10 @@ def build_from_all(target: int, require_price: bool, geocode: bool, force: bool,
     out.to_csv(HOTELS_CSV, index=False)
     log.info("froze %d hotels -> %s (stars %d, rating %d, reviews %d, distances %d)",
              len(out), HOTELS_CSV,
-             int(out["stars"].notna().sum()) if "stars" in out else 0,
-             int(out["rating"].notna().sum()) if "rating" in out else 0,
-             int(out["n_reviews"].notna().sum()) if "n_reviews" in out else 0,
-             int(out["distance_center"].notna().sum()) if "distance_center" in out else 0)
+             int(out["stars"].notna().sum()),
+             int(out["rating"].notna().sum()),
+             int(out["n_reviews"].notna().sum()),
+             int(out["distance_center"].notna().sum()))
     return out
 
 
@@ -300,7 +296,6 @@ def build(rundir: Path, target: int, require_price: bool, geocode: bool, force: 
     df = _recompute_distances(df)
     if geocode:
         df = _geocode_missing(df)
-        df = _recompute_distances(df)
 
     optional_cols = [c for c in ("latitude", "longitude", "rating", "stars") if c in df.columns]
     df["_has_dom"] = df["source"].astype(str).str.contains("dom").astype(int)

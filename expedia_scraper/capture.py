@@ -46,16 +46,12 @@ CONSENT_REJECT_SELECTORS = (
 )
 
 LOCALIZED_SHOW_MORE_SELECTORS = (
-    'button[data-stid="show-more-results"]',
-    'button:has-text("Show more")',
-    'button:has-text("See more")',
     'button:has-text("Mostra altri")',
     'button:has-text("Mostra di più")',
     'button:has-text("Afficher plus")',
     'button:has-text("Voir plus")',
     'button:has-text("Mehr anzeigen")',
     'button:has-text("Weitere Ergebnisse")',
-    'button[data-testid="show-more-button"]',
 )
 
 
@@ -87,9 +83,9 @@ def _count_cards(page, selectors: tuple[str, ...]) -> tuple[int, str | None]:
     return best, which
 
 
-def _dismiss_popups(page, log, extra_selectors: tuple[str, ...] = ()) -> None:
+def _dismiss_popups(page, log) -> None:
     """Decline non-essential cookies and dismiss login overlays."""
-    for sel in (*extra_selectors, *CONSENT_REJECT_SELECTORS):
+    for sel in CONSENT_REJECT_SELECTORS:
         try:
             btn = page.locator(sel).first
             if btn.count() and btn.is_visible(timeout=1500):
@@ -108,13 +104,13 @@ def _human_scroll(page, steps: int = 4) -> None:
         page.wait_for_timeout(random.randint(250, 550))
 
 
-def _wait_for_results(page, log, selectors: tuple[str, ...], extra_dismiss: tuple[str, ...]) -> int:
+def _wait_for_results(page, log, selectors: tuple[str, ...]) -> int:
     """Wait for property cards to appear while dismissing any blocking modals."""
     deadline = config.CARD_WAIT_MS
     step = 2000
     waited = 0
     while waited < deadline:
-        _dismiss_popups(page, log, extra_dismiss)
+        _dismiss_popups(page, log)
         n, sel = _count_cards(page, selectors)
         if n > 0:
             log.info("results rendered after %.1fs: %d cards (%s)", waited / 1000, n, sel)
@@ -125,13 +121,12 @@ def _wait_for_results(page, log, selectors: tuple[str, ...], extra_dismiss: tupl
     return 0
 
 
-def _advance_results(page, log, selectors: tuple[str, ...], extra_dismiss: tuple[str, ...]) -> bool:
+def _advance_results(page, log, selectors: tuple[str, ...]) -> bool:
     """Scroll down naturally, dismiss popups, and click 'Show/Load more' if present."""
     _human_scroll(page, steps=random.randint(3, 5))
-    _dismiss_popups(page, log, extra_dismiss)
+    _dismiss_popups(page, log)
 
-    all_selectors = tuple(dict.fromkeys((*selectors, *LOCALIZED_SHOW_MORE_SELECTORS)))
-    for sel in all_selectors:
+    for sel in (*selectors, *LOCALIZED_SHOW_MORE_SELECTORS):
         try:
             btn = page.locator(sel).first
             if btn.count() and btn.is_visible(timeout=1500):
@@ -204,9 +199,6 @@ def capture_single(
     url = search_url(plat, country)
     log.info("[%s | %s] locale=%s tz=%s target: %s", plat.name, country, c.locale, c.timezone, url)
 
-    url_patterns = getattr(plat, "api_url_patterns", ()) or config.CAPTURE_URL_PATTERNS
-    dismiss_sels = getattr(plat, "dismiss_selectors", ())
-
     meta = {
         "country_code": country,
         "country_name": c.name,
@@ -244,7 +236,7 @@ def capture_single(
 
             def on_response(resp):
                 try:
-                    if not any(p in resp.url for p in url_patterns):
+                    if not any(p in resp.url for p in plat.api_url_patterns):
                         return
                     ctype = (resp.headers or {}).get("content-type", "")
                     if "json" not in ctype:
@@ -278,7 +270,7 @@ def capture_single(
                 page.goto(url, wait_until="domcontentloaded")
                 page.wait_for_timeout(3000)
 
-            n_cards = _wait_for_results(page, log, plat.card_selectors, dismiss_sels)
+            n_cards = _wait_for_results(page, log, plat.card_selectors)
 
             visible = ""
             try:
@@ -321,13 +313,12 @@ def capture_single(
                 log.info("loaded %d property cards (selector=%s)", n, sel)
                 if n >= max_properties:
                     break
-                before = n
-                if not _advance_results(page, log, plat.show_more_selectors, dismiss_sels):
+                if not _advance_results(page, log, plat.show_more_selectors):
                     log.info("no way to load more results; stopping")
                     break
                 polite_sleep()
                 after, _ = _count_cards(page, plat.card_selectors)
-                if after <= before:
+                if after <= n:
                     stalls += 1
                     if stalls >= 3:
                         log.info("result count stopped growing at %d; stopping", after)

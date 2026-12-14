@@ -50,14 +50,13 @@ def load() -> dict:
     return snap
 
 
-def to_eur(amount, currency, snap: dict, *, default_currency: str | None = None) -> float | None:
+def to_eur(amount, currency, snap: dict) -> float | None:
     """Convert to EUR with the day's snapshot.
 
     An unknown currency returns None rather than silently assuming EUR. The
     Eastern storefronts quote USD while the Western ones quote EUR, so a
     missing-currency fallback of "EUR" would understate the conversion and
     manufacture an apparent East/West price gap of roughly the USD/EUR rate.
-    Pass `default_currency` explicitly if a run is known to have one.
     """
     try:
         amount = float(amount)
@@ -66,11 +65,10 @@ def to_eur(amount, currency, snap: dict, *, default_currency: str | None = None)
     if amount != amount or amount <= 0:
         return None
 
-    cur = currency if isinstance(currency, str) and currency.strip() else default_currency
-    if not isinstance(cur, str) or not cur.strip():
+    if not isinstance(currency, str) or not currency.strip():
         log.warning("no currency for amount %s - not converted", amount)
         return None
-    cur = cur.strip().upper()
+    cur = currency.strip().upper()
     rate = snap.get("units_per_eur", {}).get(cur)
     if rate is None or rate == 0:
         log.warning("no FX rate for %s - not converted", cur)

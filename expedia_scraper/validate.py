@@ -18,16 +18,11 @@ from pathlib import Path
 import pandas as pd
 
 from . import config, fx, platforms
+from .build_dataset import REQUIRED_COLUMNS
 
 # The brief does not cap hotel prices; allow valid luxury stay totals up to EUR 10,000.
 PLAUSIBLE_EUR = (150.0, 10000.0)
 STATIC = ["stars", "rating", "distance_center", "distance_station"]
-
-REQUIRED_COLUMNS = [
-    "hotel_id", "hotel_name", "country_id", "richer_country", "price",
-    "stars", "rating", "n_reviews", "distance_center", "distance_station",
-    "breakfast", "free_cancel", "platform", "extraction_time",
-]
 
 
 class Report:
@@ -159,12 +154,12 @@ def validate(main_csv: Path, audit_csv: Path) -> Report:
               f"{int((~recorded_stay).sum())} of {int(recorded_price.sum())} "
               "recorded prices do not verify the full stay")
 
+    ts = pd.to_datetime(df["extraction_time"], errors="coerce", utc=True)
     if "currency_raw" in audit.columns:
         curs = audit["currency_raw"].dropna().unique().tolist()
         r.add(True, f"native currencies seen: {curs} (all converted via the FX snapshot)",
               hard=False)
         snapshot = fx.load()
-        ts = pd.to_datetime(df["extraction_time"], errors="coerce", utc=True)
         extraction_days = sorted({d.isoformat() for d in ts.dt.date.dropna()})
         snapshot_day = str(snapshot.get("date", ""))
         r.add(extraction_days == [snapshot_day],
@@ -200,7 +195,6 @@ def validate(main_csv: Path, audit_csv: Path) -> Report:
               hard=False)
 
     # --- timing rule -----------------------------------------------------
-    ts = pd.to_datetime(df["extraction_time"], errors="coerce", utc=True)
     days = ts.dt.date.dropna().unique().tolist()
     r.add(len(days) <= 1,
           "all six extractions carried out on the same day (timing rule)",

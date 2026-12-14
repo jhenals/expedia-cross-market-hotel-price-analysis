@@ -399,8 +399,8 @@ def markers_by_id(block: dict) -> dict[str, tuple[float, float]]:
 # ---------------------------------------------------------------------------
 # Field extraction from one LodgingCard
 # ---------------------------------------------------------------------------
-def _first_int(text: str | None, lo: int = 1, hi: int = 60) -> int | None:
-    """Largest in-range integer in a localized phrase.
+def _nights_from_text(text: str | None) -> int | None:
+    """Largest integer from 1 to 60 in a localized phrase.
 
     Deliberately `max`, not `first`: the nights breakout is ordered
     differently per locale ("per 7 notti, 1 camera" vs
@@ -408,9 +408,7 @@ def _first_int(text: str | None, lo: int = 1, hi: int = 60) -> int | None:
     """
     if not isinstance(text, str):
         return None
-    vals = [int(x) for x in re.findall(r"\d+", text)]
-    vals = [v for v in vals if lo <= v <= hi]
-    return max(vals) if vals else None
+    return max((v for v in map(int, re.findall(r"\d+", text)) if 1 <= v <= 60), default=None)
 
 
 def extract_review_summary(card: dict) -> tuple[float | None, int | None]:
@@ -507,19 +505,19 @@ def extract_price(card: dict) -> dict:
     # message; the en_US storefront omits it, so fall back to `priceMessaging`,
     # which also carries the stay dates ("25 gen - 1 feb") -- a date range must
     # never be read as a night count.
-    nights = _first_int(nights_txt, 1, 60)
+    nights = _nights_from_text(nights_txt)
     if nights is None:
         for pm in pso.get("priceMessaging") or []:
             value = _get(pm, "value")
             if not isinstance(value, str) or DATE_RANGE_RE.search(value):
                 continue
-            nights = _first_int(value, 1, 60)
+            nights = _nights_from_text(value)
             if nights:
                 break
     if nights is None:
         for text in product_texts:
             if PRICE_NIGHTS_RE.search(text):
-                nights = _first_int(text, 1, 60)
+                nights = _nights_from_text(text)
                 if nights:
                     break
 
@@ -545,7 +543,7 @@ def extract_price(card: dict) -> dict:
         "price_nights_label": nights,
         "price_nightly_raw": nightly_amount,
         "price_strikeout_raw": strike_amount,
-        "price_tax_inclusive": bool(tax_inclusive),
+        "price_tax_inclusive": tax_inclusive,
     }
 
 
@@ -591,9 +589,9 @@ def row_from_lodging_card(
     tokens = amenity_tokens(card)
     breakfast, breakfast_text = breakfast_evidence_from_card(card)
 
-    row = {
+    return {
         "property_id": pid,
-        "hotel_name": str(name).strip(),
+        "hotel_name": name.strip(),
         "stars": stars,
         "stars_expedia_class": stars_expedia_class_from_card(card) if stars is not None else None,
         "rating": rating,
@@ -607,7 +605,6 @@ def row_from_lodging_card(
         "source": "json",
         **extract_price(card),
     }
-    return row
 
 
 def parse_json_payloads(rundir: Path) -> tuple[list[dict], dict[str, tuple[float, float]]]:
@@ -732,7 +729,7 @@ def parse_dom(rundir: Path, plat: platforms.Platform | None = None) -> list[dict
                 if is_valid_hotel_name(cand):
                     name = cand
                     break
-        if not is_valid_hotel_name(name):
+        if not name:
             continue
 
         stars = None
@@ -775,11 +772,13 @@ def parse_dom(rundir: Path, plat: platforms.Platform | None = None) -> list[dict
 # ---------------------------------------------------------------------------
 # Merge
 # ---------------------------------------------------------------------------
+def _name_key(row: dict) -> str:
+    return re.sub(r"\W+", "", str(row.get("hotel_name", "")).lower())[:40]
+
+
 def _key(row: dict) -> str:
     pid = row.get("property_id")
-    if pid:
-        return str(pid)
-    return "name:" + re.sub(r"\W+", "", str(row.get("hotel_name", "")).lower())[:40]
+    return str(pid) if pid else "name:" + _name_key(row)
 
 
 def merge_rows(json_rows: list[dict], dom_rows: list[dict]) -> list[dict]:
@@ -788,10 +787,7 @@ def merge_rows(json_rows: list[dict], dom_rows: list[dict]) -> list[dict]:
     for row in json_rows:
         merged[_key(row)] = dict(row)
 
-    dom_by_name = {
-        re.sub(r"\W+", "", str(r["hotel_name"]).lower())[:40]: r
-        for r in dom_rows if r.get("hotel_name")
-    }
+    dom_by_name = {_name_key(r): r for r in dom_rows if r.get("hotel_name")}
 
     for row in dom_rows:
         k = _key(row)
@@ -809,8 +805,7 @@ def merge_rows(json_rows: list[dict], dom_rows: list[dict]) -> list[dict]:
 
     # A DOM card whose href id differs from the payload id still matches by name.
     for cur in merged.values():
-        nk = re.sub(r"\W+", "", str(cur.get("hotel_name", "")).lower())[:40]
-        d = dom_by_name.get(nk)
+        d = dom_by_name.get(_name_key(cur))
         if not d:
             continue
         for field in ("free_cancel", "stars"):
