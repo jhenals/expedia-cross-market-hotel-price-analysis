@@ -14,7 +14,7 @@ Patchright capture
   -> data/raw/<platform>_<country>_<timestamp>/
   -> parse.py
   -> data/interim/parsed_<platform>_<country>_<timestamp>.json
-  -> build_hotel_list.py --run <capture-folder>
+  -> build_hotel_list.py --from-all
   -> data/final/hotels.csv
   -> fx.py
   -> data/interim/fx_snapshot.json
@@ -33,55 +33,40 @@ Patchright capture
 
 ## Setup
 
-Windows PowerShell:
+Create the virtual environment (on Linux, use `python3` if `python` is not
+available):
 
-```powershell
+```text
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+```
+
+Activate it with the command for your system:
+
+| System | Command |
+|---|---|
+| Windows PowerShell | `.\.venv\Scripts\Activate.ps1` |
+| Windows Command Prompt | `.venv\Scripts\activate.bat` |
+| Linux | `source .venv/bin/activate` |
+
+Then install the dependencies:
+
+```text
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 patchright install chrome
 ```
 
-Windows Command Prompt:
-
-```bat
-python -m venv .venv
-.venv\Scripts\activate.bat
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-patchright install chrome
-```
-
-Linux:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-patchright install chrome
-```
+All commands in the sections below are the same on Windows and Linux. Run them
+from the project root with the virtual environment activated.
 
 ## 1. Start with the correct country and VPN
 
 Before each capture, connect the VPN to the target country. The scraper checks
 the detected egress IP and records the check in the run metadata.
 
-Optional VPN check — Windows PowerShell:
+Optional VPN check:
 
-```powershell
-python -m expedia_scraper.check_vpn --country IT --note "Italy exit"
-python -m expedia_scraper.check_vpn --country FR --note "France exit"
-python -m expedia_scraper.check_vpn --country DE --note "Germany exit"
-python -m expedia_scraper.check_vpn --country HU --note "Hungary exit"
-python -m expedia_scraper.check_vpn --country RO --note "Romania exit"
-python -m expedia_scraper.check_vpn --country BG --note "Bulgaria exit"
-```
-
-Linux:
-
-```bash
+```text
 python -m expedia_scraper.check_vpn --country IT --note "Italy exit"
 python -m expedia_scraper.check_vpn --country FR --note "France exit"
 python -m expedia_scraper.check_vpn --country DE --note "Germany exit"
@@ -96,20 +81,7 @@ Run one headed browser capture for each country. Keep all six captures in the
 same morning or afternoon. Connect to each country's VPN before running its
 capture.
 
-Windows PowerShell:
-
-```powershell
-python -m expedia_scraper.capture --country IT --headed
-python -m expedia_scraper.capture --country FR --headed
-python -m expedia_scraper.capture --country DE --headed
-python -m expedia_scraper.capture --country HU --headed
-python -m expedia_scraper.capture --country RO --headed
-python -m expedia_scraper.capture --country BG --headed
-```
-
-Linux:
-
-```bash
+```text
 python -m expedia_scraper.capture --country IT --headed
 python -m expedia_scraper.capture --country FR --headed
 python -m expedia_scraper.capture --country DE --headed
@@ -121,17 +93,9 @@ python -m expedia_scraper.capture --country BG --headed
 The headed browser is recommended because it provides a visible, controllable
 browser session. The default browser channel is Chrome.
 
-Useful capture options — Windows PowerShell:
+Useful capture options:
 
-```powershell
-python -m expedia_scraper.capture --country IT --headed --max-properties 1000
-python -m expedia_scraper.capture --country IT --headed --channel chrome
-python -m expedia_scraper.capture --country IT --headed --platform expedia
-```
-
-Linux:
-
-```bash
+```text
 python -m expedia_scraper.capture --country IT --headed --max-properties 1000
 python -m expedia_scraper.capture --country IT --headed --channel chrome
 python -m expedia_scraper.capture --country IT --headed --platform expedia
@@ -156,8 +120,7 @@ Each successful capture is stored under `data/raw/` together with:
 > fewer than 150 property cards loaded (including zero), treat that capture as
 > incomplete: delete only its folder from `data/raw/` and rerun capture for the
 > same country. During the retry, repeat the manual **Show more** steps. For
-> example, to retry Italy, connect to the Italy VPN and run this command (same
-> on Windows and Linux):
+> example, to retry Italy, connect to the Italy VPN and run this command:
 >
 > ```text
 > python -m expedia_scraper.capture --country IT --headed
@@ -169,25 +132,11 @@ Each successful capture is stored under `data/raw/` together with:
 ## 3. Process captures and validate the dataset
 
 After all six countries have successful captures, run the commands below in
-order. The hotel-list command requires the name of one existing capture folder
-under `data/raw/`. Replace `<capture-folder>` with that folder's actual name;
-do not type the angle brackets literally.
+order.
 
-Windows PowerShell:
-
-```powershell
+```text
 python -m expedia_scraper.parse --all
-python -m expedia_scraper.build_hotel_list --run "data\raw\<capture-folder>"
-python -m expedia_scraper.fx
-python -m expedia_scraper.build_dataset
-python -m expedia_scraper.validate
-```
-
-Linux:
-
-```bash
-python -m expedia_scraper.parse --all
-python -m expedia_scraper.build_hotel_list --run "data/raw/<capture-folder>"
+python -m expedia_scraper.build_hotel_list --from-all
 python -m expedia_scraper.fx
 python -m expedia_scraper.build_dataset
 python -m expedia_scraper.validate
@@ -203,18 +152,13 @@ python -m expedia_scraper.validate
    counts, or distances remain blank; they do not exclude a hotel. The sample
    is capped at 150 and must contain at least 100 hotels.
 
-   ```text
-   python -m expedia_scraper.build_hotel_list --from-all
-   ```
-
    If `data/final/hotels.csv` already exists and you intend to rebuild it, add
    `--force` to this command.
 3. `python -m expedia_scraper.fx` fetches and saves the exchange-rate snapshot
    at `data/interim/fx_snapshot.json`.
 4. `python -m expedia_scraper.build_dataset` combines the hotel sample,
    parsed captures and FX snapshot to create the final CSV and Excel datasets.
-   It also copies the main CSV and Excel deliverables into `analysis/` for the
-   Stata workflow.
+   They are saved only in `data/final/`.
 5. `python -m expedia_scraper.validate` checks the resulting dataset and writes
    `data/final/validation_report.txt`.
 
@@ -225,8 +169,6 @@ The deliverable outputs are:
 | `data/final/hotels.csv` | Frozen hotel sample used to build the dataset |
 | `data/final/dataset_expedia.csv` | 14-column deliverable dataset |
 | `data/final/dataset_expedia.xlsx` | Excel version of the deliverable |
-| `analysis/dataset_expedia.csv` | Copy of the deliverable CSV used by Stata |
-| `analysis/dataset_expedia.xlsx` | Copy of the deliverable workbook |
 | `data/final/dataset_expedia_audit.csv` | Deliverable plus diagnostic columns |
 | `data/final/dataset_expedia_audit.xlsx` | Excel version of the audit dataset |
 | `data/final/validation_report.txt` | Phase II validation checks |
@@ -239,14 +181,11 @@ python -m expedia_scraper.fx --manual HUF=400 RON=5.05 BGN=1.95583
 
 ## 4. Run the analysis
 
-The do-file imports `analysis/dataset_expedia.csv` directly. It can be started
-from either the project root or the `analysis/` folder:
+The Stata analysis is kept outside this folder. Copy
+`data/final/dataset_expedia.xlsx` (or the `.csv`) into the folder that contains
+`phase3_analysis.do`, set that folder as Stata's working directory, and run:
 
 ```stata
-* If the working directory is the project root
-do analysis/phase3_analysis.do
-
-* If the working directory is analysis/
 do phase3_analysis.do
 ```
 
